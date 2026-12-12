@@ -1,6 +1,6 @@
 # Portal da Engenharia de Processos
 
-**Classificação:** portal interno · **Versão de referência:** V98.43 · **Branch principal:** `main`
+**Classificação:** portal interno · **Visibilidade recomendada:** privada · **Versão de referência:** V98.43 · **Branch principal:** `main`
 
 ## Visão geral
 
@@ -31,7 +31,7 @@ O servidor utiliza `portal.config.json` para verificações de disponibilidade. 
 
 ## Dados, segurança e privacidade
 
-O repositório é privado. Dados operacionais MES, planilhas de produção, bancos, arquivos de backup, logs, credenciais e uploads permanecem fora do Git. Em particular, `mes/data/` contém dados operacionais e não é versionado. Os materiais de treinamento e vídeos originais permanecem no repositório documental controlado pela organização; não incorporar mídia pesada ao Git comum. O servidor local não deve ser exposto à rede sem revisão de autenticação, acesso, firewall e configuração.
+Este sistema contém arquitetura e fluxos operacionais internos; mantenha o repositório privado. Dados operacionais MES, planilhas de produção, bancos, arquivos de backup, logs, credenciais e uploads permanecem fora do Git. Em particular, `mes/data/` contém dados operacionais e não é versionado. Os materiais de treinamento e vídeos originais permanecem no repositório documental controlado pela organização; não incorporar mídia pesada ao Git comum. O servidor local não deve ser exposto à rede sem revisão de autenticação, acesso, firewall e configuração.
 
 ## Testes e documentação
 
