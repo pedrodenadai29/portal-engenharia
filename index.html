@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="portal-opening">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e7e8eb">
+  <meta name="description" content="Portal FACCHINI para acesso centralizado aos sistemas, estrutura e processos da Engenharia de Processos.">
+  <title>Engenharia de Processos</title>
+  <!-- Critical first-paint cover precedes all external assets. -->
+  <style>
+    html.portal-opening { background:#060607; }
+    html.portal-opening body > :not(#portalIntro) { visibility:hidden!important; }
+    #portalIntro { position:fixed;inset:0;z-index:99999;background:#060607; }
+  </style>
+  <noscript><style>html.portal-opening body > :not(#portalIntro){visibility:visible!important}#portalIntro{display:none!important}#heroTitle,#hero .hero-description,#hero .hero-actions,#hero .hero-facts,#heroVisual{opacity:1!important;transform:none!important}</style></noscript>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cpath fill=%22%23ff1400%22 d=%22M7 3h50v15H24v10h26v14H24v19H7V3Z%22/%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=98.43.0">
+  <link rel="stylesheet" href="mes/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="mes/vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="mes/mes.css?v=98.43.0">
+<link rel="stylesheet" href="mes/mes-theme.css?v=98.43.0">
+  <link rel="stylesheet" href="portal-polish.css?v=98.43.0">
+  <link rel="stylesheet" href="portal-intro.css?v=98.43.0">
+  <link rel="preload" as="script" href="mes/data/mes-data.js?v=98.43.0">
+  <link rel="preload" as="script" href="mes/mes-labels.js?v=98.43.0">
+  <link rel="preload" as="script" href="mes/assets/geografia.js?v=98.43.0">
+  <link rel="preload" as="script" href="mes/vendor/leaflet/leaflet.js">
+  <link rel="preload" as="script" href="mes/mapa.config.js?v=98.43.0">
+  <link rel="preload" as="script" href="mes/mes-map.js?v=98.43.0">
+  <link rel="preload" as="script" href="mes/mes-surface.js?v=98.43.0">
+  <link rel="preload" as="script" href="mes/exportar-xlsx.js?v=98.43.0">
+  <link rel="preload" as="script" href="mes/mes.js?v=98.43.0">
+  <link rel="preload" as="script" href="mes/mes-filter-ui.js?v=98.43.0">
+  <link rel="preload" as="script" href="assistente/treinamentos.js?v=98.43.0">
+  <link rel="preload" as="script" href="assistente/rag.js?v=98.43.0">
+  <link rel="preload" as="script" href="assistente/consulta.js?v=98.43.0">
+  <link rel="preload" as="script" href="script.js?v=98.43.0">
+</head>
+<body>
+  <!-- Abertura procedural própria em WebGL. A referência Envato é somente direção visual; nenhum vídeo ou código externo é incorporado. -->
+  <div id="portalIntro" class="portal-intro" aria-hidden="true">
+    <canvas id="portalIntroCanvas" class="portal-intro__canvas" aria-hidden="true"></canvas>
+    <div class="portal-intro__shade" aria-hidden="true"></div>
+    <div class="portal-intro__content">
+      <p class="portal-intro__title">ENGENHARIA DE PROCESSOS</p>
+    </div>
+  </div>
+  <script src="portal-intro.js?v=98.43.0"></script>
+  <div class="page-progress" id="pageProgress" aria-hidden="true"></div>
+  <div class="portal-ambient-backdrop" id="portalAmbientBackdrop" aria-hidden="true"></div>
+
+  <header class="topbar" id="topo">
+    <div class="shell topbar-inner">
+      <a class="brand" id="brandHome" href="#inicio" aria-label="Voltar ao início do portal">
+        <span class="facchini-wordmark">FACCHINI</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-copy brand-copy-department">
+          <strong>Engenharia de Processos</strong>
+        </span>
+      </a>
+
+      <nav class="topbar-nav" aria-label="Navegação principal">
+        <a href="#sistemas" class="nav-link">Sistemas</a>
+        <a href="#estrutura" class="nav-link">Estrutura</a>
+        <a href="#responsabilidades" class="nav-link">Responsabilidades</a>
+        <a href="#processos" class="nav-link">Processos</a>
+        <a href="#mes" class="nav-link">MES</a>
+        <a href="#fluxo-sap" class="nav-link">Fluxo SAP</a>
+        <a href="#treinamentos" class="nav-link">Treinamentos</a>
+        <div class="global-search-control" id="globalSearchControl">
+          <div class="global-search-field">
+            <svg class="global-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input id="globalSearchInput" type="search" placeholder="Pesquisar no portal..." autocomplete="off" aria-label="Pesquisar em todo o portal" aria-autocomplete="list" aria-controls="globalSearchResults" aria-expanded="false">
+            <button class="voice-search-button" id="voiceSearchButton" type="button" aria-label="Pesquisar por comando de voz" title="Pesquisar por voz">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"></path></svg>
+            </button>
+          </div>
+        </div>
+        <button class="fullscreen-trigger" id="fullscreenToggle" type="button" aria-label="Ativar tela cheia" aria-pressed="false" title="Fullscreen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"></path></svg>
+          <span>Fullscreen</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <div class="global-search-results" id="globalSearchResults" role="listbox" aria-label="Resultados da pesquisa" hidden></div>
+
+  <main id="inicio">
+    <section class="hero shell" id="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <h1 id="heroTitle">Engenharia que conecta <span>processos, tecnologia e operação.</span></h1>
+        <p class="hero-description">Um ambiente central para acessar sistemas, compreender a estrutura da área e visualizar, de ponta a ponta, como a Engenharia de Processos sustenta a operação industrial.</p>
+
+        <div class="hero-actions">
+          <a class="primary-button" id="heroExplorePortal" href="#sistemas">
+            Explorar o portal
+            <span class="button-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+          </a>
+          <a class="secondary-button" id="heroProcessFlow" href="#processos">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h7v5H4zM13 13h7v5h-7zM11 8h4v7"></path></svg>
+            Ver fluxo de processos
+          </a>
+        </div>
+
+        <div class="hero-facts hero-facts-overview" aria-label="Resumo do portal">
+          <div class="hero-fact">
+            <strong id="metricSystems">05</strong>
+            <span>sistemas centralizados</span>
+          </div>
+          <div class="hero-fact-separator" aria-hidden="true"></div>
+          <div class="hero-fact">
+            <strong id="metricResponsibilities">08</strong>
+            <span>frentes de responsabilidade</span>
+          </div>
+          <div class="hero-fact-separator" aria-hidden="true"></div>
+          <div class="hero-fact">
+            <strong id="metricProcesses">07</strong>
+            <span>etapas do fluxo de processos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" id="heroVisual" aria-hidden="true">
+        <div class="hero-visual-frame hero-command-card">
+          <div class="hero-command-grid"></div>
+          <div class="hero-command-glow"></div>
+          <div class="hero-command-orbits" aria-hidden="true">
+            <span class="hero-retina-orbit hero-retina-orbit--260"><span class="hero-retina-rotor hero-retina-rotor--260"></span></span>
+            <span class="hero-retina-orbit hero-retina-orbit--300"><span class="hero-retina-rotor hero-retina-rotor--300"></span></span>
+            <span class="hero-orbit orbit-1"><span class="hero-retina-rotor hero-retina-rotor--340"></span></span>
+            <span class="hero-retina-orbit hero-retina-orbit--375"><span class="hero-retina-rotor hero-retina-rotor--375"></span></span>
+            <span class="hero-orbit orbit-2"><span class="hero-retina-rotor hero-retina-rotor--470"></span></span>
+            <span class="hero-orbit orbit-3"></span>
+            <span class="hero-orbit orbit-4"><span class="hero-retina-rotor hero-retina-rotor--410"></span></span>
+            <span class="hero-retina-orbit hero-retina-orbit--440"><span class="hero-retina-rotor hero-retina-rotor--440"></span></span>
+            <span class="hero-orbit orbit-5"></span>
+            <span class="hero-orbit orbit-6"></span>
+            <span class="hero-orbit orbit-7"></span>
+            <span class="hero-orbit orbit-8"></span>
+            <span class="hero-orbit orbit-9"></span>
+            <span class="hero-orbit orbit-10"></span>
+            <span class="hero-mechanical-drive hero-mechanical-drive--a"></span>
+            <span class="hero-mechanical-drive hero-mechanical-drive--b"></span>
+            <span class="hero-mechanical-drive hero-mechanical-drive--c"></span>
+          </div>
+
+          <div class="hero-command-core hero-eye-interface" id="heroMonolith">
+            <span class="hero-eye-interface__ring hero-eye-interface__ring--outer" aria-hidden="true"></span>
+            <span class="hero-eye-interface__ring hero-eye-interface__ring--inner" aria-hidden="true"></span>
+            <span class="hero-eye-interface__axis hero-eye-interface__axis--horizontal" aria-hidden="true"></span>
+            <span class="hero-eye-interface__axis hero-eye-interface__axis--vertical" aria-hidden="true"></span>
+
+            <div class="hero-core-identity hero-eye-center">
+              <div class="hero-core-icon hero-eye-core-icon">
+                <svg viewBox="0 0 180 112" aria-hidden="true">
+                  <path d="M18 92V53l36 17V47l34 17V36l34 17V24h18l12 68H18Z"></path>
+                  <path d="M18 53 54 70V47l34 17V36l34 17V24"></path>
+                  <path d="M36 78h18M69 78h18M102 78h18M132 78h10"></path>
+                  <path d="M18 92h136"></path>
+                </svg>
+              </div>
+            </div>
+
+            <div class="hero-core-copy hero-core-copy--context hero-eye-satellite hero-eye-satellite--vision">
+              <strong>VISÃO INTEGRADA</strong>
+            </div>
+
+            <div class="hero-capability-rail hero-eye-satellites" aria-label="Camadas integradas do portal">
+              <article class="hero-capability capability-systems hero-eye-satellite hero-eye-satellite--systems">
+                <span class="hero-capability-index">01</span>
+                <div><strong>Sistemas</strong><small>Acesso às soluções da área</small></div>
+                <i aria-hidden="true"></i>
+              </article>
+              <article class="hero-capability capability-processes hero-eye-satellite hero-eye-satellite--processes">
+                <span class="hero-capability-index">02</span>
+                <div><strong>Processos</strong><small>Fluxos e responsabilidades</small></div>
+                <i aria-hidden="true"></i>
+              </article>
+              <article class="hero-capability capability-performance hero-eye-satellite hero-eye-satellite--performance">
+                <span class="hero-capability-index">03</span>
+                <div><strong>Desempenho</strong><small>Dados para decisão operacional</small></div>
+                <i aria-hidden="true"></i>
+              </article>
+            </div>
+          </div>
+
+          <div class="hero-command-spine" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scroll-story" id="visao-digital" aria-labelledby="digitalTitle">
+      <div class="story-track" id="storyTrack">
+        <div class="story-sticky">
+          <div class="shell story-layout">
+            <div class="story-copy reveal">
+              <span class="section-kicker">VISÃO DIGITAL DA ÁREA</span>
+              <h2 id="digitalTitle">Uma plataforma. <span>Três camadas conectadas.</span></h2>
+              <div class="story-steps" id="storySteps">
+                <article class="story-step is-active" data-story-step="0">
+                  <span>01</span>
+                  <div><strong>Sistemas</strong><p>Acesso direto às soluções que suportam a rotina da Engenharia de Processos.</p></div>
+                </article>
+                <article class="story-step" data-story-step="1">
+                  <span>02</span>
+                  <div><strong>Processos</strong><p>Visão estruturada das etapas, responsáveis e relações que conduzem o trabalho.</p></div>
+                </article>
+                <article class="story-step" data-story-step="2">
+                  <span>03</span>
+                  <div><strong>Dados & Desempenho</strong><p>Informação operacional conectada à análise, padronização e melhoria contínua.</p></div>
+                </article>
+              </div>
+            </div>
+
+            <div class="story-stage" aria-hidden="true">
+              <div class="digital-object" id="digitalObject">
+                <div class="digital-shadow"></div>
+                <div class="object-stack">
+                  <div class="object-layer layer-back">
+                    <div class="layer-corner">03</div>
+                    <div class="layer-label"><span>CAMADA DE DADOS</span><strong>DESEMPENHO</strong></div>
+                    <div class="data-bars"><i></i><i></i><i></i><i></i><i></i></div>
+                  </div>
+                  <div class="object-layer layer-middle">
+                    <div class="layer-corner">02</div>
+                    <div class="layer-label"><span>CAMADA DE PROCESSOS</span><strong>FLUXO</strong></div>
+                    <div class="flow-mini"><i></i><b></b><i></i><b></b><i></i></div>
+                  </div>
+                  <div class="object-layer layer-front">
+                    <div class="layer-corner">01</div>
+                    <div class="layer-brand">FACCHINI</div>
+                    <div class="layer-label"><span>CAMADA DE SISTEMAS</span><strong>ACESSO DIGITAL</strong></div>
+                  </div>
+                </div>
+                <div class="object-caption" id="objectCaption"><span>01</span><strong>SISTEMAS</strong><small>Centralização de acesso</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-boundary" aria-hidden="true"><span></span></div>
+    <section class="workspace" id="sistemas" aria-labelledby="systemsTitle">
+      <div class="shell">
+        <div class="section-heading section-heading-wide reveal">
+          <div>
+            <span class="section-kicker">CENTRAL DE APLICAÇÕES</span>
+            <h2 id="systemsTitle">Soluções digitais em um único ponto de entrada.</h2>
+          </div>
+          <div class="applications-heading-side">
+            <p>Selecione uma aplicação para acessar a solução ou acompanhar seu estágio de desenvolvimento.</p>
+            <button class="connectivity-refresh" id="checkSystemsHealth" type="button">
+              <span class="connectivity-refresh-dot" aria-hidden="true"></span>
+              Atualizar conectividade
+            </button>
+          </div>
+        </div>
+
+        <div class="systems-grid" id="systemsGrid" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path><path d="M8.5 11h5"></path></svg></div>
+          <h3>Nenhum sistema encontrado</h3><p>Selecione outra categoria ou limpe os filtros para visualizar todas as aplicações.</p><button type="button" id="clearFiltersButton">Limpar filtros</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-boundary" aria-hidden="true"><span></span></div>
+    <section class="organization-section" id="estrutura" aria-labelledby="organizationTitle">
+      <div class="shell">
+        <div class="section-heading section-heading-wide organization-heading reveal">
+          <div>
+            <span class="section-kicker">ESTRUTURA DA ÁREA</span>
+            <h2 id="organizationTitle">Quem direciona, desenvolve e sustenta os processos.</h2>
+          </div>
+          <p>À esquerda, acompanhe a hierarquia da Engenharia de Processos com Gerente e Supervisor no topo e Key Users e Analistas em paralelo na base. À direita, explore diretamente o mapa interativo de cargos, equipes e fábricas.</p>
+        </div>
+
+        <div class="organization-layout organization-layout-drillup organization-layout--brain">
+          <div class="organization-main organization-main--with-graph">
+            <div class="org-chart org-chart-executive reveal" id="organizationChart" aria-label="Organograma da Engenharia de Processos" aria-live="polite"></div>
+
+            <aside class="org-brain-panel org-brain-panel--graph-only reveal" aria-label="Mapa interativo de conexões da Engenharia de Processos">
+              <div class="org-brain-stage org-brain-stage--expanded" id="organizationBrainGraph">
+                <svg id="organizationBrainSvg" class="org-brain-svg" viewBox="0 0 1000 1300" role="img" aria-label="Grafo interativo dos cargos, fábricas e equipes da Engenharia de Processos"></svg>
+                <button class="org-brain-recenter" id="organizationBrainRecenter" type="button" aria-label="Recentralizar o gráfico interativo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path><circle cx="12" cy="12" r="5"></circle></svg>
+                  <span>Recentralizar</span>
+                </button>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="section-boundary" aria-hidden="true"><span></span></div>
+    <section class="responsibilities-section responsibilities-section-page" id="responsabilidades" aria-labelledby="responsibilitiesTitle">
+      <div class="shell">
+        <div class="section-heading section-heading-wide responsibilities-header reveal">
+          <div>
+            <span class="section-kicker">RESPONSABILIDADES</span>
+            <h2 id="responsibilitiesTitle">O que a Engenharia de Processos sustenta na operação.</h2>
+          </div>
+          <p>Conheça as oito frentes que conectam cronoanálise, industrialização, roteiros SAP, capacidade, desempenho, melhoria, padronização, dados, treinamento e suporte às fábricas.</p>
+        </div>
+        <div class="responsibility-grid" id="responsibilityGrid"></div>
+      </div>
+    </section>
+
+    <div class="section-boundary" aria-hidden="true"><span></span></div>
+    <section class="process-section" id="processos" aria-labelledby="processTitle">
+      <div class="shell">
+        <div class="section-heading section-heading-wide reveal">
+          <div><span class="section-kicker">MAPA DE PROCESSOS</span><h2 id="processTitle">Da demanda à padronização, com o fluxo inteiro em contexto.</h2></div>
+          <p>Selecione uma etapa para visualizar objetivo, entradas, atividades, saídas, responsáveis e sistemas que conectam a demanda da fábrica à definição, implantação, estabilização e padronização do processo.</p>
+        </div>
+
+        <div class="process-toolbar reveal">
+          <label class="process-search" for="processSearch">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input id="processSearch" type="search" placeholder="Buscar em objetivos, atividades, entradas, saídas, responsáveis..." autocomplete="off">
+            <button class="filter-voice-button" id="processVoiceSearchButton" type="button" aria-label="Buscar processos por voz" title="Buscar processos por voz">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"></path></svg>
+            </button>
+          </label>
+          <button class="ghost-button" id="resetProcess" type="button">Visão completa</button>
+        </div>
+        <div class="process-map-wrap reveal">
+          <div class="process-map" id="processMap" aria-label="Fluxo da Engenharia de Processos"></div>
+        </div>
+
+        <div class="process-detail" id="processDetail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <div class="section-boundary" aria-hidden="true"><span></span></div>
+    <section id="mes" class="mes-section" aria-labelledby="mesTitle">
+      <div class="shell">
+        <div class="section-heading section-heading-wide reveal">
+          <div><span class="section-kicker">MES · MÁQUINAS E UNIDADES</span><h2 id="mesTitle">Inventário MES.<br>Visibilidade de cada unidade.</h2></div>
+          <p>Máquinas, postos, setores e tipos de apontamento por fábrica.</p>
+        </div>
+        <div id="mesApp"><p class="mes-loading">Carregando os dados MES…</p></div>
+        <noscript>Ative o JavaScript para consultar o mapa e os registros MES.</noscript>
+      </div>
+    </section>
+    <div class="section-boundary" aria-hidden="true"><span></span></div>
+    <section class="sap-flow-section" id="fluxo-sap" aria-labelledby="sapFlowTitle">
+      <div class="shell">
+        <div class="sap-flow-heading reveal">
+          <div class="sap-flow-heading-copy">
+            <span class="section-kicker">FLUXO SAP · PEDIDOS DE FABRICAÇÃO</span>
+            <h2 id="sapFlowTitle">Da implantação do pedido à liberação no MRP.</h2>
+            <p>Fluxo detalhado da Engenharia de Processos para configurar o pedido, estruturar o atendimento, completar cadastros e liberar a programação de fabricação no SAP.</p>
+          </div>
+          <div class="sap-flow-stats" aria-label="Resumo do fluxo SAP">
+            <div><strong>04</strong><span>áreas responsáveis</span></div>
+            <div><strong>05</strong><span>pontos críticos</span></div>
+            <div><strong>06</strong><span>decisões do fluxo</span></div>
+          </div>
+        </div>
+
+        <div class="sap-flow-key reveal" aria-label="Legenda do fluxograma SAP">
+          <span><i class="sap-key-swatch sap-key-swatch--process"></i>Etapa do fluxo</span>
+          <span><i class="sap-key-swatch sap-key-swatch--route"></i>Rota de lista técnica</span>
+          <span><i class="sap-key-swatch sap-key-swatch--action"></i>Ação complementar</span>
+          <span><i class="sap-key-swatch sap-key-swatch--critical"></i>Ponto crítico</span>
+          <span><b class="sap-key-route sap-key-route--yes">S</b>Sim</span>
+          <span><b class="sap-key-route sap-key-route--no">N</b>Não</span>
+        </div>
+
+        <p class="sap-flow-scroll-note">Clique em um bloco para visualizar o detalhamento do macrofluxo SAP.</p>
+
+        <div class="sap-swimlane-viewport reveal" id="sapSwimlaneViewport" role="region" aria-label="Fluxograma SAP completo por área responsável" tabindex="0">
+          <div class="sap-swimlane-stage">
+            <div class="sap-swimlane-canvas" id="sapSwimlaneCanvas">
+              <div class="sap-lane sap-lane--sales"><span>Adm. Vendas</span></div>
+              <div class="sap-lane sap-lane--projects"><span>Eng.<br>Projetos</span></div>
+              <div class="sap-lane sap-lane--process"><span>Eng. Processos</span></div>
+              <div class="sap-lane sap-lane--records"><span>Cadastros</span></div>
+
+              <svg class="sap-flow-connectors" viewBox="0 0 1320 740" aria-hidden="true">
+                <defs>
+                  <marker id="sapArrowBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 8 4 0 8Z"></path></marker>
+                  <marker id="sapArrowPurple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 8 4 0 8Z"></path></marker>
+                  <marker id="sapArrowRed" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 8 4 0 8Z"></path></marker>
+                </defs>
+
+                <line class="sap-lane-divider" x1="0" y1="255" x2="1320" y2="255"></line>
+                <line class="sap-lane-divider" x1="0" y1="365" x2="1320" y2="365"></line>
+                <line class="sap-lane-divider" x1="0" y1="600" x2="1320" y2="600"></line>
+
+                <path class="sap-connector sap-connector--blue" d="M130 46V56"></path>
+                <path class="sap-connector sap-connector--blue" d="M188 81H226"></path>
+                <path class="sap-connector sap-connector--blue" d="M350 81H396"></path>
+
+                <path class="sap-connector sap-connector--blue" d="M456 108V126"></path>
+                <path class="sap-connector sap-connector--purple" d="M512 84H1052V381"></path>
+
+                <path class="sap-connector sap-connector--blue" d="M452 166V182"></path>
+                <path class="sap-connector sap-connector--purple" d="M505 146H927V381"></path>
+
+                <path class="sap-connector sap-connector--blue" d="M452 258V403"></path>
+                <path class="sap-connector sap-connector--blue" d="M420 226H335V282"></path>
+                <path class="sap-connector sap-connector--blue" d="M335 338V534H396"></path>
+                <path class="sap-connector sap-connector--blue" d="M452 467V502"></path>
+                <path class="sap-connector sap-connector--blue" d="M505 534H541"></path>
+
+                <path class="sap-connector sap-connector--blue" d="M615 545H671"></path>
+                <path class="sap-connector sap-connector--red" d="M580 580V634"></path>
+                <path class="sap-connector sap-connector--red" d="M645 663H727V563"></path>
+                <path class="sap-connector sap-connector--red" d="M730 342V503"></path>
+
+                <path class="sap-connector sap-connector--blue" d="M780 533H804"></path>
+                <path class="sap-connector sap-connector--blue" d="M890 535H936"></path>
+                <path class="sap-connector sap-connector--red" d="M855 570V636"></path>
+                <path class="sap-connector sap-connector--red" d="M915 665H992V565"></path>
+
+                <path class="sap-connector sap-connector--purple sap-connector--merge" d="M927 435V464H978"></path>
+                <path class="sap-connector sap-connector--purple sap-connector--merge" d="M1052 435V464H1006"></path>
+                <path class="sap-connector sap-connector--purple" d="M992 478V506"></path>
+
+                <path class="sap-connector sap-connector--blue" d="M1045 533H1117V259"></path>
+                <path class="sap-connector sap-connector--blue" d="M1117 210V190"></path>
+                <path class="sap-connector sap-connector--blue" d="M1155 141H1181"></path>
+                <path class="sap-connector sap-connector--blue" d="M1237 163V201"></path>
+                <path class="sap-connector sap-connector--blue sap-connector--return" d="M1117 104V28H290V46"></path>
+              </svg>
+
+              <article class="sap-diagram-node sap-diagram-terminal sap-diagram-start" data-sap-node="inicio" tabindex="0" role="button" style="--x:95px;--y:8px;--w:70px;--h:38px;"><strong>Início</strong></article>
+              <article class="sap-diagram-node sap-diagram-process" data-sap-node="implantacao-ov" tabindex="0" role="button" style="--x:78px;--y:60px;--w:110px;--h:42px;"><strong>Implantação<br>OV</strong></article>
+              <article class="sap-diagram-node sap-diagram-process sap-diagram-node--configuration sap-diagram-node--critical" data-sap-node="definicao-caracteristicas" tabindex="0" role="button" style="--x:230px;--y:50px;--w:120px;--h:62px;">
+                <span class="sap-critical-marker" title="Ponto crítico 04">04</span><strong>Definição de<br>características</strong><small>Variant Configuration</small>
+              </article>
+
+              <article class="sap-diagram-node sap-diagram-question" data-sap-node="remanejamento-filial" tabindex="0" role="button" style="--x:400px;--y:60px;--w:112px;--h:48px;"><strong>Remanejamento<br>ou filial?</strong></article>
+              <article class="sap-diagram-node sap-diagram-question" data-sap-node="faturamento-antecipado" tabindex="0" role="button" style="--x:400px;--y:126px;--w:105px;--h:40px;"><strong>Faturamento<br>antecipado?</strong></article>
+              <article class="sap-diagram-node sap-diagram-decision" data-sap-node="fg-padrao" tabindex="0" role="button" style="--x:420px;--y:194px;--w:64px;--h:64px;"><strong>FG<br>padrão?</strong></article>
+
+              <article class="sap-diagram-node sap-diagram-process" data-sap-node="atendimento-gpf1-projetos" tabindex="0" role="button" style="--x:280px;--y:286px;--w:110px;--h:52px;"><strong>Criação do<br>atendimento<br>(GPF1)</strong></article>
+
+              <article class="sap-diagram-node sap-diagram-process sap-diagram-node--critical" data-sap-node="atendimento-gpf1-processos" tabindex="0" role="button" style="--x:400px;--y:407px;--w:105px;--h:60px;">
+                <span class="sap-critical-marker" title="Ponto crítico 01">01</span><strong>Criação do<br>atendimento<br>(GPF1)</strong>
+              </article>
+              <article class="sap-diagram-node sap-diagram-process sap-diagram-node--critical" data-sap-node="montar-gpf2" tabindex="0" role="button" style="--x:400px;--y:506px;--w:105px;--h:56px;">
+                <span class="sap-critical-marker" title="Ponto crítico 02">02</span><strong>Montar estrutura<br>GPF2</strong>
+              </article>
+              <article class="sap-diagram-node sap-diagram-decision" data-sap-node="itens-novos" tabindex="0" role="button" style="--x:545px;--y:510px;--w:70px;--h:70px;"><strong>Itens<br>novos?</strong></article>
+              <article class="sap-diagram-node sap-diagram-action" data-sap-node="completar-cadastros-itens" tabindex="0" role="button" style="--x:530px;--y:638px;--w:115px;--h:50px;"><strong>Completar<br>cadastros dos itens</strong></article>
+
+              <article class="sap-diagram-node sap-diagram-action sap-diagram-node--critical" data-sap-node="alteracao-itens-mts" tabindex="0" role="button" style="--x:670px;--y:290px;--w:120px;--h:52px;">
+                <span class="sap-critical-marker" title="Ponto crítico 05">05</span><strong>Alteração de<br>itens MTS</strong>
+              </article>
+              <article class="sap-diagram-node sap-diagram-process" data-sap-node="integrar-lt-sap" tabindex="0" role="button" style="--x:675px;--y:507px;--w:105px;--h:52px;"><strong>Integrar LT<br>SAP</strong></article>
+              <article class="sap-diagram-node sap-diagram-decision" data-sap-node="itens-ampliados" tabindex="0" role="button" style="--x:820px;--y:500px;--w:70px;--h:70px;"><strong>Itens<br>ampliados?</strong></article>
+              <article class="sap-diagram-node sap-diagram-action" data-sap-node="ampliar-itens" tabindex="0" role="button" style="--x:805px;--y:640px;--w:110px;--h:50px;"><strong>Ampliar itens</strong></article>
+
+              <article class="sap-diagram-node sap-diagram-route" data-sap-node="cadastrar-lt-padrao" tabindex="0" role="button" style="--x:880px;--y:385px;--w:95px;--h:50px;"><strong>Cadastrar LT<br>padrão</strong></article>
+              <article class="sap-diagram-node sap-diagram-route" data-sap-node="cadastrar-lt-estoque" tabindex="0" role="button" style="--x:1000px;--y:385px;--w:105px;--h:50px;"><strong>Cadastrar LT<br>conforme estoque</strong></article>
+              <span class="sap-route-merge" style="--x:978px;--y:450px;--w:28px;--h:28px;" aria-hidden="true"></span>
+              <article class="sap-diagram-node sap-diagram-process sap-diagram-node--critical" data-sap-node="cadastros-processos-sap" tabindex="0" role="button" style="--x:940px;--y:506px;--w:105px;--h:55px;">
+                <span class="sap-critical-marker" title="Ponto crítico 03">03</span><strong>Cadastros de<br>processos SAP</strong>
+              </article>
+
+              <article class="sap-diagram-node sap-diagram-process sap-diagram-node--compact" data-sap-node="programacao" tabindex="0" role="button" style="--x:1057px;--y:210px;--w:120px;--h:45px;"><strong>Programação</strong></article>
+              <article class="sap-diagram-node sap-diagram-decision" data-sap-node="alteracao-pedido" tabindex="0" role="button" style="--x:1080px;--y:104px;--w:75px;--h:75px;"><strong>Alteração<br>de pedido?</strong></article>
+              <article class="sap-diagram-node sap-diagram-process sap-diagram-node--compact" data-sap-node="liberado-mrp" tabindex="0" role="button" style="--x:1185px;--y:113px;--w:105px;--h:50px;"><strong>Liberado MRP</strong></article>
+              <article class="sap-diagram-node sap-diagram-terminal sap-diagram-finish" data-sap-node="fim" tabindex="0" role="button" style="--x:1202px;--y:205px;--w:70px;--h:40px;"><strong>Fim</strong></article>
+
+              <span class="sap-route-badge sap-route-badge--yes" style="--x:518px;--y:54px;" aria-label="Sim — Remanejamento ou filial segue para lista conforme estoque">S</span>
+              <span class="sap-route-badge sap-route-badge--no" style="--x:376px;--y:102px;" aria-label="Não — Remanejamento ou filial segue para faturamento antecipado">N</span>
+
+              <span class="sap-route-badge sap-route-badge--yes" style="--x:511px;--y:114px;" aria-label="Sim — Faturamento antecipado segue para lista padrão">S</span>
+              <span class="sap-route-badge sap-route-badge--no" style="--x:416px;--y:170px;" aria-label="Não — Faturamento antecipado segue para FG padrão">N</span>
+
+              <span class="sap-route-badge sap-route-badge--no" style="--x:392px;--y:202px;" aria-label="Não — FG padrão segue para atendimento de Engenharia de Projetos">N</span>
+              <span class="sap-route-badge sap-route-badge--yes" style="--x:462px;--y:263px;" aria-label="Sim — FG padrão segue para atendimento de Engenharia de Processos">S</span>
+
+              <span class="sap-route-badge sap-route-badge--no" style="--x:621px;--y:511px;" aria-label="Não — Sem itens novos, seguir diretamente para integrar LT SAP">N</span>
+              <span class="sap-route-badge sap-route-badge--yes" style="--x:589px;--y:584px;" aria-label="Sim — Com itens novos, completar cadastros dos itens">S</span>
+
+              <span class="sap-route-badge sap-route-badge--yes" style="--x:905px;--y:501px;" aria-label="Sim — Itens ampliados seguem para cadastros de processos SAP">S</span>
+              <span class="sap-route-badge sap-route-badge--no" style="--x:865px;--y:574px;" aria-label="Não — Itens não ampliados devem ser ampliados antes de continuar">N</span>
+
+              <span class="sap-route-badge sap-route-badge--yes" style="--x:1126px;--y:78px;" aria-label="Sim — Alteração de pedido retorna para definição de características">S</span>
+              <span class="sap-route-badge sap-route-badge--no" style="--x:1159px;--y:151px;" aria-label="Não — Sem alteração de pedido, liberar MRP">N</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-boundary" aria-hidden="true"><span></span></div>
+    <section class="training-section" id="treinamentos" aria-labelledby="trainingTitle">
+      <div class="shell">
+        <div class="section-heading section-heading-wide training-heading reveal">
+          <div>
+            <span class="section-kicker">TREINAMENTOS DA ENGENHARIA DE PROCESSOS</span>
+            <h2 id="trainingTitle">Biblioteca operacional para aprender, consultar e executar os processos no SAP.</h2>
+          </div>
+          <p>Selecione um tema para acessar a orientação do treinamento, alternar entre assuntos, anexar materiais de apoio e visualizar conteúdos diretamente no portal sempre que o formato permitir.</p>
+        </div>
+
+        <div class="training-command-bar reveal">
+          <label class="training-search" for="trainingSearch">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input id="trainingSearch" type="search" placeholder="Buscar treinamento..." autocomplete="off" aria-label="Buscar treinamento por nome ou conteúdo">
+            <button class="filter-voice-button" id="trainingVoiceSearchButton" type="button" aria-label="Buscar treinamentos por voz" title="Buscar treinamentos por voz">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"></path></svg>
+            </button>
+          </label>
+          <div class="training-command-meta">
+            <span id="trainingResultCount">09 tópicos disponíveis</span>
+            <button id="trainingClearSearch" type="button" hidden>Limpar busca</button>
+          </div>
+        </div>
+
+        <div class="training-learning-layout reveal">
+          <aside class="training-catalog-panel" aria-label="Catálogo de treinamentos">
+            <div class="training-catalog-heading">
+              <span>CATÁLOGO</span>
+              <strong>Trilha SAP · Engenharia de Processos</strong>
+              <p>Escolha um assunto para abrir o conteúdo correspondente.</p>
+            </div>
+            <div class="training-catalog" id="trainingCatalog" role="list"></div>
+          </aside>
+
+          <section class="training-detail-panel" id="trainingDetailPanel" aria-live="polite" aria-label="Conteúdo do treinamento selecionado"></section>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <button class="ai-assistant-trigger" id="aiAssistantTrigger" type="button" aria-controls="aiAssistantPanel" aria-expanded="false" title="Abrir Assistente IA">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3a7 7 0 0 0-7 7v4a4 4 0 0 0 4 4h1"></path>
+      <path d="M12 3a7 7 0 0 1 7 7v4a4 4 0 0 1-4 4h-1"></path>
+      <path d="M9 9h.01M15 9h.01"></path>
+      <path d="M9 13c1.8 1.5 4.2 1.5 6 0"></path>
+    </svg>
+    <span>Assistente IA</span>
+    <i class="ai-assistant-trigger__status" id="aiAssistantTriggerStatus" aria-hidden="true"></i>
+  </button>
+
+  <aside class="ai-assistant-panel" id="aiAssistantPanel" aria-label="Assistente IA da Engenharia de Processos" aria-hidden="true">
+    <header class="ai-assistant-header">
+      <div class="ai-assistant-heading">
+        <span>ASSISTENTE IA</span>
+        <strong>Engenharia de Processos</strong>
+        <small id="aiAssistantModel">Pronto para consultar o portal</small>
+      </div>
+      <div class="ai-assistant-header-actions">
+        <span class="ai-assistant-status" id="aiAssistantStatus"><i></i>Verificando...</span>
+        <button class="ai-assistant-clear" id="aiAssistantClear" type="button" title="Limpar conversa" aria-label="Limpar conversa">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13"></path></svg>
+        </button>
+        <button class="ai-assistant-close" id="aiAssistantClose" type="button" aria-label="Fechar Assistente IA">×</button>
+      </div>
+    </header>
+
+    <div class="ai-assistant-intro">
+      <span>Pesquisa contextual nos dados do MES, treinamentos, processos, responsabilidades, sistemas e Fluxo SAP, com referências verificáveis.</span>
+    </div>
+
+    <div class="ai-assistant-messages" id="aiAssistantMessages" role="log" aria-live="polite" aria-relevant="additions"></div>
+
+    <div class="ai-assistant-suggestions" id="aiAssistantSuggestions" aria-label="Perguntas sugeridas">
+      <button type="button" data-ai-prompt="Qual fábrica tem mais máquinas?">Fábrica com mais máquinas</button>
+      <button type="button" data-ai-prompt="Quais unidades estão cadastradas no MES?">Unidades do MES</button>
+      <button type="button" data-ai-prompt="Quais são os tipos de máquinas e de apontamento do MES?">Tipos e apontamentos</button>
+      <button type="button" data-ai-prompt="Quantas máquinas existem por cidade no MES?">Máquinas por cidade</button>
+      <button type="button" data-ai-prompt="Quantas máquinas existem por setor no MES?">Máquinas por setor</button>
+      <button type="button" data-ai-prompt="Como realizar a montagem de um roteiro?">Como montar um roteiro</button>
+      <button type="button" data-ai-prompt="Explique resumidamente o fluxo SAP apresentado neste portal.">Explicar Fluxo SAP</button>
+      <button type="button" data-ai-prompt="Quais são as principais responsabilidades da Engenharia de Processos mostradas no portal?">Responsabilidades da área</button>
+      <button type="button" data-ai-prompt="Quais são as etapas do fluxo de Engenharia de Processos?">Etapas do processo</button>
+      <button type="button" data-ai-prompt="Quais sistemas estão disponíveis no portal?">Sistemas disponíveis</button>
+      <button type="button" data-ai-prompt="Quais treinamentos estão disponíveis?">Treinamentos disponíveis</button>
+    </div>
+
+    <form class="ai-assistant-form" id="aiAssistantForm">
+      <label for="aiAssistantInput">Pergunte ao assistente</label>
+      <div class="ai-assistant-composer">
+        <textarea id="aiAssistantInput" rows="1" maxlength="4000" placeholder="Digite ou fale sua pergunta..."></textarea>
+        <div class="ai-assistant-composer-actions">
+          <button class="ai-assistant-voice" id="aiAssistantVoice" type="button" aria-label="Falar mensagem" title="Falar mensagem">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+              <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"></path>
+            </svg>
+          </button>
+          <button class="ai-assistant-send" id="aiAssistantSend" type="submit" aria-label="Enviar pergunta" title="Enviar pergunta">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 8-16 8 3-8-3-8Z"></path><path d="M7 12h13"></path></svg>
+          </button>
+        </div>
+      </div>
+    </form>
+  </aside>
+
+  <footer class="portal-closing" id="sobre-portal" aria-label="Encerramento do Portal de Engenharia de Processos">
+    <div class="shell portal-closing__shell portal-closing__shell--balanced">
+      <div class="portal-closing__message portal-closing__message--primary">
+        <div class="portal-closing__message-content">
+          <span class="portal-closing__eyebrow">FACCHINI / ENGENHARIA DE PROCESSOS</span>
+
+          <h2>Menos caminhos. Mais contexto para decidir e executar.</h2>
+
+          <p>
+            Aplicações, estrutura, processos, Fluxo SAP e treinamentos reunidos em uma única experiência
+            para apoiar a execução, a padronização e a evolução contínua da Engenharia de Processos.
+          </p>
+
+          <div class="portal-closing__scope" aria-label="Escopo do portal">
+            <span>Aplicações internas</span>
+            <span>Fluxos &amp; processos</span>
+            <span>Treinamentos SAP</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="portal-closing__identity" aria-label="Identidade e governança do portal">
+        <div class="portal-closing__identity-head">
+          <div class="portal-closing__brand portal-closing__brand--final">
+            <strong>FACCHINI</strong>
+            <span>Engenharia de Processos</span>
+          </div>
+
+          <p class="portal-closing__identity-description">
+            Acesso centralizado a sistemas, estrutura e processos.
+          </p>
+        </div>
+
+        <div class="portal-closing__identity-meta">
+          <div class="portal-closing__actions portal-closing__actions--final">
+            <button class="portal-closing__governance" id="openGovernancePanelFooter" type="button">
+              Governança &amp; Liderança
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </footer>
+
+  <dialog class="training-viewer-dialog" id="trainingViewerDialog" aria-labelledby="trainingViewerTitle">
+    <div class="training-viewer-shell">
+      <header class="training-viewer-topbar">
+        <div>
+          <span>VISUALIZAÇÃO DO TREINAMENTO</span>
+          <strong id="trainingViewerTitle">Material de apoio</strong>
+        </div>
+        <button class="training-viewer-close" id="closeTrainingViewer" type="button" aria-label="Fechar visualização">×</button>
+      </header>
+      <div class="training-viewer-body" id="trainingViewerBody" data-training-modal="true"></div>
+    </div>
+  </dialog>
+
+  <dialog class="role-dialog" id="roleDialog" aria-labelledby="roleDialogTitle">
+    <div class="dialog-shell">
+      <button class="dialog-close" id="closeRoleDialog" type="button" aria-label="Fechar detalhes">×</button>
+      <span class="dialog-kicker" id="roleDialogGroup"></span>
+      <h2 id="roleDialogTitle"></h2>
+      <p class="dialog-summary" id="roleDialogSummary"></p>
+      <div class="dialog-divider"></div>
+      <div class="role-modal-section role-modal-team">
+        <div class="role-modal-heading">
+          <div>
+            <span class="role-modal-eyebrow">Equipe vinculada</span>
+            <h3>Ocupantes da função</h3>
+          </div>
+          <span class="role-team-count" id="roleDialogOccupantCount"></span>
+        </div>
+        <div class="role-dialog-occupants" id="roleDialogOccupants"></div>
+      </div>
+      <div class="dialog-divider"></div>
+      <div class="role-modal-section">
+        <span class="role-modal-eyebrow">Escopo do cargo</span>
+        <h3>Responsabilidades principais</h3>
+        <ul id="roleDialogResponsibilities"></ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="role-dialog person-dialog" id="personDialog" aria-labelledby="personDialogTitle">
+    <div class="dialog-shell">
+      <button class="dialog-close" id="closePersonDialog" type="button" aria-label="Fechar contato">×</button>
+      <span class="dialog-kicker">Contato corporativo</span>
+      <h2 id="personDialogTitle"></h2>
+      <p class="dialog-summary" id="personDialogRole"></p>
+      <div class="dialog-divider"></div>
+      <div class="contact-grid">
+        <div class="contact-item"><span>E-mail</span><strong id="personDialogEmail"></strong></div>
+        <div class="contact-item"><span>Ramal / Telefone</span><strong id="personDialogPhone"></strong></div>
+        <div class="contact-item"><span>Unidade</span><strong id="personDialogLocation"></strong></div>
+        <div class="contact-item"><span>Atuação</span><strong id="personDialogFocus"></strong></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="role-dialog responsibility-dialog" id="responsibilityDialog" aria-labelledby="responsibilityDialogTitle">
+    <div class="dialog-shell">
+      <button class="dialog-close" id="closeResponsibilityDialog" type="button" aria-label="Fechar detalhes">×</button>
+      <span class="dialog-kicker" id="responsibilityDialogGroup">Responsabilidade da área</span>
+      <h2 id="responsibilityDialogTitle"></h2>
+      <p class="dialog-summary" id="responsibilityDialogSummary"></p>
+      <div class="dialog-divider"></div>
+      <h3>Escopo detalhado</h3>
+      <ul id="responsibilityDialogDetails"></ul>
+    </div>
+  </dialog>
+
+
+  <dialog class="role-dialog sap-detail-dialog" id="sapDetailDialog" aria-labelledby="sapDetailTitle">
+    <div class="dialog-shell sap-detail-shell">
+      <button class="dialog-close" id="closeSapDetailDialog" type="button" aria-label="Fechar detalhes do fluxo SAP">×</button>
+      <div class="sap-detail-topline">
+        <span class="dialog-kicker">Detalhe do Macrofluxo SAP</span>
+        <span class="sap-detail-owner" id="sapDetailOwner"></span>
+      </div>
+      <div class="sap-detail-title-row">
+        <div>
+          <span class="sap-detail-critical" id="sapDetailCritical" hidden></span>
+          <h2 id="sapDetailTitle"></h2>
+        </div>
+      </div>
+      <p class="dialog-summary" id="sapDetailSummary"></p>
+      <div class="dialog-divider"></div>
+      <div class="sap-detail-grid">
+        <section>
+          <span class="role-modal-eyebrow">Contexto no fluxo</span>
+          <h3>Função da etapa</h3>
+          <p id="sapDetailContext"></p>
+        </section>
+        <section>
+          <span class="role-modal-eyebrow">Encaminhamento</span>
+          <h3>Próxima relação</h3>
+          <p id="sapDetailNext"></p>
+        </section>
+      </div>
+      <div class="sap-microflow-panel" id="sapMicroflowPanel" hidden>
+        <div class="sap-microflow-heading">
+          <div>
+            <span class="role-modal-eyebrow">Microfluxo</span>
+            <h3>Detalhamento do ponto crítico</h3>
+          </div>
+          <span id="sapMicroflowNumber"></span>
+        </div>
+        <p>Este ponto já está preparado para receber o MICRO FLUXO específico. A estrutura interativa está ativa; o conteúdo detalhado pode ser cadastrado posteriormente sem alterar o macrofluxo.</p>
+        <div class="sap-microflow-placeholder" aria-label="Estrutura preparada para microfluxo">
+          <span>Entrada</span><i aria-hidden="true"></i><span>Detalhamento</span><i aria-hidden="true"></i><span>Validação</span><i aria-hidden="true"></i><span>Saída</span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+
+  <dialog class="role-dialog governance-dialog" id="governanceDialog" aria-labelledby="governanceDialogTitle">
+    <div class="dialog-shell governance-dialog-shell">
+      <button class="dialog-close" id="closeGovernanceDialog" type="button" aria-label="Fechar governança e indicadores">×</button>
+      <span class="dialog-kicker">GOVERNANÇA DO PORTAL</span>
+      <h2 id="governanceDialogTitle">Versão, conectividade e indicadores locais.</h2>
+      <p class="dialog-summary">A disponibilidade cadastrada representa o estado operacional conhecido dos sistemas. O teste de conectividade é complementar e pode ser limitado pelas políticas de segurança do navegador ou da rede.</p>
+
+      <div class="governance-meta-grid" id="governanceMetaGrid"></div>
+
+      <div class="dialog-divider"></div>
+      <div class="governance-section-heading">
+        <div>
+          <span class="role-modal-eyebrow">Conectividade</span>
+          <h3>Saúde das aplicações</h3>
+        </div>
+        <button class="governance-action-button" id="checkSystemsHealthPanel" type="button">Atualizar agora</button>
+      </div>
+      <div class="governance-health-list" id="governanceHealthList"></div>
+
+      <div class="dialog-divider"></div>
+      <div class="governance-section-heading">
+        <div>
+          <span class="role-modal-eyebrow">Indicadores</span>
+          <h3>Uso neste navegador</h3>
+        </div>
+        <button class="governance-action-button governance-action-button--muted" id="resetPortalAnalytics" type="button">Zerar indicadores</button>
+      </div>
+      <div class="governance-analytics-grid" id="governanceAnalyticsGrid"></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  
+  
+  
+
+
+
+
+
+
+
+
+  <script src="portal-bootstrap.js?v=98.43.0"></script>
+</body>
+</html>

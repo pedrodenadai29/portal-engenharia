@@ -1,0 +1,79 @@
+/* V98.9: acabamento do portal; movimento apenas em opacity/transform. */
+#estrutura :is(.role-node--manager,.role-node--supervisor){height:auto!important;min-height:0!important;max-height:none!important;grid-template-rows:auto auto auto auto!important;gap:9px!important;align-content:start!important}
+#estrutura :is(.role-node--manager,.role-node--supervisor) .role-node__action{padding-top:6px!important;margin-top:0!important}
+#mes #mesApp .mes-kpis article{position:relative;overflow:hidden;background:linear-gradient(130deg,#fff 45%,#eff6fa);border:1px solid #d5e3ec;border-top:3px solid #467e9b;padding:22px 24px;box-shadow:0 5px 18px #183b5010;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+#mes #mesApp .mes-kpis article::after{content:'';position:absolute;width:85px;height:85px;border:1px solid #5586a220;border-radius:50%;right:-25px;top:-25px;pointer-events:none;box-shadow:0 0 0 15px #5586a209}
+#mes #mesApp .mes-kpis article:nth-child(2){border-top-color:#328775;background:linear-gradient(130deg,#fff 45%,#edf8f4)}
+#mes #mesApp .mes-kpis article:nth-child(3){border-top-color:#a94a62;background:linear-gradient(130deg,#fff 45%,#faf0f3)}
+#mes #mesApp .mes-kpis article:nth-child(4){border-top-color:#7b6c9f;background:linear-gradient(130deg,#fff 45%,#f4f1fa)}
+#mes #mesApp .mes-kpis article>span{font-weight:650;color:#395b70}
+#mes #mesApp .mes-kpis article strong{color:#23495f}
+#mes #mesApp .mes-readiness-item{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+@media(hover:hover){
+ #mes #mesApp .mes-kpis article:hover{transform:translateY(-3px);box-shadow:0 10px 24px #183b501c;border-color:#80a6be}
+ #mes #mesApp .mes-readiness-item:hover{transform:translateY(-3px);box-shadow:0 9px 22px #24584718;border-color:#6daea0}
+}
+#mes #mesApp .mes-curve-readout{grid-template-columns:minmax(410px,2.4fr) repeat(3,minmax(110px,1fr)) minmax(140px,.85fr)}
+#mes #mesApp .mes-curve-context{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+#mes #mesApp .mes-curve-context .mes-view-tabs{flex-shrink:0}
+#mes #mesApp .mes-curve-context>strong{font-size:14px;white-space:normal}
+.training-preview-panel .training-preview-content,.training-viewer-body .training-preview-content{background:#f8fafc!important;color:#243b4b!important}
+.training-preview-content :is(.training-preview-text,.training-extracted){background:#fff!important;color:#243b4b!important;font-size:16px!important;line-height:1.75!important;font-family:inherit!important;letter-spacing:normal!important;padding:22px!important}
+.training-extracted p{color:#243b4b!important;font-size:16px!important;line-height:1.75!important;margin:0 0 18px!important}
+.training-extracted small{display:inline-block;color:#52697a!important;font-size:12px!important;font-weight:600;margin-bottom:4px}
+.training-preview-unavailable :is(strong,p),.training-preview-empty :is(strong,p){color:#2d475b!important;line-height:1.65!important}
+.training-preview-unavailable p,.training-preview-empty p{font-size:15px!important}
+@media(max-width:1150px){#mes #mesApp .mes-curve-readout{grid-template-columns:repeat(3,minmax(0,1fr))}#mes #mesApp .mes-curve-context{grid-column:1/-1;justify-content:flex-start;flex-wrap:wrap}#mes #mesApp .mes-curve-readout>.mes-curve-controls{grid-column:1/-1;flex-direction:row;border-left:0;border-top:1px solid #dce6ed}}
+@media(max-width:500px){#mes #mesApp .mes-curve-context{gap:8px} .training-preview-content :is(.training-preview-text,.training-extracted){padding:16px!important}}
+@media(prefers-reduced-motion:reduce){#mes #mesApp :is(.mes-kpis article,.mes-readiness-item){transition:none!important;transform:none!important}}
+/* V98.10 — painéis estáveis e estado inicial legível. */
+#treinamentos .training-learning-layout{align-items:start!important}
+#treinamentos :is(.training-catalog-panel,.training-detail-panel){height:clamp(620px,82vh,820px)!important;min-height:0!important;max-height:none!important;box-sizing:border-box!important;overflow:hidden!important;position:relative!important;top:auto!important}
+#treinamentos .training-catalog-panel{display:flex!important;flex-direction:column!important}
+#treinamentos .training-catalog-heading{flex:none!important}
+#treinamentos .training-catalog{flex:1!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;display:flex!important;flex-direction:column!important;scrollbar-width:thin;scrollbar-color:#8ea6b6 #eff4f7}
+#treinamentos .training-topic-button{flex:none!important}
+#treinamentos .training-detail-panel{display:grid!important;grid-template-rows:auto minmax(0,1fr)!important;align-content:stretch!important;gap:16px!important}
+#treinamentos .training-detail-scroll{min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#8ea6b6 #eff4f7;padding-right:8px;display:flex;flex-direction:column;gap:18px}
+#treinamentos .training-detail-scroll>*{flex-shrink:0}
+#treinamentos .training-material-workspace{align-items:start!important}
+#treinamentos .training-preview-panel{height:440px!important;min-height:0!important;display:flex!important;flex-direction:column!important;background:#f3f7fa!important;border-color:#cbdbe6!important;box-shadow:0 5px 16px #213c4d12!important}
+#treinamentos .training-preview-empty{display:flex!important;flex:1!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-height:0!important;padding:24px!important;gap:14px!important;background:#f3f7fa!important}
+#treinamentos .training-preview-empty strong{color:#25495f!important;font-size:20px!important}
+#treinamentos .training-preview-empty p{color:#486375!important;font-size:15px!important;line-height:1.65!important;text-align:center!important}
+#treinamentos .training-preview-empty__icon{color:#426b84!important;background:#e6eff5!important}
+#treinamentos .training-preview-header{flex:none;background:#203f53!important}
+#treinamentos .training-preview-content{flex:1;min-height:0!important;height:auto!important;overflow:auto!important}
+#treinamentos .training-preview-content :is(.training-extracted,.training-preview-text){max-height:none!important}
+#treinamentos .training-preview-content :is(video,iframe,img){max-height:100%!important}
+@media(max-width:700px){#treinamentos :is(.training-catalog-panel,.training-detail-panel){height:600px!important}#treinamentos .training-preview-panel{height:380px!important}}
+
+/* V98.11 — conteúdo compacto, contraste e rolagem contida somente no detalhe. */
+#treinamentos .training-detail-panel{gap:10px!important}
+#treinamentos .training-detail-topline{min-height:60px!important;margin:0!important;padding:0 0 10px!important;gap:12px!important}
+#treinamentos .training-detail-scroll{gap:10px;overscroll-behavior-y:contain;scrollbar-gutter:stable}
+#treinamentos :is(.training-detail-intro,.training-guidance-panel){margin:0!important;padding:14px 16px!important}
+#treinamentos .training-guidance-panel{gap:12px!important}
+#treinamentos :is(.training-detail-intro,.training-guidance-panel) p{margin:5px 0 0!important;line-height:1.55!important}
+#treinamentos .training-material-workspace{gap:12px!important;margin:0!important}
+#treinamentos .training-resource-heading{margin:0!important;padding:14px 16px!important}
+#treinamentos .training-drop-hint{margin:0!important;padding:9px 16px!important}
+#treinamentos .training-topic-button:not(.is-active){background:#e7eff5!important;border:1px solid #aabfce!important;box-shadow:0 2px 5px #193f5010!important;opacity:1!important}
+#treinamentos .training-topic-button:not(.is-active) .training-topic-copy strong{color:#233f53!important}
+#treinamentos .training-topic-button:not(.is-active) .training-topic-copy small{color:#4a6072!important}
+#treinamentos .training-topic-button:not(.is-active) :is(.training-topic-index,.training-topic-arrow){color:#365a70!important}
+#treinamentos .training-topic-button:not(.is-active) .training-topic-index{background:#d0e0ec!important}
+#treinamentos .training-topic-button:focus-visible{outline:3px solid #246889!important;outline-offset:2px!important}
+@media(hover:hover){#treinamentos .training-topic-button:not(.is-active):hover{background:#dbe9f3!important;border-color:#638aa4!important}}
+
+/* Resolve the real height before anchor navigation; measured sections stay stable. */
+.portal-deferred-section.portal-navigation-measured{content-visibility:visible!important;contain-intrinsic-size:none!important}
+.portal-nav-heading{transform:none!important;transition:none!important}
+
+/* V98.15: composite a dark surface rather than repainting a full-screen color on scroll. */
+#portalAmbientBackdrop { background-color:#eef0f3!important; transition:none!important;will-change:auto; }
+#portalAmbientBackdrop::before { content:"";position:absolute;inset:0;background:#15161a;opacity:var(--ambient-dark-opacity,0);pointer-events:none;will-change:opacity; }
+#pageProgress { width:100%!important;transform:scaleX(0);transform-origin:left center;transition:none!important; }
+.portal-motion-paused, .portal-motion-paused *, .portal-motion-paused::before, .portal-motion-paused::after,
+.portal-motion-paused *::before, .portal-motion-paused *::after,
+.is-page-hidden *, .is-page-hidden *::before, .is-page-hidden *::after { animation-play-state:paused!important; }

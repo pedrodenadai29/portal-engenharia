@@ -1,0 +1,121 @@
+/* Portal V98.15 — abertura fluida WebGL com tipografia técnica modernizada. */
+#portalIntro[hidden]{display:none!important}
+#portalIntro{
+  position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;
+  background:#060607;color:#f5f5f6;pointer-events:auto;touch-action:none;overscroll-behavior:contain;
+  isolation:isolate;contain:strict;opacity:1;
+  animation:portal-intro-exit 320ms cubic-bezier(.4,0,.2,1) 2440ms forwards;
+}
+#portalIntro::before{
+  content:"";position:absolute;inset:-22%;z-index:0;opacity:.84;
+  background:
+    radial-gradient(ellipse at 18% 58%,rgba(181,21,53,.72) 0 12%,rgba(117,12,33,.30) 26%,transparent 54%),
+    radial-gradient(ellipse at 76% 34%,rgba(165,169,177,.24) 0 11%,rgba(72,74,82,.16) 30%,transparent 58%),
+    radial-gradient(ellipse at 54% 80%,rgba(113,10,30,.40) 0 14%,transparent 49%);
+  filter:none;transform:scale(1.08) rotate(-5deg);
+  animation:portal-intro-fallback-fluid 2800ms cubic-bezier(.45,0,.25,1) both;
+  will-change:transform;
+}
+#portalIntro.portal-intro--webgl::before{display:none;animation:none;will-change:auto}
+#portalIntro .portal-intro__canvas{
+  position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block;opacity:0;
+  transform:translateZ(0);will-change:opacity;
+}
+#portalIntro.portal-intro--webgl .portal-intro__canvas{opacity:1}
+#portalIntro .portal-intro__shade{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 49%,rgba(7,7,8,.02) 20%,rgba(3,3,4,.18) 68%,rgba(3,3,4,.62) 100%),
+    linear-gradient(180deg,rgba(4,4,5,.14),rgba(4,4,5,.02) 44%,rgba(4,4,5,.31));
+}
+#portalIntro .portal-intro__content{
+  position:relative;z-index:3;display:grid;place-items:center;width:min(92vw,1120px);padding:32px;box-sizing:border-box;
+}
+#portalIntro .portal-intro__title{
+  --intro-accent:#d61d3b;
+  position:relative;margin:0;padding:16px 30px 15px;color:transparent;text-align:center;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:clamp(18px,2.25vw,31px);font-weight:580;
+  line-height:1.08;letter-spacing:.235em;text-indent:.235em;text-transform:uppercase;
+  background:linear-gradient(105deg,#f7f7f8 0%,#bfc2c8 34%,#fff 52%,#c9cbd0 70%,#f4f4f5 100%);
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 5px 20px rgba(0,0,0,.38));opacity:0;transform:translateY(7px) scale(.99);
+  animation:portal-intro-title 720ms cubic-bezier(.2,.78,.2,1) 220ms forwards;
+}
+#portalIntro .portal-intro__title::before,
+#portalIntro .portal-intro__title::after{
+  content:"";position:absolute;top:50%;width:clamp(28px,7vw,92px);height:1px;
+  background:linear-gradient(90deg,transparent,rgba(235,237,240,.72));
+  box-shadow:0 0 16px rgba(214,29,59,.24);opacity:0;transform:scaleX(.25);
+  animation:portal-intro-rule 620ms cubic-bezier(.2,.8,.2,1) 520ms forwards;
+}
+#portalIntro .portal-intro__title::before{right:100%;transform-origin:right center}
+#portalIntro .portal-intro__title::after{left:100%;transform:scaleX(-.25);transform-origin:left center}
+#portalIntro .portal-intro__content::before,
+#portalIntro .portal-intro__content::after{
+  content:"";position:absolute;width:12px;height:12px;opacity:0;
+  border-color:rgba(214,29,59,.82);filter:drop-shadow(0 0 10px rgba(214,29,59,.26));
+  animation:portal-intro-corner 520ms ease-out 650ms forwards;
+}
+#portalIntro .portal-intro__content::before{left:11%;top:calc(50% - 29px);border-left:1px solid;border-top:1px solid}
+#portalIntro .portal-intro__content::after{right:11%;bottom:calc(50% - 29px);border-right:1px solid;border-bottom:1px solid}
+@keyframes portal-intro-title{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes portal-intro-rule{to{opacity:.88;transform:scaleX(1)}}
+@keyframes portal-intro-corner{to{opacity:.78}}
+@keyframes portal-intro-exit{to{opacity:0;visibility:hidden}}
+@keyframes portal-intro-fallback-fluid{0%{transform:scale(1.09) rotate(-7deg) translate3d(-2%,1%,0)}55%{transform:scale(1.03) rotate(-2deg) translate3d(3%,-2%,0)}100%{transform:scale(1.08) rotate(3deg) translate3d(-1%,2%,0)}}
+@media(max-width:700px){
+  #portalIntro .portal-intro__content{padding:22px;width:94vw}
+  #portalIntro .portal-intro__title{font-size:clamp(15px,4.8vw,22px);letter-spacing:.16em;text-indent:.16em;padding-inline:18px}
+  #portalIntro .portal-intro__title::before,#portalIntro .portal-intro__title::after{width:clamp(16px,5vw,42px)}
+  #portalIntro .portal-intro__content::before{left:5%}
+  #portalIntro .portal-intro__content::after{right:5%}
+}
+@media(prefers-reduced-motion:reduce){#portalIntro{display:none!important}#portalIntro *{animation:none!important}}
+
+/* Pause the portal behind the opening and during ordered initialization. */
+html.portal-booting body > :not(#portalIntro),
+html.portal-booting body > :not(#portalIntro) *,
+html.portal-booting body > :not(#portalIntro)::before,
+html.portal-booting body > :not(#portalIntro)::after,
+html.portal-booting body > :not(#portalIntro) *::before,
+html.portal-booting body > :not(#portalIntro) *::after { animation-play-state:paused!important; }
+html.portal-booting { overflow:hidden; }
+html.portal-booting body > :not(#portalIntro) { pointer-events:none; }
+
+/* V98.16: the hero is already painted underneath the splash. Resume its
+   CSS rotors on the same turn as splash removal, independently of app scripts. */
+@media (prefers-reduced-motion: no-preference) {
+  html.portal-booting.portal-intro-finished #hero *,
+  html.portal-booting.portal-intro-finished #hero *::before,
+  html.portal-booting.portal-intro-finished #hero *::after { animation-play-state:running!important; }
+}
+
+/* V98.17 — cover visible from markup; its clock starts only when initialized. */
+#portalIntro:not(.portal-intro--running),
+#portalIntro:not(.portal-intro--running)::before,
+#portalIntro:not(.portal-intro--running) *,
+#portalIntro:not(.portal-intro--running) *::before,
+#portalIntro:not(.portal-intro--running) *::after { animation-play-state:paused!important; }
+@media (prefers-reduced-motion:no-preference) {
+  #heroTitle, #hero .hero-description, #hero .hero-actions, #hero .hero-facts, #heroVisual {
+    opacity:0;transform:translate3d(0,14px,0);
+  }
+  html.portal-revealing #heroTitle,
+  html.portal-revealing #hero .hero-description,
+  html.portal-revealing #hero .hero-actions,
+  html.portal-revealing #hero .hero-facts,
+  html.portal-revealing #heroVisual {
+    animation:portal-hero-arrive 640ms cubic-bezier(.2,.7,.2,1) both;
+  }
+  html.portal-revealing #hero .hero-description { animation-delay:40ms; }
+  html.portal-revealing #hero .hero-actions { animation-delay:80ms; }
+  html.portal-revealing #hero .hero-facts { animation-delay:120ms; }
+  html.portal-revealing #heroVisual { animation-delay:40ms; }
+  html.portal-booting.portal-revealing #heroTitle,
+  html.portal-booting.portal-revealing #hero .hero-description,
+  html.portal-booting.portal-revealing #hero .hero-actions,
+  html.portal-booting.portal-revealing #hero .hero-facts,
+  html.portal-booting.portal-revealing #heroVisual { animation-play-state:running!important; }
+}
+/* Nonzero starting opacity is covered by the opaque splash at the crossover. */
+@keyframes portal-hero-arrive { from {opacity:.2;transform:translate3d(0,14px,0)} to {opacity:1;transform:translate3d(0,0,0)} }
