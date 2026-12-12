@@ -1,0 +1,1095 @@
+/* V98.6 — superfícies leves e hierarquia visual operacional. */
+#mes #mesApp{--mes-ink:#19384c;--mes-muted:#62798a;--mes-line:#dce6ed}
+#mes #mesApp :is(.mes-map-card,.mes-city-panel,.mes-detail,.mes-curve-card,.mes-status-card){border:1px solid var(--mes-line);border-radius:22px;box-shadow:0 8px 24px #213a5010;background:#fff}
+#mes #mesApp .mes-kpis{gap:18px;margin-bottom:28px}
+#mes #mesApp .mes-kpis article{padding:24px 26px;border-radius:18px;border-top-width:4px;box-shadow:0 6px 20px #19384c0b;min-height:148px}
+#mes #mesApp .mes-kpis article strong{font-size:clamp(28px,3vw,44px);font-variant-numeric:tabular-nums;letter-spacing:-.04em;margin:12px 0 6px}
+#mes #mesApp .mes-kpis article small{font-size:12px;letter-spacing:.02em}
+#mes #mesApp .mes-card-heading h3{color:var(--mes-ink);letter-spacing:-.025em;line-height:1.22}
+#mes #mesApp .mes-eyebrow{font-size:10px;font-weight:750;letter-spacing:.16em;display:block;margin-bottom:9px}
+#mes #mesApp .mes-chip{border:1px solid #d9e5ed;background:#f2f7fa;color:#3d5e73;border-radius:100px;padding:8px 12px;line-height:1.4;font-size:11px;white-space:normal;text-align:center}
+#mes #mesApp .mes-city-card{border:1px solid #e0e8ee;border-left:3px solid #5085a1;border-radius:14px;padding:19px 18px;background:#f8fafc;box-shadow:none;transition:border-color .15s,background-color .15s}
+#mes #mesApp .mes-city-card:hover{background:#edf5f9;border-color:#8eafc2}
+#mes #mesApp .mes-city-card.is-selected{background:#fff5f6;border-color:#af304b}
+#mes #mesApp .mes-city-number{font-variant-numeric:tabular-nums}
+#mes #mesApp .mes-city-meta{line-height:1.7;color:#536d80}
+#mes #mesApp .mes-curve-card{padding:0 24px 24px;border-top:0;overflow:hidden}
+#mes #mesApp .mes-curve-card>.mes-card-heading{margin:0 -24px 22px;padding:25px 28px;background:linear-gradient(110deg,#19394e,#285770);border:0;min-height:104px;box-sizing:border-box}
+#mes #mesApp .mes-curve-card>.mes-card-heading :is(h3,.mes-eyebrow){color:#fff}
+#mes #mesApp .mes-curve-card>.mes-card-heading .mes-eyebrow{color:#c4dce8}
+#mes #mesApp .mes-curve-card>.mes-card-heading .mes-chip{background:#ffffff12;border-color:#ffffff35;color:#e2eff6}
+#mes #mesApp .mes-view-tabs{border:1px solid #d9e5ee;background:#f0f5f9;padding:4px;border-radius:12px;gap:4px;margin-bottom:18px}
+#mes #mesApp .mes-view-tabs button{border:0;border-radius:8px;padding:10px 18px;box-shadow:none;color:#496579}
+#mes #mesApp .mes-view-tabs button[aria-selected=true]{background:#fff;color:#19394e;box-shadow:0 2px 7px #203c5114}
+#mes #mesApp .mes-curve-readout{border:1px solid #dce6ed;border-radius:14px;background:#f8fbfd;overflow:hidden}
+#mes #mesApp .mes-curve-readout>strong{background:#edf4f8;color:#23495f;font-size:18px;line-height:1.5}
+#mes #mesApp .mes-curve-readout b{font-variant-numeric:tabular-nums;font-size:28px;letter-spacing:-.035em;color:#254e68}
+#mes #mesApp .mes-curve-readout>span:nth-child(3) b{color:#a82b47}
+#mes #mesApp .mes-curve-controls{justify-content:flex-end;gap:10px;margin:14px 0}
+#mes #mesApp .mes-curve-controls button{background:#f4f7fa;border:1px solid #dce6ed;border-radius:30px;color:#3c586a;padding:8px 14px}
+#mes #mesApp .mes-curve-controls button[aria-pressed=false]{opacity:.5;text-decoration:line-through}
+#mes #mesApp .mes-curve-period{padding:14px 18px;background:#f3f7fa;border-radius:12px;color:#3f6177;gap:18px}
+#mes #mesApp .mes-curve-period input{accent-color:#285770}
+#mes #mesApp .mes-status-card{padding:26px}
+#mes #mesApp .mes-readiness-item{background:#f5faf9;border:1px solid #d9e9e4;border-top:3px solid #388e7e;border-radius:14px;box-shadow:none}
+#mes #mesApp .mes-ready-summary>div{border-radius:14px;padding:18px;border-bottom-width:3px}
+#mes #mesApp .mes-unit-card{border-radius:12px;background:#f6f9fc;border:1px solid #dce6ed}
+#mes #mesApp .mes-filters{padding:18px;background:#f4f8fb;border:1px solid #e1e9ee;border-radius:14px}
+#mes #mesApp .mes-table thead th{background:#edf3f7;color:#294d63;border-bottom:2px solid #cedfe9}
+#mes #mesApp .mes-table tbody tr:nth-child(even){background:#f8fafc}
+#mes #mesApp .mes-table td{border-bottom-color:#e6edf2}
+#mes #mesApp .mes-pagination{padding:14px 0;color:#5d7384}
+#mes #mesApp .mes-map-stage{contain:layout!important}
+.mes-place-panel{border:1px solid #c6d9e5;border-radius:18px;box-shadow:0 12px 40px #17364d30}
+.mes-place-panel>header{background:linear-gradient(110deg,#19394e,#2c5b72);padding:20px 20px 18px;border:0;color:#fff}
+.mes-place-panel>header strong{font-size:17px;letter-spacing:-.02em}
+.mes-place-panel>header button{color:#fff;border:1px solid #ffffff30;border-radius:8px;width:30px;height:30px;line-height:1}
+.mes-place-body{background:#f5f9fc;padding:16px;scrollbar-width:thin;scrollbar-color:#94b0c3 #eef4f8}
+.mes-place-total{background:#e9f3f1;border:1px solid #d2e7e1;border-left:3px solid #278773;border-radius:9px;padding:11px 12px;color:#2c615b;font-size:12px}
+.mes-place-unit{position:relative;background:#fff;border-color:#dce7ef;border-radius:12px;padding:14px 32px 14px 14px;margin:9px 0;transition:background-color .15s,border-color .15s}
+.mes-place-unit:after{content:'›';position:absolute;right:14px;top:18px;font-size:22px;color:#638aa0}
+.mes-place-unit strong{color:#24475e;font-size:12px}.mes-place-unit span{color:#577284;line-height:1.6}
+.mes-place-unit:hover,.mes-place-unit:focus-visible{background:#eef6fb;border-color:#83a9c1;outline:2px solid transparent}
+.mes-place-all{display:block;width:100%;padding:12px;text-align:center;background:#fff;border:1px solid #dae5ed;border-radius:10px;margin-top:12px;color:#284f68}
+.ai-source-links{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.ai-source-links a{font-size:11px;color:#245b77;background:#edf5fa;border:1px solid #cddfea;border-radius:8px;padding:7px 10px;text-decoration:none;overflow-wrap:anywhere}.ai-source-links a:hover{background:#dfedf5}.ai-message__body{white-space:pre-wrap;overflow-wrap:anywhere}
+.training-extracted{padding:20px;max-height:480px;overflow:auto;color:#29465a;line-height:1.7}.training-extracted small{color:#667e90;font-size:10px}
+@media(max-width:700px){#mes #mesApp .mes-kpis article{padding:18px;min-height:130px}#mes #mesApp .mes-curve-card{padding:0 12px 16px}#mes #mesApp .mes-curve-card>.mes-card-heading{margin:0 -12px 18px;padding:20px 18px;flex-wrap:wrap}#mes #mesApp .mes-status-card{padding:18px}#mes #mesApp .mes-curve-readout b{font-size:23px}}
+@media(prefers-reduced-motion:reduce){#mes #mesApp *, .mes-place-panel *{scroll-behavior:auto;transition:none!important;animation:none!important}}
+/* V98.7 — cabeçalhos consistentes, proporções compactas e créditos por hover. */
+#mes #mesApp :is(.mes-map-card,.mes-city-panel,.mes-status-card,.mes-curve-card){padding:0 20px 20px!important;border-top:0;background:#fff}
+#mes #mesApp :is(.mes-map-card,.mes-city-panel,.mes-status-card,.mes-curve-card)>.mes-card-heading{margin:0 -20px 18px;padding:20px 22px;min-height:88px;box-sizing:border-box;gap:14px;border:0;border-radius:21px 21px 0 0;background:linear-gradient(110deg,#19394e,#285770);align-items:center}
+#mes #mesApp :is(.mes-map-card,.mes-city-panel,.mes-status-card,.mes-curve-card)>.mes-card-heading h3{color:#fff;font-size:22px;line-height:1.25;margin:0}
+#mes #mesApp :is(.mes-map-card,.mes-city-panel,.mes-status-card,.mes-curve-card)>.mes-card-heading .mes-eyebrow{color:#c4dce8;font-size:10px;margin-bottom:7px}
+#mes #mesApp :is(.mes-map-card,.mes-city-panel,.mes-status-card,.mes-curve-card)>.mes-card-heading .mes-chip{background:#ffffff12;border-color:#ffffff35;color:#e2eff6}
+#mes #mesApp .mes-curve-readout>strong{font-size:16px;padding:15px 18px}
+#mes #mesApp .mes-curve-readout>span{padding:15px 18px;font-size:12px}
+#mes #mesApp .mes-curve-readout b{font-size:23px;margin-top:4px}
+#mes #mesApp .mes-view-tabs{margin-bottom:12px}
+#mes #mesApp .mes-view-tabs button{padding:8px 15px;font-size:13px}
+#mes #mesApp .mes-curve-controls{margin:10px 0;gap:8px}
+#mes #mesApp .mes-curve-controls button{font-size:12px;padding:7px 12px}
+#mes #mesApp .mes-curve-period{padding:11px 15px;font-size:13px}
+#mes #mesApp #mesCurve svg{aspect-ratio:1000/340}
+#mes #mesApp .maplibregl-ctrl-attrib.maplibregl-compact{border:1px solid #cfdee8;border-radius:14px;background:#fffffff5;box-shadow:0 3px 12px #19394e18;font-family:inherit;font-size:11px;line-height:1.6;max-width:min(320px,calc(100vw - 80px))}
+#mes #mesApp .maplibregl-ctrl-attrib-inner{color:#3b5669;padding:4px 8px;white-space:normal}
+#mes #mesApp .maplibregl-ctrl-attrib a{color:#285770;text-decoration:underline}
+@media(max-width:700px){
+ #mes #mesApp :is(.mes-map-card,.mes-city-panel,.mes-status-card,.mes-curve-card){padding:0 14px 16px!important}
+ #mes #mesApp :is(.mes-map-card,.mes-city-panel,.mes-status-card,.mes-curve-card)>.mes-card-heading{margin:0 -14px 14px;padding:18px;align-items:flex-start;min-height:0}
+ #mes #mesApp :is(.mes-map-card,.mes-city-panel,.mes-status-card,.mes-curve-card)>.mes-card-heading h3{font-size:20px}
+ #mes #mesApp .mes-curve-readout>strong,#mes #mesApp .mes-curve-readout>span{padding:12px;font-size:13px}
+ #mes #mesApp .mes-curve-readout b{font-size:21px}
+ .training-file-actions{flex-wrap:wrap}
+}
+/* V98.8 — resumo da evolução em uma linha de cinco colunas. */
+#mes #mesApp .mes-readiness-heading{min-height:0;align-items:center}
+#mes #mesApp .mes-readiness-value{margin:7px 0 4px;line-height:1.15}
+#mes #mesApp .mes-readiness-item{padding:16px}
+#mes #mesApp .mes-curve-readout{grid-template-columns:minmax(250px,1.65fr) repeat(3,minmax(0,1fr)) minmax(150px,.85fr);min-height:0;margin:0 0 12px;padding:0;align-items:stretch}
+#mes #mesApp .mes-curve-context{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:12px 16px;background:#edf4f8;min-width:0}
+#mes #mesApp .mes-curve-context>strong{font-size:16px;line-height:1.4;color:#23495f}
+#mes #mesApp .mes-curve-context .mes-view-tabs{width:fit-content;max-width:100%;margin:0;padding:3px;gap:3px}
+#mes #mesApp .mes-curve-context .mes-view-tabs button{padding:7px 10px;font-size:12px;white-space:normal}
+#mes #mesApp .mes-curve-readout>span{display:flex;flex-direction:column;justify-content:center;padding:12px 16px;border-top:0;border-left:1px solid #dce6ed}
+#mes #mesApp .mes-curve-readout>.mes-curve-controls{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:6px;margin:0;padding:12px;border-left:1px solid #dce6ed}
+#mes #mesApp .mes-curve-readout>.mes-curve-controls button{justify-content:center;margin:0;padding:7px 10px}
+@media(max-width:1000px){
+ #mes #mesApp .mes-curve-readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #mes #mesApp .mes-curve-context{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
+ #mes #mesApp .mes-curve-readout>.mes-curve-controls{grid-column:1/-1;flex-direction:row;border-left:0;border-top:1px solid #dce6ed}
+ #mes #mesApp .mes-curve-readout>span{border-top:1px solid #dce6ed;padding:12px}
+ #mes #mesApp .mes-curve-readout>span:nth-child(2){border-left:0}
+}
+@media(max-width:500px){
+ #mes #mesApp .mes-curve-context{align-items:flex-start;flex-direction:column}
+ #mes #mesApp .mes-curve-readout b{font-size:19px;overflow-wrap:anywhere}
+}
+
+/* V98.20 — inventário único, seleção horizontal por cidade e mapa com largura integral. */
+#mes #mesApp .mes-overview{
+  display:grid;grid-template-columns:minmax(205px,.27fr) minmax(0,1fr);
+  align-items:stretch;gap:18px;margin:0 0 20px;min-width:0;
+}
+#mes #mesApp .mes-overview-total{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;
+  min-width:0;min-height:172px;padding:23px 25px;border-radius:20px;
+  background:linear-gradient(140deg,#18394f,#265975);color:#fff;
+  border:1px solid #315e78;border-left:4px solid #d33450;
+  box-shadow:0 8px 24px #19394e19;overflow:hidden;
+}
+#mes #mesApp .mes-overview-total::after{
+  content:"";position:absolute;inset:auto -58px -85px auto;width:205px;height:205px;
+  border:1px solid #ffffff15;border-radius:50%;box-shadow:0 0 0 23px #ffffff08,0 0 0 47px #ffffff05;
+  pointer-events:none;z-index:-1;
+}
+#mes #mesApp .mes-overview-total .mes-eyebrow{color:#cbdfe9;font-size:10px;letter-spacing:.14em;margin:0 0 8px}
+#mes #mesApp .mes-overview-total strong{
+  color:#fff;font-size:clamp(34px,3.4vw,49px);font-weight:750;letter-spacing:-.045em;
+  line-height:1.03;font-variant-numeric:tabular-nums;margin:0 0 8px;
+}
+#mes #mesApp .mes-overview-total>span:not(.mes-eyebrow){font-size:14px;font-weight:650;line-height:1.35;color:#f3f9fc}
+#mes #mesApp .mes-overview-total small{margin-top:8px;font-size:12px;color:#c1d5e1}
+#mes #mesApp .mes-city-navigator{
+  display:flex;flex-direction:column;gap:10px;min-width:0;padding:15px 17px 16px;
+  background:linear-gradient(145deg,#fff 65%,#f4f8fb);border:1px solid #d9e5ed;
+  border-radius:20px;box-shadow:0 8px 24px #213a5010;
+}
+#mes #mesApp .mes-city-navigator-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
+#mes #mesApp .mes-city-navigator-head .mes-eyebrow{color:#8d4960;font-size:9px;letter-spacing:.14em;margin:0 0 4px}
+#mes #mesApp .mes-city-navigator-head h3{margin:0;font-size:18px;line-height:1.3;color:#1b425b;letter-spacing:-.025em}
+#mes #mesApp .mes-city-all{
+  font-size:12px;border-radius:99px;padding:8px 12px;background:#f4f8fb;
+  color:#365a71;border:1px solid #d5e2eb;min-height:35px;white-space:nowrap;
+}
+#mes #mesApp .mes-city-all.is-selected{background:#fceef1;border-color:#bd5067;color:#a31c37;font-weight:700}
+#mes #mesApp .mes-city-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;align-items:stretch;min-width:0}
+#mes #mesApp .mes-city-grid .mes-city-card{
+  display:flex;flex-direction:column;justify-content:center;gap:4px;text-align:left;min-width:0;
+  min-height:83px;padding:10px 12px;border:1px solid #dbe7ef;border-left:3px solid #7a9db3;
+  border-radius:11px;background:#f7fafc;transition:background-color .15s,border-color .15s;
+}
+#mes #mesApp .mes-city-grid .mes-city-card:hover{background:#edf6fa;border-color:#83aec5}
+#mes #mesApp .mes-city-grid .mes-city-card.is-selected{background:#fff2f4;border-color:#bd5067;border-left-color:#bb2140;box-shadow:inset 0 0 0 1px #bd506719}
+#mes #mesApp .mes-city-grid .mes-city-name{display:block;font-size:12px;line-height:1.24;font-weight:730;color:#27495e;overflow-wrap:anywhere}
+#mes #mesApp .mes-city-grid .mes-city-name small{font-size:10px;font-weight:500;color:#7890a0;white-space:nowrap}
+#mes #mesApp .mes-city-grid .mes-city-number{font-size:20px;line-height:1.1;letter-spacing:-.03em;color:#23485d;white-space:normal}
+#mes #mesApp .mes-city-grid .mes-city-number small{font-size:10px;line-height:1.3;letter-spacing:0;color:#687f90;white-space:normal}
+#mes #mesApp .mes-city-grid .mes-city-meta{font-size:11px;line-height:1.25;color:#637e90}
+#mes #mesApp .mes-map-layout{grid-template-columns:minmax(0,1fr)!important;margin-top:0;align-items:stretch;gap:0}
+#mes #mesApp .mes-map-layout>.mes-map-card{width:100%;min-width:0}
+#mes #mesApp .mes-sector-list{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));
+  gap:9px;max-height:320px;overflow-y:auto;overscroll-behavior:contain;
+  align-content:start;margin:9px 0 10px;
+}
+#mes #mesApp .mes-sector-list button{min-width:0;overflow-wrap:anywhere}
+#mes #mesApp .mes-sector-more{
+  display:block;margin:0 0 12px auto;border:1px solid #cbdde9;border-radius:8px;
+  background:#edf5fa;color:#264e68;font-size:12px;padding:9px 14px;
+}
+#mes #mesApp .mes-sector-more[hidden]{display:none!important}
+#mes #mesApp .mes-sector-group>summary{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#mes #mesApp .mes-sector-group>summary span{font-size:12px;font-weight:500;color:#687f90;white-space:nowrap}
+@media(max-width:1100px){
+  #mes #mesApp .mes-overview{grid-template-columns:minmax(190px,.3fr) minmax(0,1fr)}
+  #mes #mesApp .mes-city-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #mes #mesApp .mes-city-grid .mes-city-card{min-height:68px}
+}
+@media(max-width:720px){
+  #mes #mesApp .mes-overview{grid-template-columns:minmax(0,1fr);gap:13px}
+  #mes #mesApp .mes-overview-total{display:grid;grid-template-columns:auto 1fr;align-items:center;justify-content:start;column-gap:20px;row-gap:3px;min-height:0;padding:18px 21px}
+  #mes #mesApp .mes-overview-total .mes-eyebrow{grid-column:1/-1;margin-bottom:1px}
+  #mes #mesApp .mes-overview-total strong{grid-column:1;grid-row:2 / span 2;margin:0;font-size:39px}
+  #mes #mesApp .mes-overview-total>span:not(.mes-eyebrow){grid-column:2;grid-row:2}
+  #mes #mesApp .mes-overview-total small{grid-column:2;grid-row:3;margin:0}
+  #mes #mesApp .mes-city-navigator{padding:15px}
+  #mes #mesApp .mes-city-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #mes #mesApp .mes-city-grid .mes-city-card{min-height:78px}
+  #mes #mesApp .mes-map-stage,#mes #mesStreetMap{min-height:460px}
+  #mes #mesApp .mes-sector-list{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:420px){
+  #mes #mesApp .mes-city-navigator-head h3{font-size:16px}
+  #mes #mesApp .mes-city-grid .mes-city-card{padding:10px 9px;min-height:84px}
+  #mes #mesApp .mes-city-grid .mes-city-number{font-size:18px}
+  #mes #mesApp .mes-map-stage,#mes #mesStreetMap{min-height:430px}
+}
+
+/* V98.21 — exportação operacional, espaçamento regular e detalhes leves. */
+#mes #mesApp .mes-inventory-toolbar{
+  display:flex;justify-content:space-between;align-items:center;gap:12px 22px;flex-wrap:wrap;
+  margin:10px 0 10px;
+}
+#mes #mesApp .mes-inventory-toolbar .mes-selection-stats{margin:0;align-items:center;gap:10px 19px}
+#mes #mesApp .mes-export-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 13px;margin-left:auto}
+#mes #mesApp .mes-export-actions small{font-size:11px;color:#667c8b;white-space:nowrap}
+#mes #mesApp .mes-export-excel{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:9px;min-height:38px;padding:9px 15px;
+  background:#173f55;border:1px solid #173f55;color:#fff;
+  font-size:12px;font-weight:750;line-height:1.3;
+  box-shadow:0 3px 9px #173f5516;
+}
+#mes #mesApp .mes-export-excel svg{width:17px;height:17px;flex:none}
+#mes #mesApp .mes-export-excel:hover{background:#255f7b;border-color:#255f7b;color:#fff}
+#mes #mesApp .mes-export-excel:focus-visible{outline:3px solid #e3000f;outline-offset:3px}
+#mes #mesApp .mes-export-excel:disabled{opacity:.75}
+#mes #mesApp .mes-export-status{font-size:11px;color:#426c55;line-height:1.4}
+#mes #mesApp .mes-export-status:empty{display:none}
+#mes #mesApp .mes-sectors-panel{margin:0 0 6px;padding:7px 15px}
+#mes #mesApp .mes-sectors-panel + .mes-pagination{min-height:48px;padding:5px 0 10px}
+#mes #mesApp #mesSectorGroups{contain:layout style;overscroll-behavior:contain}
+#mes #mesApp .mes-sector-group{content-visibility:auto;contain-intrinsic-size:auto 43px}
+@media(max-width:720px){
+  #mes #mesApp .mes-inventory-toolbar{align-items:stretch}
+  #mes #mesApp .mes-export-actions{width:100%;justify-content:flex-start;margin-left:0}
+  #mes #mesApp .mes-export-actions small{white-space:normal}
+}
+
+/* V98.23 — cartões de navegação industrial com hierarquia, hover e foco consistentes. */
+#mes #mesApp .mes-city-navigator{
+  position:relative;isolation:isolate;overflow:hidden;gap:14px;padding:18px 19px 19px;
+  border:1px solid #cfdee8;border-radius:20px;
+  background:linear-gradient(138deg,#fff 20%,#f3f8fb 100%);
+  box-shadow:0 12px 30px #1a405315,inset 0 1px 0 #fff;
+}
+#mes #mesApp .mes-city-navigator::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;pointer-events:none;
+  background:linear-gradient(90deg,#d21d3a 0%,#e3000f 20%,#b7cddc 20%,#d8e4ed 100%);
+}
+#mes #mesApp .mes-city-navigator-head{padding-bottom:2px;gap:10px 14px}
+#mes #mesApp .mes-city-navigator-head>div{padding-left:11px;border-left:3px solid #d52945}
+#mes #mesApp .mes-city-navigator-head .mes-eyebrow{color:#a9364d;letter-spacing:.16em;font-weight:800;font-size:10px}
+#mes #mesApp .mes-city-navigator-head h3{font-size:18px;letter-spacing:-.025em;color:#1b3e55}
+#mes #mesApp .mes-city-all{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:35px;padding:8px 14px;border-radius:999px;
+  color:#34586e;background:#fff;border:1px solid #cbdce7;
+  box-shadow:0 2px 6px #1b40540d;
+  font-size:11px;font-weight:700;
+  transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+#mes #mesApp .mes-city-all::before{content:"";width:6px;height:6px;border-radius:50%;background:#7f9cad;flex:none}
+#mes #mesApp .mes-city-all:is(:hover,:focus-visible){background:#f1f7fb;border-color:#819fb2;color:#183f57;box-shadow:0 4px 10px #20465f1a}
+#mes #mesApp .mes-city-all.is-selected{background:#fff1f3;border-color:#c44a62;color:#9a203a;box-shadow:0 0 0 1px #cf4e6618}
+#mes #mesApp .mes-city-all.is-selected::before{background:#d12243}
+#mes #mesApp .mes-city-grid{gap:10px}
+#mes #mesApp .mes-city-grid .mes-city-card{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;
+  gap:12px;overflow:hidden;min-height:110px;padding:13px 14px 12px;
+  border:1px solid #d7e4ec;border-radius:13px;
+  background:linear-gradient(155deg,#fff 15%,#f4f8fb 100%);
+  box-shadow:0 2px 7px #1e45590c;
+  transition:transform .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+#mes #mesApp .mes-city-grid .mes-city-card::before{
+  content:"";position:absolute;inset:0 auto 0 0;width:3px;
+  background:#86a7bb;transition:background-color .18s ease;pointer-events:none;
+}
+#mes #mesApp .mes-city-card-head{display:flex;align-items:center;gap:8px;min-width:0;width:100%}
+#mes #mesApp .mes-city-marker{
+  width:30px;height:30px;border:1px solid #d4e3eb;border-radius:9px;
+  display:grid;place-items:center;flex:none;color:#376b86;background:#edf5f9;
+  transition:background-color .18s,color .18s,border-color .18s;
+}
+#mes #mesApp .mes-city-marker svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#mes #mesApp .mes-city-grid .mes-city-name{flex:1;min-width:0;display:block;font-size:12px;line-height:1.22;font-weight:800;color:#214358;overflow-wrap:anywhere}
+#mes #mesApp .mes-city-grid .mes-city-name small{display:inline-block;font-size:10px;font-weight:600;color:#698295}
+#mes #mesApp .mes-city-direction{align-self:flex-start;color:#8ba5b5;font-size:16px;line-height:1;transition:transform .18s ease,color .18s ease}
+#mes #mesApp .mes-city-card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:5px 10px;min-width:0}
+#mes #mesApp .mes-city-grid .mes-city-number{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;font-size:23px;font-weight:800;line-height:1.05;color:#244a63;min-width:0}
+#mes #mesApp .mes-city-grid .mes-city-number small{font-size:10px;line-height:1.25;color:#60798b;font-weight:500}
+#mes #mesApp .mes-city-grid .mes-city-meta{flex:none;font-size:10px;font-weight:650;color:#58788e;background:#eaf2f7;border-radius:999px;padding:5px 7px;white-space:nowrap}
+#mes #mesApp .mes-city-grid .mes-city-card.is-selected{
+  border-color:#c4435e;background:linear-gradient(150deg,#fff 10%,#fff0f3 100%);
+  box-shadow:0 4px 14px #bf36551a,inset 0 0 0 1px #cf6a7b16;
+}
+#mes #mesApp .mes-city-grid .mes-city-card.is-selected::before{background:#d72a47}
+#mes #mesApp .mes-city-grid .mes-city-card.is-selected .mes-city-marker{background:#ffe9ee;color:#b42744;border-color:#f1cbd4}
+#mes #mesApp .mes-city-grid .mes-city-card.is-selected .mes-city-meta{background:#f9e3e9;color:#a42b47}
+#mes #mesApp .mes-city-grid .mes-city-card:focus-visible,
+#mes #mesApp .mes-city-all:focus-visible{
+  outline:3px solid #e3000f;outline-offset:3px;
+}
+@media (hover:hover) and (pointer:fine){
+  #mes #mesApp .mes-city-grid .mes-city-card:hover{
+    transform:translateY(-2px);border-color:#88b1c5;
+    background:linear-gradient(155deg,#fff,#eaf4f9);
+    box-shadow:0 9px 20px #21495f20;
+  }
+  #mes #mesApp .mes-city-grid .mes-city-card:hover::before{background:#e3000f}
+  #mes #mesApp .mes-city-grid .mes-city-card:hover .mes-city-marker{background:#e4f1f8;border-color:#bcd6e4;color:#235978}
+  #mes #mesApp .mes-city-grid .mes-city-card:hover .mes-city-direction{transform:translate(2px,-2px);color:#bb2b49}
+  #mes #mesApp .mes-city-grid .mes-city-card.is-selected:hover{border-color:#b32f4a;background:#fff0f3}
+}
+
+/* Seletores de fábricas, mapa e tabela compartilham a mesma resposta visual. */
+#mes #mesApp .mes-unit-cards{gap:11px;padding:3px;scrollbar-gutter:stable}
+#mes #mesApp .mes-unit-cards button{
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+  min-height:94px;padding:14px 15px;text-align:left;
+  border:1px solid #d5e3eb;border-radius:13px;
+  color:#24485e;background:linear-gradient(150deg,#fff,#f3f8fb);
+  box-shadow:0 2px 8px #1f44580c;overflow:hidden;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background-color .18s ease;
+}
+#mes #mesApp .mes-unit-cards button::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:#a7c1d1;pointer-events:none}
+#mes #mesApp .mes-unit-card-head{display:flex;align-items:center;gap:9px;width:100%;min-width:0}
+#mes #mesApp .mes-unit-card-icon{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;border:1px solid #d3e3ec;background:#eaf3f9;color:#31657e}
+#mes #mesApp .mes-unit-card-icon svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#mes #mesApp .mes-unit-cards .mes-unit-card-head strong{flex:1;min-width:0;font-size:12px;line-height:1.25;font-weight:800;color:#214257;overflow-wrap:anywhere}
+#mes #mesApp .mes-unit-card-arrow{font-size:17px;color:#8ba5b4;line-height:1;transition:transform .18s,color .18s}
+#mes #mesApp .mes-unit-card-foot{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 10px;width:100%}
+#mes #mesApp .mes-unit-card-foot span{font-weight:700;font-size:11px;color:#345b74}
+#mes #mesApp .mes-unit-card-foot small{font-size:10px;color:#58788b;background:#e8f1f7;border-radius:999px;padding:5px 8px;white-space:nowrap}
+#mes #mesApp .mes-unit-cards button.is-selected,
+#mes #mesApp .mes-unit-cards button[aria-pressed="true"]{
+  background:linear-gradient(150deg,#fff,#fff0f3);border-color:#bd405b;
+  box-shadow:0 3px 12px #c03d5718;
+}
+#mes #mesApp .mes-unit-cards button.is-selected::before{background:#d92846}
+#mes #mesApp .mes-unit-cards button.is-selected .mes-unit-card-icon{color:#b42946;background:#ffebef;border-color:#f1cbd5}
+#mes #mesApp .mes-unit-cards button:focus-visible{outline:3px solid #e3000f;outline-offset:2px}
+#mes #mesApp .mes-records-table tbody tr:hover td{background:#edf6fb}
+#mes #mesApp .mes-records-table tbody tr:hover td:first-child{box-shadow:inset 3px 0 #d42c48}
+#mes #mesApp .mes-records-table .mes-record-link:hover{color:#d52244;text-decoration:underline;text-underline-offset:3px}
+#mes #mesApp .mes-records-table .mes-record-link:focus-visible{outline:2px solid #e3000f;outline-offset:3px;border-radius:3px}
+.mes-place-panel .mes-place-unit{transition:background-color .18s,border-color .18s,box-shadow .18s,transform .18s}
+.mes-place-panel .mes-place-unit:focus-visible{outline:2px solid #e3000f;outline-offset:2px}
+@media (hover:hover) and (pointer:fine){
+  #mes #mesApp .mes-unit-cards button:hover{
+    transform:translateY(-2px);border-color:#82a9bf;
+    background:linear-gradient(150deg,#fff,#edf6fa);
+    box-shadow:0 8px 18px #21465b1e;
+  }
+  #mes #mesApp .mes-unit-cards button:hover::before{background:#d42d49}
+  #mes #mesApp .mes-unit-cards button:hover .mes-unit-card-arrow{transform:translate(2px,-2px);color:#bf304c}
+  #mes #mesApp .mes-unit-cards button.is-selected:hover{background:#fff2f4;border-color:#b12a45}
+  .mes-place-panel .mes-place-unit:hover{transform:translateY(-1px);border-color:#89aec5;box-shadow:0 5px 15px #1e43551a}
+}
+@media(max-width:1100px){
+  #mes #mesApp .mes-city-grid .mes-city-card{min-height:108px}
+}
+@media(max-width:720px){
+  #mes #mesApp .mes-city-navigator{padding:17px 14px 15px}
+  #mes #mesApp .mes-city-grid .mes-city-card{padding:11px;min-height:104px;gap:10px}
+  #mes #mesApp .mes-city-marker{width:28px;height:28px;border-radius:8px}
+  #mes #mesApp .mes-city-grid .mes-city-number{font-size:20px}
+  #mes #mesApp .mes-city-card-foot{align-items:center;flex-wrap:wrap}
+  #mes #mesApp .mes-unit-cards{padding:3px 1px}
+}
+@media(max-width:420px){
+  #mes #mesApp .mes-city-grid .mes-city-card{min-height:111px;padding:10px 9px}
+  #mes #mesApp .mes-city-card-head{gap:6px}
+  #mes #mesApp .mes-city-grid .mes-city-name{font-size:11px}
+  #mes #mesApp .mes-city-grid .mes-city-number{font-size:19px}
+  #mes #mesApp .mes-city-grid .mes-city-number small{font-size:9px}
+  #mes #mesApp .mes-city-grid .mes-city-meta{font-size:9px;padding:4px 6px}
+  #mes #mesApp .mes-city-direction{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  #mes #mesApp .mes-city-all,#mes #mesApp .mes-city-grid .mes-city-card,#mes #mesApp .mes-unit-cards button,
+  #mes #mesApp .mes-city-direction,#mes #mesApp .mes-unit-card-arrow,.mes-place-panel .mes-place-unit{
+    transition:none!important;transform:none!important;
+  }
+}
+/* Igualdade de alinhamento mesmo para cidades com contagens de quatro dígitos. */
+#mes #mesApp .mes-city-grid .mes-city-number{flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:3px}
+#mes #mesApp .mes-city-grid .mes-city-number small{white-space:normal}
+
+/* V98.24 — linha compacta do inventário e créditos do mapa fechados por padrão. */
+#mes #mesApp .mes-inventory-toolbar .mes-selection-stats{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px 19px}
+#mes #mesApp .mes-selection-stats .mes-inventory-total{color:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit;white-space:nowrap}
+#mes #mesApp .mes-export-actions{flex:0 0 auto;justify-content:flex-end;margin-left:auto}
+/* Impede que o hover sozinho exiba o bloco de atribuições fechado. */
+#mes #mesApp .maplibregl-ctrl-attrib.maplibregl-compact:not(.maplibregl-compact-show) .maplibregl-ctrl-attrib-inner{display:none!important}
+#mes #mesApp .maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show .maplibregl-ctrl-attrib-inner{display:block}
+@media(max-width:720px){
+  #mes #mesApp .mes-inventory-toolbar .mes-selection-stats{flex-basis:100%;gap:8px 13px}
+  #mes #mesApp .mes-export-actions{width:100%;justify-content:flex-end;margin-left:auto}
+  #mes #mesApp .mes-selection-stats .mes-inventory-total{white-space:normal}
+}
+
+/* V98.25 - indicativo de total identico aos outros indicadores secundarios. */
+
+/* V98.25 - creditos do fallback Leaflet tambem recolhidos, sem cobrir o mapa. */
+#mes #mesApp .mes-map-local-credits{border:1px solid #cfdee8;border-radius:13px;background:#fffffff7;color:#35546b;box-shadow:0 3px 12px #19394e20;font-family:inherit;line-height:1.5;max-width:min(336px,calc(100vw - 55px));overflow:hidden}
+#mes #mesApp .mes-map-local-credits summary{display:flex;align-items:center;justify-content:center;list-style:none;cursor:pointer;width:32px;height:32px;font-size:16px;font-weight:750;color:#274e64;user-select:none}
+#mes #mesApp .mes-map-local-credits summary::-webkit-details-marker{display:none}
+#mes #mesApp .mes-map-local-credits[open] summary{width:100%;height:28px;justify-content:flex-end;padding-right:10px;border-bottom:1px solid #e2ebf0}
+#mes #mesApp .mes-map-local-credits[open] .mes-map-local-credits-body{display:block;padding:8px 12px 11px;max-height:210px;overflow-y:auto;font-size:11px;white-space:normal;overflow-wrap:anywhere}
+#mes #mesApp .mes-map-local-credits:not([open]) .mes-map-local-credits-body{display:none}
+#mes #mesApp .mes-map-local-credits a{color:#285770;text-decoration:underline}
+#mes #mesApp .mes-map-local-credits summary:focus-visible{outline:3px solid #e3000f;outline-offset:-3px}
+
+/* V98.26 - remove both the small top red stripe and the header accent strip. */
+#mes #mesApp .mes-city-navigator::before{display:none!important;content:none!important}
+#mes #mesApp .mes-city-navigator-head>div{border-left:0!important;padding-left:0!important}
+
+/* V98.26 - uniform link-only map credits for MapLibre and Leaflet. */
+#mes #mesApp .mes-map-credits{
+  display:flex;align-items:stretch;flex-direction:column;max-width:min(320px,calc(100vw - 65px));
+  background:#fffffff8;color:#274d62;border:1px solid #cbdde8;border-radius:12px;
+  box-shadow:0 5px 18px #183d5324;font-family:inherit;overflow:hidden;
+}
+#mes #mesApp .mes-map-credits-trigger{
+  display:flex;align-items:center;justify-content:center;align-self:flex-end;flex:none;
+  border:0;background:#f4f9fc;color:#264d66;width:31px;height:30px;
+  border-radius:11px;font:800 15px/1 inherit;cursor:pointer;
+}
+#mes #mesApp .mes-map-credits-trigger:hover{background:#e7f1f7;color:#194863}
+#mes #mesApp .mes-map-credits-trigger:focus-visible{outline:2px solid #e3000f;outline-offset:-2px}
+#mes #mesApp .mes-map-credits.is-open .mes-map-credits-trigger{
+  border-radius:0;border-bottom:1px solid #e1ebf2;width:100%;justify-content:flex-end;padding-right:12px;
+}
+#mes #mesApp .mes-map-credits-links:not([hidden]){
+  display:flex;flex-direction:column;gap:0;padding:6px 7px 8px;
+}
+#mes #mesApp .mes-map-credits-links[hidden]{display:none!important}
+#mes #mesApp .mes-map-credits-links a{
+  display:block;min-width:150px;border-radius:7px;padding:7px 10px;
+  color:#235775;text-decoration:none;font-size:11px;font-weight:700;line-height:1.25;
+}
+#mes #mesApp .mes-map-credits-links a:hover,#mes #mesApp .mes-map-credits-links a:focus-visible{
+  color:#9e2140;background:#edf5f9;text-decoration:underline;
+}
+
+/* V98.27: operable MapLibre control; sources expand above the fixed-position trigger. */
+#mes #mesApp .mes-map-credits {pointer-events:auto;user-select:none}
+#mes #mesApp .mes-map-credits-trigger {order:1;touch-action:manipulation}
+#mes #mesApp .mes-map-credits-links:not([hidden]) {order:0}
+#mes #mesApp .mes-map-credits.is-open .mes-map-credits-trigger {
+  border-top:1px solid #e1ebf2;border-bottom:0;width:31px;justify-content:center;
+  padding-right:0;border-radius:0 0 11px 11px;
+}
+
+/* V98.28 - scrolling belongs to the page, not to the sector expansion list. */
+#mes #mesApp .mes-sector-list{
+  max-height:none!important;overflow:visible!important;overscroll-behavior:auto!important;
+}
+#mes #mesApp #mesSectorGroups{overscroll-behavior:auto}
+
+/* V98.28 - center operational values within the complete row height. */
+#mes #mesApp .mes-records-table :is(thead th,tbody td){
+  text-align:center!important;vertical-align:middle!important;
+}
+#mes #mesApp .mes-records-table :is(.mes-desc,.mes-record-link){margin-inline:auto;text-align:center!important}
+@media(max-width:1100px){
+  #mes #mesApp .mes-records-table tbody td{align-items:center!important;justify-content:center!important;text-align:center!important}
+}
+
+/* V98.28 - legible, stable cartographic-source control. */
+#mes #mesApp .mes-map-credits{
+  position:relative;display:flex;flex-direction:column;align-items:flex-end;
+  width:max-content;max-width:min(268px,calc(100vw - 48px));
+  border:1px solid #cfdee6;border-radius:12px;background:#fffffff9;
+  box-shadow:0 6px 24px rgba(12,42,64,.22);overflow:hidden;
+  pointer-events:auto!important;user-select:none;
+}
+#mes #mesApp .mes-map-credits-trigger{
+  order:2;display:flex;align-items:center;justify-content:center;gap:7px;
+  width:auto;min-height:35px;height:35px;padding:0 11px;
+  border:0;border-radius:0;background:#f5f9fc;color:#1b4a67;
+  font:700 11px/1.2 inherit;white-space:nowrap;cursor:pointer;
+}
+#mes #mesApp .mes-map-credits-trigger svg{
+  width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;flex:none;
+}
+#mes #mesApp .mes-map-credits-trigger:hover{background:#e4eef5;color:#17425f}
+#mes #mesApp .mes-map-credits-trigger:focus-visible{outline:2px solid #bd2445;outline-offset:-3px}
+#mes #mesApp .mes-map-credits.is-open .mes-map-credits-trigger{
+  order:2;width:auto;min-height:35px;height:35px;padding:0 11px;
+  border-top:1px solid #dae5ee;border-bottom:0;border-radius:0;
+  justify-content:center;align-self:flex-end;
+}
+#mes #mesApp .mes-map-credits-links:not([hidden]){
+  order:1;display:flex;flex-direction:column;width:248px;max-width:100%;
+  gap:2px;padding:9px;
+}
+#mes #mesApp .mes-map-credits-links[hidden]{display:none!important}
+#mes #mesApp .mes-map-credits-links a{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;min-width:0;padding:10px 11px;border-radius:8px;
+  color:#23536d;text-decoration:none;font-size:12px;font-weight:650;line-height:1.2;
+  transition:background .14s ease,color .14s ease;
+}
+#mes #mesApp .mes-map-credits-links a svg{
+  width:15px;height:15px;flex:none;fill:none;stroke:currentColor;
+  stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;
+}
+#mes #mesApp .mes-map-credits-links a:hover,#mes #mesApp .mes-map-credits-links a:focus-visible{
+  background:#e9f2f7;color:#a51c39;text-decoration:none;outline:0;
+}
+
+/* V98.28 - dropdowns open beneath their fields, without locking document scrolling. */
+#mes #mesApp .mes-filter-field{position:relative;display:grid;gap:5px;min-width:0;z-index:auto}
+#mes #mesApp .mes-filter-field>label{display:block;color:#566579;font-size:13px;font-weight:650}
+#mes #mesApp .mes-filter-field.is-open{z-index:1001}
+#mes #mesApp .mes-filter-native{display:none!important}
+#mes #mesApp .mes-filter-trigger{
+  width:100%;min-height:41px;padding:9px 10px;display:flex;
+  align-items:center;justify-content:space-between;gap:9px;
+  border-radius:7px;border:1px solid #d2dae4;background:#fff;
+  color:#203045;font:500 13px/1.35 inherit;text-align:left;
+  white-space:normal;min-width:0;
+}
+#mes #mesApp .mes-filter-trigger span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mes #mesApp .mes-filter-trigger svg{flex:none;width:16px;height:16px;fill:none;stroke:#49667d;stroke-width:2;transition:transform .14s}
+#mes #mesApp .mes-filter-field.is-open .mes-filter-trigger{border-color:#427c9d;box-shadow:0 0 0 3px #356b8918}
+#mes #mesApp .mes-filter-field.is-open .mes-filter-trigger svg{transform:rotate(180deg)}
+#mes #mesApp .mes-filter-trigger:focus-visible{outline:2px solid #b52543;outline-offset:2px}
+#mes #mesApp .mes-filter-menu{
+  display:grid;gap:3px;position:absolute;top:calc(100% + 5px);left:0;
+  width:max(100%,220px);max-width:min(370px,90vw);max-height:min(300px,48vh);
+  padding:6px;z-index:1002;overflow-y:auto;overscroll-behavior:auto;
+  background:#fff;border:1px solid #c7d8e3;border-radius:10px;
+  box-shadow:0 14px 32px rgba(24,52,72,.2);
+}
+#mes #mesApp .mes-filter-menu[hidden]{display:none!important}
+#mes #mesApp .mes-filter-menu button{
+  width:100%;display:block;padding:10px 12px;
+  text-align:left!important;font-size:12px;line-height:1.35;
+  color:#27465c;background:transparent;border:0;border-radius:7px;
+  overflow-wrap:anywhere;white-space:normal;
+}
+#mes #mesApp .mes-filter-menu button:hover,#mes #mesApp .mes-filter-menu button:focus-visible{
+  color:#a4223f;background:#edf5f9;outline:none;
+}
+#mes #mesApp .mes-filter-menu button[aria-selected="true"]{
+  color:#a5203d;background:#fff0f2;font-weight:750;
+}
+@media(max-width:720px){
+  #mes #mesApp .mes-filter-menu{width:100%;max-width:100%;max-height:min(255px,42vh)}
+}
+
+/* V98.28 mobile: enough width to read industrial sector names; menus stay below fields. */
+@media(max-width:720px){
+  #mes #mesApp .mes-filter-menu{
+    width:min(300px,calc(100vw - 46px));
+    max-width:min(300px,calc(100vw - 46px));
+    max-height:min(280px,44vh);
+  }
+  #mes #mesApp .mes-filter-field:nth-child(even) .mes-filter-menu{left:auto;right:0}
+}
+
+
+/* V98.29 - a rolagem vertical do inventario pertence ao documento inteiro.
+   A tabela ja possui paginacao e as listas de setores usam lotes sob demanda. */
+#mes #mesApp #mesSectorGroups {
+  max-height:none!important;
+  height:auto!important;
+  overflow:visible!important;
+  overscroll-behavior:auto!important;
+  scrollbar-gutter:auto!important;
+}
+#mes #mesApp .mes-sector-list {
+  max-height:none!important;
+  overflow:visible!important;
+  overscroll-behavior:auto!important;
+  padding:6px 8px 10px;
+  box-sizing:border-box;
+  /* Margem interna para o contorno de foco/seleção do primeiro cartão. */
+}
+#mes #mesApp .mes-records-wrap {
+  max-height:none!important;
+  height:auto!important;
+  overflow-x:auto;
+  overflow-y:auto;
+  overscroll-behavior-y:auto!important;
+  scrollbar-gutter:auto!important;
+}
+/* A altura da tabela cresce com suas 30 linhas por pagina, sem barra vertical propria. */
+#mes #mesApp .mes-records-table { height:auto }
+/* Manter os valores centrados verticalmente, alinhando a esquerda somente
+   Maquina/Posto (1) e Unidade/Setor (3), inclusive seus elementos internos. */
+#mes #mesApp .mes-records-table thead th:nth-child(1),
+#mes #mesApp .mes-records-table thead th:nth-child(3),
+#mes #mesApp .mes-records-table tbody td:nth-child(1):not(.mes-empty),
+#mes #mesApp .mes-records-table tbody td:nth-child(3) {
+  text-align:left!important;
+  vertical-align:middle!important;
+}
+#mes #mesApp .mes-records-table tbody td:first-child :is(.mes-record-link,.mes-desc) {
+  text-align:left!important;
+  margin-inline:0!important;
+}
+@media (max-width:1100px) {
+  #mes #mesApp .mes-records-table tbody td:nth-child(1):not(.mes-empty),
+  #mes #mesApp .mes-records-table tbody td:nth-child(3) {
+    align-items:flex-start!important;
+    justify-content:center!important;
+    text-align:left!important;
+  }
+}
+/* Evita recorte do contorno de foco nos cartoes de setor abertos;
+   os setores fechados mantem a otimizacao de renderizacao anterior. */
+
+#mes #mesApp .mes-records-table{font-size:13px}
+#mes #mesApp .mes-records-table :is(th,td){padding:13px 9px}
+#mes #mesApp .mes-machine-inline,#mes #mesApp .mes-unit-sector-inline{display:flex;align-items:center;gap:10px;min-width:0;width:100%;text-align:left}
+#mes #mesApp .mes-machine-inline>.mes-record-link{flex:0 0 auto;margin:0!important;text-align:left!important;font-size:13.5px;line-height:1.4;white-space:nowrap}
+#mes #mesApp .mes-machine-inline>.mes-desc{display:block;flex:1 1 auto;min-width:0;max-width:none;margin:0!important;text-align:left!important;font-size:12.8px;line-height:1.42;overflow-wrap:anywhere}
+#mes #mesApp .mes-unit-sector-inline>.mes-record-unit{flex:0 1 48%;min-width:0;color:#294b63;font-size:12.7px;font-weight:650;line-height:1.4;overflow-wrap:anywhere}
+#mes #mesApp .mes-unit-sector-inline>.mes-record-sector{display:block;flex:1 1 52%;min-width:0;margin:0;color:#506d80;font-size:12.5px;line-height:1.42;overflow-wrap:anywhere}
+@media(max-width:1100px){
+ #mes #mesApp .mes-records-table td:nth-child(1),#mes #mesApp .mes-records-table td:nth-child(3){align-items:stretch!important}
+ #mes #mesApp .mes-machine-inline,#mes #mesApp .mes-unit-sector-inline{width:100%}
+}
+@media(max-width:650px){
+ #mes #mesApp .mes-records-table td:nth-child(3){grid-column:1/-1}
+ #mes #mesApp .mes-sector-state{min-width:0;padding:4px 7px}
+ #mes #mesApp .mes-sector-group>summary .mes-sector-meta{gap:5px}
+ #mes #mesApp .mes-sector-group>summary .mes-sector-name{font-size:11px}
+ #mes #mesApp .mes-records-table .mes-machine-inline>.mes-desc{font-size:12.2px}
+}
+@media(prefers-reduced-motion:reduce){
+ #mes #mesApp .mes-sector-group::details-content,#mes #mesApp .mes-sector-chevron{transition:none!important}
+}
+
+/* V98.31 — Exibicao de setores independente da altura da pagina.
+   A lista permanece estatica; somente o painel de 5/12 maquinas e atualizado.
+   Evita repintar milhares de elementos ao abrir 195 maquinas em um setor. */
+#mes #mesApp .mes-sectors-panel>summary{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+#mes #mesApp .mes-sector-open-info{
+  margin-left:auto;font-size:11px;font-weight:700;color:#376077;
+  background:#e8f2f8;border:1px solid #d3e5ef;border-radius:99px;padding:4px 9px;
+}
+#mes #mesApp .mes-sector-open-info:empty{display:none}
+#mes #mesApp .mes-sector-group{content-visibility:auto!important;contain-intrinsic-size:auto 45px!important}
+#mes #mesApp .mes-sector-trigger{
+  width:100%;min-height:45px;padding:9px 5px;box-sizing:border-box;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  text-align:left;background:transparent;border:0;border-radius:7px;
+  color:#334f66;cursor:pointer;font-family:inherit;
+}
+#mes #mesApp .mes-sector-trigger:hover{background:#edf4f9}
+#mes #mesApp .mes-sector-trigger:focus-visible{outline:2px solid #cc304d;outline-offset:1px}
+#mes #mesApp .mes-sector-trigger .mes-sector-name{flex:1;min-width:0;font-size:12px;font-weight:750;line-height:1.4}
+#mes #mesApp .mes-sector-trigger .mes-sector-meta{display:flex;align-items:center;gap:10px;flex:none;color:#657d8d}
+#mes #mesApp .mes-sector-trigger .mes-sector-count{font-size:11px;font-weight:550;white-space:nowrap}
+#mes #mesApp .mes-sector-trigger .mes-sector-chevron{width:17px;height:17px;flex:none;transition:transform .13s ease;color:#6b8496}
+#mes #mesApp .mes-sector-group.is-active .mes-sector-trigger{background:#eaf3f8;color:#204962}
+#mes #mesApp .mes-sector-group.is-active .mes-sector-chevron{transform:rotate(180deg);color:#b32744}
+@media(max-width:650px){#mes #mesApp .mes-sector-trigger .mes-sector-name{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#mes #mesApp .mes-sector-chevron{transition:none!important}}
+
+/* O visor pertence ao body para ignorar transforms e filtros dos pais do MES.
+   Nao usa modal top-layer nem bloqueio de rolagem do documento. */
+.mes-sector-viewer[hidden]{display:none!important}
+.mes-sector-viewer{
+  position:fixed;top:clamp(74px,10vh,104px);right:clamp(12px,3vw,40px);
+  width:min(612px,calc(100vw - 24px));max-height:calc(100dvh - 120px);
+  display:flex;flex-direction:column;box-sizing:border-box;
+  background:#fff;border:1px solid #ccdae6;border-radius:16px;
+  box-shadow:0 18px 42px rgba(26,57,79,.24);
+  color:#284358;font-family:inherit;z-index:12000;overflow:hidden;
+  contain:layout style paint;
+}
+.mes-sector-viewer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 19px 13px;background:#f5f9fc;border-bottom:1px solid #e3ebf2}
+.mes-sector-viewer-head>div{min-width:0;flex:1}
+.mes-sector-viewer-head span{display:block;color:#8d2846;font-size:10px;font-weight:750;letter-spacing:.10em}
+.mes-sector-viewer-head h3{font-size:16px;line-height:1.3;font-weight:750;overflow-wrap:anywhere;margin:5px 0;color:#1a425d}
+.mes-sector-viewer-head p{font-size:12px;color:#607d8e;margin:2px 0 0}
+.mes-sector-viewer-close{border:1px solid #d5e1ea;border-radius:9px;background:#fff;flex:none;width:34px;height:34px;color:#3b6279;font:700 23px/1 system-ui;cursor:pointer}
+.mes-sector-viewer-close:hover,.mes-sector-viewer-close:focus-visible{border-color:#bf304a;color:#a5213c;outline:none}
+.mes-sector-viewer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px 16px 12px;align-content:start;min-height:0;flex:0 1 auto}
+.mes-sector-viewer-machine{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-width:0;min-height:65px;padding:9px 12px;border:1px solid #d9e4ed;border-radius:10px;text-align:left;background:#fff;color:#284658;cursor:pointer;font-family:inherit}
+.mes-sector-viewer-machine:hover{background:#f1f6fa;border-color:#80a6bd}
+.mes-sector-viewer-machine:focus-visible{outline:2px solid #cc304d;outline-offset:1px}
+.mes-sector-viewer-machine strong{display:block;color:#173e57;font-size:12px;font-weight:800;line-height:1.25}
+.mes-sector-viewer-machine span{display:block;overflow-wrap:anywhere;font-size:12px;line-height:1.25}
+.mes-sector-viewer-machine small{display:block;overflow-wrap:anywhere;color:#72889a;font-size:10px;line-height:1.3}
+.mes-sector-viewer-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid #e3ebf2;padding:12px 16px;color:#647f8f;font-size:11px}
+.mes-sector-viewer-pager{display:flex;align-items:center;gap:8px}
+.mes-sector-viewer-pager button{border:1px solid #d3e2ec;background:#f6fafc;border-radius:7px;padding:7px 9px;font:600 11px/1.3 inherit;color:#315e78;cursor:pointer}
+.mes-sector-viewer-pager button:hover:not(:disabled){background:#eaf4fa}
+.mes-sector-viewer-pager button:disabled{opacity:.4;cursor:default}
+.mes-sector-viewer-pager span{font-weight:750;color:#2b4d65;font-size:11px;white-space:nowrap}
+@media(max-width:650px){
+  .mes-sector-viewer{top:auto;bottom:12px;right:12px;left:12px;width:auto;max-height:calc(100dvh - 24px);border-radius:14px}
+  .mes-sector-viewer-head{padding:12px 15px 10px}
+  .mes-sector-viewer-head h3{font-size:14px}
+  .mes-sector-viewer-grid{grid-template-columns:minmax(0,1fr);padding:10px 12px;gap:6px}
+  .mes-sector-viewer-machine{min-height:55px;padding:7px 11px}
+  .mes-sector-viewer-machine small{font-size:10px}
+  .mes-sector-viewer-footer{padding:10px 12px}
+}
+
+/* V98.31 - o indicador nao pode alterar a altura da lista ao ser atualizado.
+   Uma variacao de apenas 7px disparava repintura de uma pagina de 17 mil px,
+   causando pausas de 600 a 800ms em Chromium. */
+#mes #mesApp .mes-sectors-panel>summary{
+  position:relative;
+  min-height:44px;
+  padding-right:169px;
+}
+#mes #mesApp .mes-sector-open-info{
+  position:absolute;
+  top:50%;
+  right:5px;
+  margin:0!important;
+  transform:translateY(-50%);
+  white-space:nowrap;
+  pointer-events:none;
+}
+@media(max-width:650px){
+  #mes #mesApp .mes-sectors-panel>summary{padding-right:0}
+  #mes #mesApp .mes-sector-open-info{display:none!important}
+}
+
+
+/* V98.32 — Caixa de fontes compacta, sem alterar os links ou eventos. */
+#mes #mesApp .mes-map-credits{max-width:min(228px,calc(100vw - 48px))}
+#mes #mesApp .mes-map-credits-links:not([hidden]){
+  width:216px;max-width:100%;gap:0;padding:5px 6px 5px;
+}
+#mes #mesApp .mes-map-credits-links a{
+  gap:7px;padding:6px 7px;min-height:28px;border-radius:6px;
+  font-size:11px;line-height:1.18;
+}
+#mes #mesApp .mes-map-credits-links a svg{width:13px;height:13px}
+
+/* V98.32 — Visor inline imediatamente abaixo do setor, sem popup flutuante.
+   O layout dos setores e simples e os grupos nao dependem da altura intrinseca
+   prevista de 45px: isso evita dimensionamentos errados ao abrir um grupo.
+   Sem animar height/max-height/grid-template-rows, para evitar repaints longos. */
+#mes #mesApp .mes-sector-group{
+  content-visibility:visible!important;
+  contain-intrinsic-size:none!important;
+  contain:layout style;
+}
+#mes #mesApp .mes-sector-group.is-active{
+  background:#f2f7fa;border-radius:8px;
+}
+#mes #mesApp .mes-sector-viewer.mes-sector-inline-viewer{
+  position:relative!important;
+  inset:auto!important;
+  top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+  display:block;width:calc(100% - 10px);max-width:none;
+  max-height:none!important;height:auto!important;
+  margin:0 5px 12px;border:1px solid #d4e2eb;border-radius:11px;
+  box-shadow:0 3px 10px rgba(29,58,78,.055);
+  background:#fff;z-index:auto;overflow:visible;
+  contain:layout style paint;
+}
+#mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-head{
+  padding:10px 13px 9px;gap:8px;align-items:center;
+  border-bottom:1px solid #e4ecf3;background:#f5f9fc;
+  border-radius:11px 11px 0 0;
+}
+#mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-head h3{
+  margin:3px 0 0;font-size:12px;line-height:1.3;
+}
+#mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-head p{
+  display:inline;margin:0;font-size:11px;
+}
+#mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-head span{
+  font-size:9px;letter-spacing:.08em;
+}
+#mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;padding:11px 12px;min-height:0;
+}
+#mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-machine{
+  min-height:64px;padding:8px 10px;
+}
+#mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-footer{
+  padding:9px 12px;gap:8px 12px;min-height:0;
+}
+#mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-pager{gap:6px}
+#mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-pager button{padding:6px 8px}
+@media(max-width:1100px){
+  #mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+@media(max-width:720px){
+  #mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:9px;
+  }
+  #mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-machine{
+    min-height:68px;padding:8px;
+  }
+  #mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-head{padding:9px 11px}
+  #mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-footer{padding:9px 10px}
+}
+@media(max-width:370px){
+  #mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+/* Keep pagination controls away from the floating Assistente IA at the viewport edge. */
+#mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-footer{
+  justify-content:flex-start;gap:9px 18px;
+}
+
+
+/* V98.32 — Dropdown ancorado imediatamente abaixo da linha selecionada.
+   Diferente de um modal, acompanha o setor na rolagem da pagina.
+   O painel e absoluto dentro do grupo: nao muda a altura total do Portal,
+   evitando repaints superiores a 200ms observados na tentativa em fluxo. */
+#mes #mesApp .mes-sector-group{position:relative!important;z-index:auto}
+#mes #mesApp .mes-sector-group.is-active{z-index:15!important}
+#mes #mesApp .mes-sector-viewer.mes-sector-inline-viewer{
+  position:absolute!important;top:calc(100% - 1px)!important;
+  left:0!important;right:0!important;bottom:auto!important;
+  inset:auto 0 auto 0!important;
+  width:100%;max-width:100%;margin:0;
+  z-index:16;box-shadow:0 10px 27px rgba(20,52,75,.17);
+}
+
+
+/* V98.33 — correções finais de sobreposição e compactação. */
+#mes #mesApp .mes-map-credits{max-width:min(208px,calc(100vw - 44px))}
+#mes #mesApp .mes-map-credits-links:not([hidden]){width:196px;max-width:100%;padding:4px 5px 4px;gap:0}
+#mes #mesApp .mes-map-credits-links a{padding:5px 6px;min-height:26px;font-size:10.5px;line-height:1.16}
+#mes #mesApp .mes-map-credits-links a svg{width:12px;height:12px}
+
+#mes #mesApp .mes-sectors-panel,
+#mes #mesApp #mesSectorGroups{position:relative;overflow:visible!important;isolation:isolate}
+#mes #mesApp .mes-sectors-panel[open]{z-index:3200}
+#mes #mesApp .mes-records-wrap,
+#mes #mesApp .mes-records-table{position:relative;z-index:1}
+#mes #mesApp .mes-sector-group{position:relative!important;z-index:auto}
+#mes #mesApp .mes-sector-group.is-active{z-index:3300!important}
+#mes #mesApp .mes-sector-viewer.mes-sector-inline-viewer{z-index:3301!important}
+
+
+/* V98.35 — expansão integrada: a lista de máquinas ocupa altura real logo após
+   a linha do setor. Somente a página atual (até 8/6/4 cartões) é renderizada.
+   Sem animação de height/max-height, sem rolagem aninhada e sem sobreposição. */
+#mes #mesApp .mes-sector-group,
+#mes #mesApp .mes-sector-group.is-active {
+  position:relative!important;
+  z-index:auto!important;
+  contain:layout style;
+  content-visibility:visible!important;
+}
+#mes #mesApp .mes-sector-viewer.mes-sector-inline-viewer {
+  position:relative!important;
+  inset:auto!important;
+  top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
+  display:block;
+  width:calc(100% - 12px);max-width:none;
+  height:auto!important;max-height:none!important;
+  margin:2px 6px 12px;
+  box-sizing:border-box;
+  z-index:auto!important;
+  overflow:visible;
+  contain:layout style paint;
+  box-shadow:0 3px 12px rgba(20,52,75,.07);
+}
+#mes #mesApp .mes-sector-viewer.mes-sector-inline-viewer[hidden] {display:none!important}
+#mes #mesApp .mes-sectors-panel[open]{z-index:auto}
+#mes #mesApp .mes-sector-group.is-active .mes-sector-trigger{border-radius:8px 8px 0 0}
+
+
+/* V98.37 — Botoes de retorno claros e alinhados aos titulos MES. */
+#mes #mesApp .mes-map-heading-actions{
+  display:inline-flex;align-items:center;justify-content:flex-end;
+  gap:9px;flex-wrap:wrap;min-width:0;
+}
+#mes #mesApp .mes-map-heading-actions .mes-chip{flex:0 0 auto}
+#mes #mesApp .mes-map-back-cities{
+  width:37px;height:37px;display:inline-grid;place-items:center;flex:0 0 37px;
+  border-radius:11px;border:1px solid rgba(226,239,247,.52);
+  background:rgba(255,255,255,.13);color:#fff;cursor:pointer;
+  transition:background-color .15s ease,border-color .15s ease,transform .15s ease;
+}
+#mes #mesApp .mes-map-back-cities svg{width:19px;height:19px;display:block}
+#mes #mesApp .mes-map-back-cities:hover,#mes #mesApp .mes-map-back-cities:focus-visible{
+  background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.9);transform:translateY(-1px);
+}
+#mes #mesApp .mes-map-back-cities:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#mes #mesApp #mesBack.mes-back-map{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  flex:0 0 auto;min-width:max-content;white-space:nowrap;
+  min-height:39px;padding:8px 13px;border:1px solid #ccdae5;
+  border-radius:10px;background:#f3f8fb;color:#234d66;
+  font-size:12px;font-weight:750;line-height:1.25;cursor:pointer;
+  transition:background-color .15s ease,border-color .15s ease,transform .15s ease;
+}
+#mes #mesApp #mesBack.mes-back-map svg{width:20px;height:20px;display:block;flex:none}
+#mes #mesApp #mesBack.mes-back-map:hover,
+#mes #mesApp #mesBack.mes-back-map:focus-visible{background:#e7f2f8;border-color:#8dacc1;transform:translateY(-1px)}
+#mes #mesApp #mesBack.mes-back-map:focus-visible{outline:2px solid #cf152d;outline-offset:2px}
+@media(max-width:700px){
+  #mes #mesApp .mes-map-heading-actions{width:100%;justify-content:space-between}
+  #mes #mesApp .mes-map-back-cities{width:35px;height:35px;flex-basis:35px}
+  #mes #mesApp #mesBack.mes-back-map{font-size:11px;padding:7px 9px}
+}
+
+/* V98.37 — Revelacao progressiva somente do conteudo paginado. A geometria
+   final e reservada de uma vez; somente propriedades de composicao animam. */
+@keyframes mesSectorViewerReveal{
+  from{opacity:0;transform:translate3d(0,-9px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+#mes #mesApp .mes-sector-viewer.mes-sector-inline-viewer.mes-sector-reveal:not([hidden]){
+  animation:mesSectorViewerReveal 230ms cubic-bezier(.22,.8,.22,1) both;
+}
+@media(prefers-reduced-motion:reduce){
+  #mes #mesApp .mes-sector-viewer.mes-sector-inline-viewer.mes-sector-reveal:not([hidden]){animation:none!important}
+}
+
+
+/* V98.38 — Retorno às localidades no mesmo padrão de 'Voltar ao mapa'.
+   Ambos usam apenas o ícone do mapa, sem seta lateral. */
+#mes #mesApp .mes-map-heading-actions{
+  display:inline-flex;align-items:center;justify-content:flex-end;
+  gap:9px;flex-wrap:wrap;min-width:0;
+}
+#mes #mesApp .mes-map-heading-actions .mes-chip{flex:0 0 auto}
+#mes #mesApp .mes-map-back-cities{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  width:auto;height:auto;flex:0 0 auto;flex-basis:auto;
+  min-width:max-content;white-space:nowrap;
+  min-height:39px;padding:8px 13px;border:1px solid rgba(226,239,247,.52);
+  border-radius:10px;background:rgba(255,255,255,.13);color:#fff;
+  font-size:12px;font-weight:750;line-height:1.25;cursor:pointer;
+  transition:background-color .15s ease,border-color .15s ease,transform .15s ease;
+}
+#mes #mesApp .mes-map-back-cities svg{width:20px;height:20px;display:block;flex:none}
+#mes #mesApp .mes-map-back-cities:hover,
+#mes #mesApp .mes-map-back-cities:focus-visible{
+  background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.9);transform:translateY(-1px);
+}
+#mes #mesApp .mes-map-back-cities:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#mes #mesApp #mesBack.mes-back-map svg{width:20px;height:20px;display:block;flex:none}
+@media(max-width:700px){
+  #mes #mesApp .mes-map-heading-actions{width:100%;justify-content:space-between}
+  #mes #mesApp .mes-map-back-cities,
+  #mes #mesApp #mesBack.mes-back-map{width:auto;height:auto;flex-basis:auto;font-size:11px;padding:7px 9px}
+  #mes #mesApp .mes-map-back-cities span,
+  #mes #mesApp #mesBack.mes-back-map span{white-space:nowrap}
+}
+
+/* V98.38 — Caixa de fontes do mapa mais compacta; largura acompanha o gatilho. */
+#mes #mesApp .mes-map-credits{
+  width:max-content;max-width:min(154px,calc(100vw - 40px));
+}
+#mes #mesApp .mes-map-credits-trigger{
+  width:auto;min-width:0;max-width:100%;padding:0 10px;
+}
+#mes #mesApp .mes-map-credits-links:not([hidden]){
+  width:100%;max-width:100%;padding:4px 5px 5px;gap:0;
+}
+#mes #mesApp .mes-map-credits-links a{
+  gap:6px;padding:5px 6px;min-height:24px;font-size:10.5px;line-height:1.14;
+}
+#mes #mesApp .mes-map-credits-links a .mes-map-source-name{
+  min-width:0;overflow-wrap:anywhere;word-break:break-word;
+}
+#mes #mesApp .mes-map-credits-links a svg{width:12px;height:12px}
+
+/* V98.38 — Abertura e contração dos setores mais progressivas.
+   A altura é interpolada apenas para o painel do setor acionado. */
+#mes #mesApp .mes-sector-viewer.mes-sector-inline-viewer{
+  transform-origin:top center;will-change:height,opacity,transform;
+}
+@media(prefers-reduced-motion:reduce){
+  #mes #mesApp .mes-sector-viewer.mes-sector-inline-viewer{will-change:auto}
+}
+
+
+/* V98.41 — Reverte a abertura dos setores para painel ancorado sem deslocar as
+   linhas subsequentes. Isso elimina o travamento percebido durante a expansão
+   e contração, mantendo o comportamento leve da versão anterior. */
+#mes #mesApp .mes-sector-group{position:relative!important;z-index:auto!important;contain:layout style}
+#mes #mesApp .mes-sector-group.is-active{z-index:3300!important;background:#f2f7fa;border-radius:8px}
+#mes #mesApp .mes-sector-group.is-active .mes-sector-trigger{border-radius:8px 8px 0 0}
+#mes #mesApp .mes-sector-viewer.mes-sector-inline-viewer{
+  position:absolute!important;
+  inset:auto 0 auto 0!important;
+  top:calc(100% - 1px)!important;
+  left:0!important;right:0!important;bottom:auto!important;
+  display:block;
+  width:100%!important;max-width:100%!important;
+  margin:0!important;
+  height:auto!important;max-height:none!important;
+  overflow:visible!important;
+  z-index:3301!important;
+  box-shadow:0 10px 27px rgba(20,52,75,.17)!important;
+  contain:paint style!important;
+  transform-origin:top center;
+  will-change:opacity,transform;
+}
+#mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;padding:11px 12px;min-height:0;
+}
+@media(max-width:1100px){
+  #mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  #mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:9px}
+  #mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-machine{min-height:68px;padding:8px}
+  #mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-head{padding:9px 11px}
+  #mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-footer{padding:9px 10px}
+}
+@media(max-width:370px){
+  #mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  #mes #mesApp .mes-sector-viewer.mes-sector-inline-viewer{will-change:auto}
+}
+
+
+/* V98.43 — Lista lateral/diagonal dos setores e fechamento por clique externo.
+   O painel continua leve (sobreposição), mas agora abre deslocado para a direita,
+   liberando a faixa inferior-esquerda para selecionar rapidamente o próximo setor. */
+#mes #mesApp .mes-sector-group{position:relative!important;z-index:auto!important;contain:layout style}
+#mes #mesApp .mes-sector-group.is-active{z-index:3300!important;background:#f2f7fa;border-radius:8px}
+#mes #mesApp .mes-sector-group.is-active .mes-sector-trigger{border-radius:8px}
+#mes #mesApp .mes-sector-trigger{position:relative;z-index:1}
+#mes #mesApp .mes-sector-viewer.mes-sector-inline-viewer{
+  position:absolute!important;
+  top:calc(100% - 6px)!important;
+  left:clamp(62px,18%,180px)!important;
+  right:0!important;
+  bottom:auto!important;
+  inset:auto 0 auto clamp(62px,18%,180px)!important;
+  width:auto!important;
+  max-width:calc(100% - clamp(62px,18%,180px))!important;
+  margin:0!important;
+  z-index:3301!important;
+  overflow:visible!important;
+  border:1px solid #d5e3ec!important;
+  border-radius:14px!important;
+  box-shadow:0 18px 42px rgba(16,47,67,.18)!important;
+  background:#fff!important;
+  contain:paint style!important;
+  transform-origin:top left;
+  will-change:opacity,transform;
+}
+#mes #mesApp .mes-sector-viewer.mes-sector-inline-viewer::before{
+  content:"";
+  position:absolute;
+  top:-10px;
+  left:22px;
+  width:18px;
+  height:18px;
+  border-left:1px solid #d5e3ec;
+  border-top:1px solid #d5e3ec;
+  background:#fff;
+  transform:rotate(45deg);
+  border-top-left-radius:4px;
+}
+#mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-head{
+  border-radius:14px 14px 0 0;
+}
+#mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;padding:11px 12px;min-height:0;
+}
+@media(max-width:1100px){
+  #mes #mesApp .mes-sector-viewer.mes-sector-inline-viewer{
+    left:clamp(32px,11%,96px)!important;
+    inset:auto 0 auto clamp(32px,11%,96px)!important;
+    max-width:calc(100% - clamp(32px,11%,96px))!important;
+  }
+  #mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  #mes #mesApp .mes-sector-group.is-active .mes-sector-trigger{border-radius:8px 8px 0 0}
+  #mes #mesApp .mes-sector-viewer.mes-sector-inline-viewer{
+    top:calc(100% - 1px)!important;
+    left:0!important;right:0!important;
+    inset:auto 0 auto 0!important;
+    width:100%!important;max-width:100%!important;
+    border-radius:0 0 14px 14px!important;
+    transform-origin:top center;
+  }
+  #mes #mesApp .mes-sector-viewer.mes-sector-inline-viewer::before{display:none}
+  #mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:9px}
+  #mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-machine{min-height:68px;padding:8px}
+  #mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-head{padding:9px 11px}
+  #mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-footer{padding:9px 10px}
+}
+@media(max-width:370px){
+  #mes #mesApp .mes-sector-inline-viewer .mes-sector-viewer-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  #mes #mesApp .mes-sector-viewer.mes-sector-inline-viewer{will-change:auto}
+}
