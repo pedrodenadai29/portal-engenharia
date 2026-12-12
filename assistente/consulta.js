@@ -18,24 +18,24 @@ const section=(label,id)=>source(label,'#'+id,{type:'section',section:id});
 const mesSource=(label,target={})=>source(label,'#mes',{type:'mes',...target});
 const trainingSource=f=>source(f.name,f.path.split('/').map(encodeURIComponent).join('/'));
 const queryAliases={
-  'sap':['fluxo sap','macrofluxo','mrp','gpf1','gpf2','lista tecnica','lt sap'],
+  'sap':['fluxo sap','planejamento','mrp','lista tecnica','roteiro','ordem de producao','estrutura de produto'],
   'responsabilidades':['responsabilidade','atribuicao','atribuicoes','papel da engenharia','o que a engenharia faz'],
-  'estrutura':['estrutura','organograma','equipe','colaborador','pessoa','cargo','coordenador','supervisor','analista'],
+  'estrutura':['estrutura','organograma','equipe','colaborador','cargo','coordenador','supervisor','analista'],
   'processos':['processo','fluxo de processo','etapa','implantacao','estabilizacao','padronizacao'],
-  'sistemas':['sistema','aplicacao','ferramenta','software','gpf2','sap','mes','teep'],
-  'treinamentos':['treinamento','instrucao','it','manual','avaliacao','apresentacao','curso','procedimento','passo a passo'],
-  'mes':['mes','teep','maquina','centro de trabalho','tablet','apontamento','infraestrutura','suporte','cadastro teep','utilizacao','tipo','setor','unidade']
+  'sistemas':['sistema','aplicacao','ferramenta','software','portfolio','projeto'],
+  'treinamentos':['treinamento','instrucao','manual','avaliacao','apresentacao','curso','procedimento','passo a passo'],
+  'mes':['mes','maquina','posto','centro de trabalho','tablet','apontamento','infraestrutura','suporte','inventario','unidade','setor']
 };
 const topics={
-'cadastro-roteiro':['roteiro','roteamento','ca01','ca02','ybp6','ybp1','ybp3','cadastro de roteiro'],
-'centro-trabalho':['centro de trabalho','centros de trabalho','cr01','cr02','cr03'],
-'listas-tecnicas':['lista tecnica','listas tecnicas','bom','cs01','cs02','cs03'],
-'versao-producao':['versao de producao','versoes de producao'],
-'materiais-alternativos':['material alternativo','materiais alternativos'],
-'cadastro-subproduto':['subproduto','refugo'],
-'gerenciamento-documentos':['documento','documentos','cv01n','cv02n'],
-'configuracoes-variante':['variante','variantes','caracteristica','caracteristicas','classe','classes'],
-'tratativas-pedidos-vendas':['pedido de venda','pedidos de vendas','liberacao de pedido']
+  'cadastro-roteiro':['roteiro','roteiros','operacao','operacoes'],
+  'centro-trabalho':['centro de trabalho','centros de trabalho','recurso','maquina'],
+  'listas-tecnicas':['lista tecnica','listas tecnicas','estrutura de produto','componentes'],
+  'versao-producao':['versao de producao','versoes de producao'],
+  'materiais-alternativos':['material alternativo','materiais alternativos'],
+  'cadastro-subproduto':['subproduto','coproduto'],
+  'gerenciamento-documentos':['documento','documentos','gestao documental'],
+  'configuracoes-variante':['variante','caracteristica','caracteristicas'],
+  'tratativas-pedidos-vendas':['pedido de venda','pedidos','pedido']
 };
 const omit=new Set(['id','url','icon','color','orientation','index','number','status','statusLabel','accent','featured','parentId','level','phase','tone','badgeTone']);
 const flatten=v=>v==null||typeof v==='boolean'?'':Array.isArray(v)?v.map(flatten).filter(Boolean).join('\n'):typeof v==='object'?Object.entries(v).filter(([k])=>!omit.has(k)).map(([,x])=>flatten(x)).filter(Boolean).join('\n'):String(v);
@@ -93,8 +93,8 @@ function resolveMes(q){
  const cities=window.MES_GEOGRAPHY?.cities||d.cities||[];
  const cityAliases=new Map();
  for(const c of cities){cityAliases.set(norm(c.name),c);cityAliases.set(norm(c.id),c);}
- const rio=cities.find(c=>c.id==='rio-preto'); if(rio){['rio preto','sao jose do rio preto','sj rio preto','sjrp'].forEach(a=>cityAliases.set(a,rio));}
- const aparecida=cities.find(c=>c.id==='aparecida'); if(aparecida)['aparecida','aparecida do taboado'].forEach(a=>cityAliases.set(a,aparecida));
+ const rio=cities.find(c=>c.id==='rio-cidade'); if(rio){['rio cidade','sao cidade do rio cidade','sj rio cidade','sjrp'].forEach(a=>cityAliases.set(a,rio));}
+ const cidade=cities.find(c=>c.id==='cidade'); if(cidade)['cidade','cidade do cidade'].forEach(a=>cityAliases.set(a,cidade));
  let city=[...cityAliases.entries()].filter(([a])=>q.includes(a)).sort((a,b)=>b[0].length-a[0].length)[0]?.[1]||null;
 
  const unitAliases=[];
@@ -116,7 +116,7 @@ function resolveMes(q){
 
  let base=d.records.filter(r=>(!city||r.city===city.id)&&(!unit||r.unit===unit.id));
  const sectors=[...new Set(base.map(r=>r.sector).filter(Boolean))];
- const askingSector=/\bmes\b|teep|maquina|posto|setor|fabrica|unidade|centro de trabalho|equipamento|soldagem|pintura|corte|dobra/.test(q);
+ const askingSector=/\bmes\b|inventario|maquina|posto|setor|fabrica|unidade|centro de trabalho|equipamento|soldagem|pintura|corte|dobra/.test(q);
  const sector=askingSector?(sectors.filter(s=>q.includes(norm(s))||(norm(s)==='corte e dobra'&&/corte\s*(?:e\s*|\/\s*)?dobra/.test(q))).sort((a,b)=>b.length-a.length)[0]||null):null;
  if(sector)base=base.filter(r=>r.sector===sector);
  const codeRows=d.records.filter(r=>[r.ct,r.gm].filter(Boolean).some(v=>new RegExp('(?:^|[^a-z0-9])'+norm(v).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?:$|[^a-z0-9])').test(q)));
@@ -126,7 +126,7 @@ function resolveMes(q){
 function mes(q){
  const ctx=resolveMes(q);if(!ctx)return null;
  const {d,cities,city,unit,unitHits,sector,rows,codeRows}=ctx;
- const mesVocabulary=/\bmes\b|teep|maquina|fabrica|unidade|setor|tablet|apontamento|prontidao|infraestrutura|suporte|implantacao|curva|realizado|planejado|conclusao|progresso|registro|centro de trabalho|utilizacao|situacao|cenario|estado atual/;
+ const mesVocabulary=/\bmes\b|inventario|maquina|fabrica|unidade|setor|tablet|apontamento|prontidao|infraestrutura|suporte|implantacao|curva|realizado|planejado|conclusao|progresso|registro|centro de trabalho|utilizacao|situacao|cenario|estado atual/;
  const hasEntity=!!(city||unit||sector||codeRows.length);
  if(!mesVocabulary.test(q)&&!hasEntity)return null;
 
@@ -164,7 +164,7 @@ function mes(q){
  // Quando o termo identifica uma família de setores (ex. SOLDAGEM), lista os nomes
  // realmente cadastrados sem atribuir por suposição uma fábrica exclusiva.
  if(!sector&&/setor|soldagem|pintura|corte|dobra|montagem|usinagem/.test(q)&&/qual|quais|localiz|encontr|onde/.test(q)){
-   const ignored=new Set(['setor','setores','mes','teep','fabrica','fabricas','unidade','unidades','maquina','maquinas','posto','postos','cidade','votuporanga','mirassol','preto','jose','aparecida','taboado','rio','qual','quais','onde','encontro','encontrar','localizar']);
+   const ignored=new Set(['setor','setores','mes','inventario','fabrica','fabricas','unidade','unidades','maquina','maquinas','posto','postos','cidade','cidade','cidade','cidade','cidade','cidade','cidade','rio','qual','quais','onde','encontro','encontrar','localizar']);
    const keys=words(q).filter(t=>t.length>3&&!ignored.has(t));
    const hitNames=sectorNames.filter(name=>keys.some(t=>words(name).some(w=>w===t||w.startsWith(t)||t.startsWith(w))));
    if(hitNames.length){
@@ -175,7 +175,7 @@ function mes(q){
  if(/tablet|pontos? de apontamento/.test(q)){
   if(/mais|menos|maior|menor|ranking/.test(q)){
    const ranked=unitsInScope.map(u=>({u,value:d.records.filter(r=>r.unit===u.id).length})).sort((a,b)=>/menos|menor/.test(q)?a.value-b.value:b.value-a.value);
-   return reply('Máquinas e postos por unidade (referência operacional para apontamento TEEP):\n'+ranked.map((r,i)=>`${i+1}. ${unitLabel(r.u.name)}: ${fmt(r.value)}`).join('\n'),ranked.slice(0,8).map(r=>mesSource(unitLabel(r.u.name),{city:r.u.city,unit:r.u.id})));
+   return reply('Máquinas e postos por unidade (referência operacional para apontamento inventario):\n'+ranked.map((r,i)=>`${i+1}. ${unitLabel(r.u.name)}: ${fmt(r.value)}`).join('\n'),ranked.slice(0,8).map(r=>mesSource(unitLabel(r.u.name),{city:r.u.city,unit:r.u.id})));
   }
   return reply(`${scopeName}\n${fmt(rows.length)} máquinas e postos cadastrados. A operação prevê um tablet e um ponto de apontamento por máquina/posto; portanto, o Portal não apresenta contadores duplicados de tablets ou pontos. Os totais históricos da planilha permanecem preservados na fonte.`,refs);
  }

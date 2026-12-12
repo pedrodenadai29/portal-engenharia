@@ -10,7 +10,10 @@ from urllib.error import HTTPError,URLError
 from urllib.parse import parse_qs,unquote,urlparse
 from urllib.request import Request,urlopen
 ROOT=Path(__file__).resolve().parent
-CONFIG=json.loads((ROOT/'portal.config.json').read_text(encoding='utf-8'))
+CONFIG_PATH=ROOT/'portal.config.json'
+if not CONFIG_PATH.exists():
+    CONFIG_PATH=ROOT/'portal.config.example.json'
+CONFIG=json.loads(CONFIG_PATH.read_text(encoding='utf-8'))
 
 def health_check(target: str) -> dict[str, Any]:
     targets = CONFIG.get("healthTargets", {}) or {}
@@ -92,7 +95,7 @@ def health_check(target: str) -> dict[str, Any]:
     http_started = time.perf_counter()
     request = Request(
         url,
-        headers={"User-Agent": "Facchini-Engenharia-Processos/98.10.0"},
+        headers={"User-Agent": "EngineeringPortfolioDemo/1.0"},
         method="GET",
     )
 
@@ -194,7 +197,7 @@ def health_check(target: str) -> dict[str, Any]:
 
 
 class PortalHandler(BaseHTTPRequestHandler):
-    server_version="FacchiniPortal/98.10.0"
+    server_version="EngineeringPortfolioDemo/1.0"
     def send_json(self,status,payload):
         data=json.dumps(payload,ensure_ascii=False).encode('utf-8')
         self.send_response(status)
@@ -260,7 +263,7 @@ class PortalHandler(BaseHTTPRequestHandler):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--bind',default='0.0.0.0')
+    parser.add_argument('--bind',default='127.0.0.1')
     parser.add_argument('--port',type=int,default=8000)
     parser.add_argument('--display-ip',default='127.0.0.1')
     parser.add_argument('--open-browser',action='store_true')
@@ -269,7 +272,7 @@ def main():
     try:
         with ThreadingHTTPServer((args.bind,args.port),PortalHandler) as server:
             server.daemon_threads=True
-            print(f'FACCHINI V98.10 - http://{args.display_ip}:{args.port}/ - consulta local',flush=True)
+            print(f'Portal de Engenharia - http://{args.display_ip}:{args.port}/ - consulta local',flush=True)
             if args.open_browser:
                 threading.Timer(.55,lambda:webbrowser.open(f'http://127.0.0.1:{args.port}/?fresh={args.cache_token or int(time.time())}')).start()
             server.serve_forever()

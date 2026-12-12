@@ -10,7 +10,9 @@ portal.config.local.json
 *.pfx
 
 # Dados operacionais e arquivos privados
-mes/data/
+mes/data/*
+!mes/data/
+!mes/data/mes-data.js
 *.sqlite3
 *.sqlite
 *.db

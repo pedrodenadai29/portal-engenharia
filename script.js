@@ -1,777 +1,63 @@
 window.PORTAL_CONFIG = {
-  company: "FACCHINI",
+  company: "PORTFÓLIO",
   productName: "Engenharia de Processos",
-  department: "Engenharia de Processos",
+  department: "Portfólio técnico",
   openLinksInNewTab: true,
-  version: "98.43.0",
-  releaseName: "Portal Engenharia de Processos V98.43 · ícone padronizado e lista lateral dos setores do MES",
-  updatedAt: "10/11/2026",
-  governance: {
-    contentOwner: "Engenharia de Processos",
-    status: "Em evolução",
-    reviewCycle: "Revisão contínua"
-  },
-  analytics: {
-    storageKey: "facchini.engprocessos.analytics.v9"
-  },
-  healthChecks: {
-    enabled: true,
-    auto: true,
-    timeoutMs: 3500,
-    endpoint: "/api/health"
-  },
-  runtime: {
-    backendPort: 8000,
-    allowSameOriginBackend: true
-  }
+  version: "1.0.0",
+  releaseName: "Portal público de demonstração",
+  updatedAt: "12/12/2026",
+  governance: { contentOwner: "Portfólio de Engenharia", status: "Demonstração pública", reviewCycle: "Revisão contínua" },
+  analytics: { storageKey: "portfolio.engineering.analytics.v1" },
+  healthChecks: { enabled: false, auto: false, timeoutMs: 1500, endpoint: "/api/health" },
+  runtime: { backendPort: 8000, allowSameOriginBackend: true }
 };
 window.SYSTEMS = [
-  {
-    id: "gestao-chapas",
-    name: "Gestão de Chapas",
-    category: "Cadastro & Auditoria",
-    description: "Centraliza o cadastro, acompanhamento e auditoria das solicitações de novos códigos de chapas, garantindo rastreabilidade do início à conclusão.",
-    url: "http://gestaochapas.facchini.com.br/",
-    status: "active",
-    statusLabel: "Disponível",
-    icon: "layers",
-    tone: "red",
-    featured: true,
-    details: ["Novos códigos", "Rastreabilidade", "Auditoria"]
-  },
-  {
-    id: "guia-diagnostico-teep",
-    name: "Guia de Diagnóstico TEEP",
-    category: "MES & Desempenho Fabril",
-    description: "Apoia o diagnóstico do ambiente TEEP/MES e o acompanhamento do desempenho fabril, com foco em OEE, disponibilidade, ociosidade e eficiência das máquinas.",
-    url: "http://172.16.8.218/facchini-guia-de-diagnostico/index.html",
-    status: "active",
-    statusLabel: "Disponível",
-    icon: "factory",
-    tone: "slate",
-    featured: true,
-    details: ["TEEP", "MES", "OEE", "Desempenho"]
-  },
-  {
-    id: "eficiencia-fabril",
-    name: "Eficiência Fabril",
-    category: "Eficiência & Alocação",
-    description: "Compara a necessidade produtiva com a meta diária por tipo de produto e fábrica, usando 85% como referência de eficiência teórica e apoiando decisões sobre empréstimo e redistribuição de colaboradores.",
-    url: "",
-    status: "planned",
-    statusLabel: "Em desenvolvimento",
-    icon: "efficiency",
-    tone: "amber",
-    featured: false,
-    details: ["Eficiência teórica 85%", "Meta diária", "Fábrica", "Alocação de pessoas"]
-  },
-  {
-    id: "melhoria-continua",
-    name: "Melhoria Contínua",
-    category: "Projetos & KPIs",
-    description: "Centraliza os KPIs dos projetos de melhoria, acompanha propostas auditadas como aprovadas ou reprovadas e monitora o cumprimento da meta de melhoria por fábrica.",
-    url: "",
-    status: "planned",
-    statusLabel: "Em desenvolvimento",
-    icon: "improvement",
-    tone: "green",
-    featured: false,
-    details: ["KPIs de melhoria", "Auditorias", "Aprovadas / Reprovadas", "Meta por fábrica"]
-  },
-  {
-    id: "cronoanalise",
-    name: "Cronoanálise",
-    category: "Tempos & Métodos",
-    description: "Organiza tabelas e visualizações dos tempos de produção por produto e fábrica, detalhando operação por operação do processo produtivo e os tempos de peças, conjuntos e etapas completas.",
-    url: "",
-    status: "planned",
-    statusLabel: "Em desenvolvimento",
-    icon: "chrono",
-    tone: "cobalt",
-    featured: false,
-    details: ["Tempos por operação", "Produtos", "Fábricas", "Peças & conjuntos"]
-  }
+  { id:"eficiencia", name:"Gestão de Eficiência", category:"Eficiência & Capacidade", description:"Ferramenta de demonstração para análise de eficiência, capacidade, metas e indicadores operacionais.", url:"https://github.com/pedrodenadai29/eficiencia", status:"active", statusLabel:"Código público", icon:"efficiency", tone:"amber", featured:true, details:["Eficiência","Capacidade","Indicadores"] },
+  { id:"guia-diagnostico", name:"Guia de Diagnóstico Industrial", category:"Diagnóstico & Suporte", description:"PWA com busca e exemplos sintéticos de diagnóstico para troubleshooting industrial.", url:"https://github.com/pedrodenadai29/guia-de-diagnostico", status:"active", statusLabel:"Código público", icon:"factory", tone:"slate", featured:true, details:["Diagnóstico","Busca","PWA"] },
+  { id:"melhoria-continua", name:"Melhoria Contínua", category:"Projetos & Indicadores", description:"Aplicação para organizar iniciativas de melhoria, indicadores e acompanhamento de ações.", url:"https://github.com/pedrodenadai29/melhoria-continua", status:"active", statusLabel:"Código público", icon:"improvement", tone:"green", featured:true, details:["Iniciativas","KPIs","Auditoria"] },
+  { id:"gestao-tempos", name:"Gestão de Tempos", category:"Tempos & Métodos", description:"Sistema Django para estudos de tempos, roteiros, operações, aferições e revisões.", url:"https://github.com/pedrodenadai29/gestao-de-tempos", status:"active", statusLabel:"Código público", icon:"chrono", tone:"cobalt", featured:true, details:["Cronoanálise","Roteiros","Aferições"] },
+  { id:"gestao-retrabalho", name:"Gestão de Retrabalho", category:"Fluxos Operacionais", description:"Aplicação de demonstração para registrar e acompanhar solicitações de retrabalho.", url:"https://github.com/pedrodenadai29/gestao-de-retrabalho", status:"active", statusLabel:"Código público", icon:"workflow", tone:"blue", featured:true, details:["Solicitações","Workflow","Rastreabilidade"] },
+  { id:"entrada-fiscal", name:"Entrada Fiscal", category:"Recebimento & Fiscal", description:"Fluxo demonstrativo de recebimento, conferência fiscal e rastreabilidade.", url:"https://github.com/pedrodenadai29/entrada-fiscal", status:"active", statusLabel:"Código público", icon:"file-check", tone:"purple", featured:true, details:["Recebimento","Conferência","Rastreabilidade"] },
+  { id:"gestao-chapas", name:"Gestão de Chapas", category:"Materiais & Cadastros", description:"Aplicação para solicitações de chapas, materiais e acompanhamento de tratativas.", url:"https://github.com/pedrodenadai29/solicitacao-de-chapas", status:"active", statusLabel:"Código público", icon:"layers", tone:"red", featured:true, details:["Chapas","Materiais","Solicitações"] },
+  { id:"gestao-hub", name:"Gestão de HUB", category:"Fluxo de Materiais", description:"Dashboard de demonstração para acompanhamento de fluxo de materiais e divergências.", url:"https://github.com/pedrodenadai29/gestao-de-hub", status:"active", statusLabel:"Código público", icon:"boxes", tone:"teal", featured:true, details:["Materiais","Fluxo","Indicadores"] }
 ];
 window.ORGANIZATION = {
   roles: [
-    {
-      id: "gerencia",
-      level: 1,
-      title: "Gerente de Engenharia de Processos",
-      group: "Gerente",
-      summary: "Define a estratégia, a governança e as prioridades da Engenharia de Processos para todas as fábricas.",
-      responsibilities: [
-        "Definir diretrizes, prioridades e metas da Engenharia de Processos alinhadas à estratégia industrial.",
-        "Governar o portfólio de industrialização, capacidade, produtividade, padronização e melhoria contínua entre as fábricas.",
-        "Integrar Produção, PCP, Qualidade, Engenharia, Logística, Tecnologia e demais áreas na tomada de decisão sobre processos industriais.",
-        "Aprovar prioridades de recursos, investimentos, riscos e mudanças relevantes de processo com base em capacidade, desempenho e retorno esperado.",
-        "Acompanhar indicadores executivos da área e assegurar que ganhos implantados sejam sustentados e replicados quando aplicável."
-      ],
-      occupants: [
-        {
-          name: "Ricardo Lucio Lourenco Morais Franco",
-          label: "Gerente",
-          email: "",
-          phone: "",
-          location: "Engenharia de Processos",
-          focus: "Estratégia industrial, governança da área, prioridades entre fábricas e integração das frentes de Engenharia de Processos."
-        }
-      ]
-    },
-    {
-      id: "supervisao",
-      level: 2,
-      parent: "gerencia",
-      title: "Supervisor de Engenharia de Processos",
-      group: "Supervisor",
-      summary: "Converte as diretrizes da gerência em rotina de execução, padrões técnicos, prioridades e acompanhamento das fábricas.",
-      responsibilities: [
-        "Desdobrar as prioridades da gerência em planos, rotinas, responsáveis, prazos e critérios de entrega.",
-        "Coordenar a atuação dos Key Users e Analistas, distribuindo demandas entre fábricas conforme criticidade, capacidade e prazo.",
-        "Revisar e acompanhar liberações de pedidos, cadastros, roteiros SAP, tempos, eficiência, projetos e ações de melhoria da área.",
-        "Consolidar indicadores, desvios, riscos e backlog, conduzindo fóruns de acompanhamento e escalonamento quando necessário.",
-        "Assegurar aderência aos métodos, padrões técnicos, documentação e governança definidos para os processos industriais."
-      ],
-      occupants: [
-        {
-          name: "Murilo Ferrari",
-          label: "Supervisor",
-          email: "",
-          phone: "",
-          location: "Engenharia de Processos",
-          focus: "Gestão da rotina, priorização de demandas, coordenação técnica das fábricas e acompanhamento das entregas."
-        }
-      ]
-    },
-    {
-      id: "key-user",
-      level: 3,
-      parent: "supervisao",
-      title: "Key User de Engenharia de Processos",
-      group: "Key User",
-      summary: "Representa as regras de negócio da Engenharia de Processos nos sistemas corporativos, especialmente SAP, e sustenta a padronização funcional entre fábricas.",
-      responsibilities: [
-        "Traduzir necessidades da Engenharia de Processos em regras funcionais, requisitos, cenários de teste e critérios de aceite nos sistemas corporativos.",
-        "Executar e apoiar testes, homologações, implantações e validações de alterações que impactem cadastros, roteiros, pedidos, tempos e fluxos industriais.",
-        "Atuar como referência funcional para dúvidas, incidentes, inconsistências de dados e oportunidades de melhoria relacionadas aos sistemas da área.",
-        "Padronizar procedimentos de uso, orientar usuários e apoiar treinamentos e disseminação de mudanças nas fábricas.",
-        "Conectar Engenharia de Processos e Tecnologia, preservando rastreabilidade, qualidade de dados e aderência às regras de negócio."
-      ],
-      occupants: [
-        {
-          name: "Guilherme Nascimento",
-          label: "Key User",
-          email: "",
-          phone: "",
-          location: "Engenharia de Processos",
-          focus: "Regras funcionais, homologação, suporte aos sistemas e padronização dos processos digitais da área."
-        },
-        {
-          name: "Henrique Batista",
-          label: "Key User",
-          email: "",
-          phone: "",
-          location: "Engenharia de Processos",
-          focus: "Regras funcionais, homologação, suporte aos sistemas e padronização dos processos digitais da área."
-        },
-        {
-          name: "Victorio Prates",
-          label: "Key User",
-          email: "",
-          phone: "",
-          location: "Engenharia de Processos",
-          focus: "Regras funcionais, homologação, suporte aos sistemas e padronização dos processos digitais da área."
-        },
-        {
-          name: "Pedro de Nadai",
-          label: "Key User",
-          email: "",
-          phone: "",
-          location: "Engenharia de Processos",
-          focus: "Regras funcionais, homologação, suporte aos sistemas e padronização dos processos digitais da área."
-        }
-      ]
-    },
-    {
-      id: "analistas-rio-preto-ii",
-      level: 3,
-      parent: "supervisao",
-      title: "Analistas — Rio Preto II",
-      group: "Analistas · Rio Preto II",
-      summary: "Equipe local responsável por sustentar processos, dados, desempenho, treinamento e melhoria da fábrica Rio Preto II.",
-      responsibilities: [
-        "Executar as rotinas de liberação de pedidos, cadastros, análise de eficiência, gestão de tempos e suporte a projetos conforme a atribuição local.",
-        "Realizar levantamentos no chão de fábrica, cronoanálises, validações de método, capacidade e balanceamento quando aplicável.",
-        "Manter cadastros, roteiros, tempos e documentação de processo consistentes com a condição produtiva vigente.",
-        "Acompanhar indicadores, desvios e planos de ação, apoiando a estabilização dos processos e o atendimento das metas da fábrica.",
-        "Conduzir treinamento ou melhoria contínua conforme a responsabilidade específica de cada integrante da equipe."
-      ],
-      occupants: [
-        { name: "Julia", label: "Liberação de Pedidos · Cadastros · Eficiência · Tempos · Projetos", email: "", phone: "", location: "Rio Preto II", focus: "Liberação de pedidos, cadastros, eficiência, tempos e projetos." },
-        { name: "Joao", label: "Liberação de Pedidos · Cadastros · Eficiência · Tempos · Projetos", email: "", phone: "", location: "Rio Preto II", focus: "Liberação de pedidos, cadastros, eficiência, tempos e projetos." },
-        { name: "Arthur", label: "Treinamento", email: "", phone: "", location: "Rio Preto II", focus: "Treinamento e disseminação de padrões e práticas da Engenharia de Processos." },
-        { name: "Guilherme", label: "Melhoria", email: "", phone: "", location: "Rio Preto II", focus: "Melhoria contínua, oportunidades de ganho e acompanhamento de ações da fábrica." }
-      ]
-    },
-    {
-      id: "analistas-rio-preto-i",
-      level: 3,
-      parent: "supervisao",
-      title: "Analistas — Rio Preto I",
-      group: "Analistas · Rio Preto I",
-      summary: "Equipe local responsável por sustentar processos, dados, desempenho e melhoria da fábrica Rio Preto I.",
-      responsibilities: [
-        "Executar as rotinas de liberação de pedidos, cadastros, análise de eficiência, gestão de tempos e suporte a projetos conforme a atribuição local.",
-        "Realizar levantamentos no chão de fábrica, cronoanálises, validações de método, capacidade e balanceamento quando aplicável.",
-        "Manter cadastros, roteiros, tempos e documentação de processo consistentes com a condição produtiva vigente.",
-        "Acompanhar indicadores, desvios e planos de ação, apoiando a estabilização dos processos e o atendimento das metas da fábrica.",
-        "Conduzir iniciativas de melhoria contínua conforme a responsabilidade específica de cada integrante da equipe."
-      ],
-      occupants: [
-        { name: "Henrique G.", label: "Liberação de Pedidos · Cadastros · Eficiência · Tempos · Projetos", email: "", phone: "", location: "Rio Preto I", focus: "Liberação de pedidos, cadastros, eficiência, tempos e projetos." },
-        { name: "Mariana", label: "Liberação de Pedidos · Cadastros · Eficiência · Tempos · Projetos", email: "", phone: "", location: "Rio Preto I", focus: "Liberação de pedidos, cadastros, eficiência, tempos e projetos." },
-        { name: "Lucas", label: "Melhoria", email: "", phone: "", location: "Rio Preto I", focus: "Melhoria contínua, oportunidades de ganho e acompanhamento de ações da fábrica." }
-      ]
-    },
-    {
-      id: "analistas-mirassol",
-      level: 3,
-      parent: "supervisao",
-      title: "Analistas — Mirassol",
-      group: "Analistas · Mirassol",
-      summary: "Equipe local responsável por sustentar processos, dados, desempenho, treinamento e melhoria da fábrica Mirassol.",
-      responsibilities: [
-        "Executar as rotinas de liberação de pedidos, cadastros, análise de eficiência, gestão de tempos e suporte a projetos conforme a atribuição local.",
-        "Realizar levantamentos no chão de fábrica, cronoanálises, validações de método, capacidade e balanceamento quando aplicável.",
-        "Manter cadastros, roteiros, tempos e documentação de processo consistentes com a condição produtiva vigente.",
-        "Acompanhar indicadores, desvios e planos de ação, apoiando a estabilização dos processos e o atendimento das metas da fábrica.",
-        "Conduzir treinamento ou melhoria contínua conforme a responsabilidade específica de cada integrante da equipe."
-      ],
-      occupants: [
-        { name: "Gustavo", label: "Liberação de Pedidos · Cadastros · Eficiência · Tempos · Projetos", email: "", phone: "", location: "Mirassol", focus: "Liberação de pedidos, cadastros, eficiência, tempos e projetos." },
-        { name: "Tiago", label: "Liberação de Pedidos · Cadastros · Eficiência · Tempos · Projetos", email: "", phone: "", location: "Mirassol", focus: "Liberação de pedidos, cadastros, eficiência, tempos e projetos." },
-        { name: "Any", label: "Treinamento", email: "", phone: "", location: "Mirassol", focus: "Treinamento e disseminação de padrões e práticas da Engenharia de Processos." },
-        { name: "Matheus", label: "Melhoria", email: "", phone: "", location: "Mirassol", focus: "Melhoria contínua, oportunidades de ganho e acompanhamento de ações da fábrica." }
-      ]
-    },
-    {
-      id: "analistas-implementos",
-      level: 3,
-      parent: "supervisao",
-      title: "Analistas — Implementos",
-      group: "Analistas · Implementos",
-      summary: "Equipe local responsável por sustentar processos, dados, desempenho e melhoria da operação de Implementos.",
-      responsibilities: [
-        "Executar as rotinas de liberação de pedidos, cadastros, análise de eficiência, gestão de tempos e suporte a projetos conforme a atribuição local.",
-        "Realizar levantamentos no chão de fábrica, cronoanálises, validações de método, capacidade e balanceamento quando aplicável.",
-        "Manter cadastros, roteiros, tempos e documentação de processo consistentes com a condição produtiva vigente.",
-        "Acompanhar indicadores, desvios e planos de ação, apoiando a estabilização dos processos e o atendimento das metas da fábrica.",
-        "Conduzir iniciativas de melhoria contínua conforme a responsabilidade específica de cada integrante da equipe."
-      ],
-      occupants: [
-        { name: "Cristovam", label: "Liberação de Pedidos · Cadastros · Eficiência · Tempos · Projetos", email: "", phone: "", location: "Implementos", focus: "Liberação de pedidos, cadastros, eficiência, tempos e projetos." },
-        { name: "Guilherme M.", label: "Liberação de Pedidos · Cadastros · Eficiência · Tempos · Projetos", email: "", phone: "", location: "Implementos", focus: "Liberação de pedidos, cadastros, eficiência, tempos e projetos." },
-        { name: "Inês", label: "Melhoria", email: "", phone: "", location: "Implementos", focus: "Melhoria contínua, oportunidades de ganho e acompanhamento de ações da operação." }
-      ]
-    },
-    {
-      id: "analistas-votuporanga-4",
-      level: 3,
-      parent: "supervisao",
-      title: "Analistas — Votuporanga 4",
-      group: "Analistas · Votuporanga 4",
-      summary: "Equipe local responsável por sustentar processos, dados, desempenho e melhoria da fábrica Votuporanga 4.",
-      responsibilities: [
-        "Executar as rotinas de liberação de pedidos, cadastros, análise de eficiência, gestão de tempos e suporte a projetos conforme a atribuição local.",
-        "Realizar levantamentos no chão de fábrica, cronoanálises, validações de método, capacidade e balanceamento quando aplicável.",
-        "Manter cadastros, roteiros, tempos e documentação de processo consistentes com a condição produtiva vigente.",
-        "Acompanhar indicadores, desvios e planos de ação, apoiando a estabilização dos processos e o atendimento das metas da fábrica.",
-        "Conduzir iniciativas de melhoria contínua conforme a responsabilidade específica de cada integrante da equipe."
-      ],
-      occupants: [
-        { name: "Maykon", label: "Liberação de Pedidos · Cadastros · Eficiência · Tempos · Projetos", email: "", phone: "", location: "Votuporanga 4", focus: "Liberação de pedidos, cadastros, eficiência, tempos e projetos." },
-        { name: "Zoccal", label: "Liberação de Pedidos · Cadastros · Eficiência · Tempos · Projetos", email: "", phone: "", location: "Votuporanga 4", focus: "Liberação de pedidos, cadastros, eficiência, tempos e projetos." },
-        { name: "Ruan", label: "Melhoria", email: "", phone: "", location: "Votuporanga 4", focus: "Melhoria contínua, oportunidades de ganho e acompanhamento de ações da fábrica." }
-      ]
-    },
-    {
-      id: "analistas-roseira",
-      level: 3,
-      parent: "supervisao",
-      title: "Analistas — Roseira",
-      group: "Analistas · Roseira",
-      summary: "Equipe local responsável por sustentar processos, dados, desempenho e projetos da fábrica Roseira.",
-      responsibilities: [
-        "Executar as rotinas de liberação de pedidos, cadastros, análise de eficiência, gestão de tempos e suporte a projetos conforme a atribuição local.",
-        "Realizar levantamentos no chão de fábrica, cronoanálises, validações de método, capacidade e balanceamento quando aplicável.",
-        "Manter cadastros, roteiros, tempos e documentação de processo consistentes com a condição produtiva vigente.",
-        "Acompanhar indicadores, desvios e planos de ação, apoiando a estabilização dos processos e o atendimento das metas da fábrica.",
-        "Dar suporte técnico às alterações de processo e à implantação dos projetos da fábrica."
-      ],
-      occupants: [
-        { name: "Nathália", label: "Liberação de Pedidos · Cadastros · Eficiência · Tempos · Projetos", email: "", phone: "", location: "Roseira", focus: "Liberação de pedidos, cadastros, eficiência, tempos e projetos." },
-        { name: "Pedro", label: "Liberação de Pedidos · Cadastros · Eficiência · Tempos · Projetos", email: "", phone: "", location: "Roseira", focus: "Liberação de pedidos, cadastros, eficiência, tempos e projetos." },
-        { name: "Welinton", label: "Liberação de Pedidos · Cadastros · Eficiência · Tempos · Projetos", email: "", phone: "", location: "Roseira", focus: "Liberação de pedidos, cadastros, eficiência, tempos e projetos." }
-      ]
-    },
-    {
-      id: "analistas-industria",
-      level: 3,
-      parent: "supervisao",
-      title: "Analistas — Industria",
-      group: "Analistas · Industria",
-      summary: "Atuação dedicada às rotinas de processo, dados, eficiência, tempos e projetos da operação Industria.",
-      responsibilities: [
-        "Executar as rotinas de liberação de pedidos, cadastros, análise de eficiência, gestão de tempos e suporte a projetos conforme a atribuição local.",
-        "Realizar levantamentos no chão de fábrica, cronoanálises, validações de método, capacidade e balanceamento quando aplicável.",
-        "Manter cadastros, roteiros, tempos e documentação de processo consistentes com a condição produtiva vigente.",
-        "Acompanhar indicadores, desvios e planos de ação, apoiando a estabilização dos processos e o atendimento das metas da fábrica.",
-        "Dar suporte técnico às alterações de processo e à implantação dos projetos da operação."
-      ],
-      occupants: [
-        { name: "Yuri", label: "Liberação de Pedidos · Cadastros · Eficiência · Tempos · Projetos", email: "", phone: "", location: "Industria", focus: "Liberação de pedidos, cadastros, eficiência, tempos e projetos." }
-      ]
-    }
+    { id:"coordination", level:1, title:"Coordenação de Engenharia", group:"Coordenação", summary:"Define prioridades, governança e critérios de entrega para iniciativas de engenharia.", responsibilities:["Definir prioridades e objetivos técnicos.","Acompanhar indicadores e riscos.","Integrar áreas envolvidas nas mudanças de processo.","Revisar resultados e assegurar sustentação das melhorias."], occupants:[] },
+    { id:"process-engineering", level:2, parent:"coordination", title:"Engenharia de Processos", group:"Engenharia", summary:"Analisa métodos, tempos, capacidade e condições de fabricação.", responsibilities:["Mapear processos e operações.","Realizar estudos de tempos e capacidade.","Propor métodos, balanceamentos e padrões.","Validar alterações antes da implantação."], occupants:[] },
+    { id:"digital-systems", level:2, parent:"coordination", title:"Sistemas e Dados", group:"Transformação Digital", summary:"Conecta necessidades de negócio a sistemas, dados e automações.", responsibilities:["Definir requisitos e regras funcionais.","Modelar dados e fluxos digitais.","Validar integrações e qualidade das informações.","Apoiar usuários e documentação técnica."], occupants:[] },
+    { id:"continuous-improvement", level:2, parent:"coordination", title:"Melhoria Contínua", group:"Melhoria", summary:"Estrutura iniciativas para reduzir perdas e melhorar desempenho.", responsibilities:["Identificar oportunidades e causas.","Priorizar ações por impacto e viabilidade.","Acompanhar planos e indicadores.","Validar resultados e padronizar ganhos."], occupants:[] }
   ]
 };
-
 window.AREA_RESPONSIBILITIES = [
-  {
-    id: "metodos",
-    index: "01",
-    title: "Métodos, Tempos & Cronoanálise",
-    text: "Definir métodos de trabalho e tempos padrão confiáveis para operações, peças, conjuntos e produtos das linhas de veículos pesados.",
-    icon: "timer",
-    details: [
-      "Executar cronoanálises por operação e validar tempos observados, normais e padrão conforme o método adotado.",
-      "Definir e revisar sequências operacionais, métodos de execução e tempos de referência usados no planejamento e na gestão fabril.",
-      "Comparar ciclo, takt time e capacidade para identificar gargalos, esperas, retrabalhos e variações relevantes.",
-      "Sustentar estudos de balanceamento de linha e distribuição de carga com dados coletados no chão de fábrica.",
-      "Manter rastreabilidade das premissas utilizadas nos tempos e apoiar sua atualização quando houver mudança de produto, processo ou recurso."
-    ]
-  },
-  {
-    id: "industrializacao",
-    index: "02",
-    title: "Industrialização & Roteiros SAP",
-    text: "Transformar requisitos de produto em processos produtivos executáveis, com roteiros, recursos, cadastros e parâmetros prontos para a fábrica.",
-    icon: "cube",
-    details: [
-      "Estruturar e revisar roteiros SAP, operações, centros de trabalho, tempos e parâmetros necessários à fabricação.",
-      "Preparar processos para novos produtos, alterações de engenharia, ampliações e mudanças de configuração em peças, conjuntos e implementos.",
-      "Validar recursos, ferramental, sequência produtiva, documentação e condições de atendimento antes da liberação para produção.",
-      "Acompanhar implantação e início de produção, tratando inconsistências até a estabilização do processo.",
-      "Garantir coerência entre definição técnica, cadastros, lista técnica, roteiro e condição real do chão de fábrica."
-    ]
-  },
-  {
-    id: "capacidade",
-    index: "03",
-    title: "Capacidade, Layout & Balanceamento",
-    text: "Dimensionar capacidade, recursos e arranjos físicos para atender demanda com fluxo seguro, estável e produtivo.",
-    icon: "layout",
-    details: [
-      "Avaliar carga versus capacidade por recurso, operação, linha e fábrica, destacando restrições e riscos de atendimento.",
-      "Desenvolver e validar balanceamentos considerando takt time, tempos padrão, mão de obra, equipamentos e mix produtivo.",
-      "Propor layouts e fluxos que reduzam movimentação, cruzamentos, estoques intermediários e perdas de produtividade.",
-      "Simular impactos de mudanças de volume, produto, sequência e alocação de recursos antes da implantação.",
-      "Suportar decisões de expansão, redistribuição e priorização operacional com base em dados de capacidade."
-    ]
-  },
-  {
-    id: "desempenho",
-    index: "04",
-    title: "Eficiência & Desempenho Fabril",
-    text: "Medir o desempenho real das fábricas e converter perdas de disponibilidade, eficiência e produtividade em ações objetivas.",
-    icon: "chart",
-    details: [
-      "Acompanhar eficiência, OEE, disponibilidade, produtividade, ociosidade, cumprimento de meta e demais indicadores definidos pela área.",
-      "Estratificar perdas por fábrica, linha, produto, operação e recurso para direcionar tratativas com maior impacto.",
-      "Comparar desempenho real com tempos padrão, capacidade e metas para detectar desvios de processo.",
-      "Conectar indicadores a planos de ação, responsáveis e prazos, acompanhando a recuperação do desempenho.",
-      "Disponibilizar leituras executivas consistentes para suportar decisões de gestão e priorização."
-    ]
-  },
-  {
-    id: "melhoria",
-    index: "05",
-    title: "Melhoria Contínua & Projetos",
-    text: "Estruturar projetos que eliminem desperdícios, reduzam variabilidade e aumentem produtividade, qualidade e estabilidade operacional.",
-    icon: "spark",
-    details: [
-      "Priorizar oportunidades de melhoria com base em impacto, recorrência, esforço, risco e retorno esperado.",
-      "Conduzir análises de causa, definição de contramedidas, testes e validação dos ganhos obtidos.",
-      "Acompanhar projetos por fábrica com responsáveis, prazo, benefício esperado, status e evidência de resultado.",
-      "Avaliar aderência das ações implantadas e evitar perda do ganho por ausência de padronização ou acompanhamento.",
-      "Disseminar práticas bem-sucedidas entre fábricas quando houver aplicabilidade técnica e operacional."
-    ]
-  },
-  {
-    id: "padronizacao",
-    index: "06",
-    title: "Padronização & Cadastros",
-    text: "Assegurar que padrões, cadastros, roteiros, instruções e parâmetros representem de forma clara e auditável o processo produtivo vigente.",
-    icon: "file",
-    details: [
-      "Manter cadastros de processo, roteiros, tempos, operações e documentos coerentes com a condição liberada para fabricação.",
-      "Controlar revisão e rastreabilidade das informações críticas utilizadas por Produção, PCP, Qualidade e áreas de apoio.",
-      "Padronizar critérios de cadastro e documentação para reduzir variações entre produtos, linhas e fábricas.",
-      "Apoiar auditorias e verificações de aderência, tratando divergências entre sistema, documento e execução real.",
-      "Garantir que alterações de processo sejam refletidas nos registros antes de se tornarem referência operacional."
-    ]
-  },
-  {
-    id: "dados",
-    index: "07",
-    title: "Dados, Sistemas & Key User",
-    text: "Sustentar a confiabilidade dos dados e representar as regras de negócio da Engenharia de Processos nos sistemas corporativos.",
-    icon: "database",
-    details: [
-      "Estruturar bases, indicadores e aplicações que apoiem cronoanálise, eficiência, cadastros, projetos e gestão da rotina.",
-      "Atuar funcionalmente sobre SAP e demais sistemas da área, conduzindo requisitos, testes, homologações e suporte de negócio.",
-      "Validar consistência e rastreabilidade dos dados utilizados em estudos, dashboards e decisões operacionais.",
-      "Integrar Engenharia de Processos e Tecnologia na evolução de fluxos, automações e soluções digitais.",
-      "Padronizar uso dos sistemas e apoiar usuários para reduzir erros de operação e divergências de informação."
-    ]
-  },
-  {
-    id: "suporte",
-    index: "08",
-    title: "Treinamento & Suporte à Operação",
-    text: "Garantir que alterações de processo sejam compreendidas, aplicadas e sustentadas pelas equipes que executam a fabricação.",
-    icon: "support",
-    details: [
-      "Treinar usuários e equipes operacionais em novos métodos, padrões, cadastros, sistemas e alterações de processo.",
-      "Apoiar a fábrica na solução de dúvidas, desvios e inconsistências que comprometam fluxo, tempo, qualidade ou produtividade.",
-      "Atuar como elo técnico entre chão de fábrica, Engenharia de Processos e áreas parceiras na estabilização de mudanças.",
-      "Registrar recorrências e transformar ocorrências operacionais em ações de padronização, treinamento ou melhoria.",
-      "Verificar entendimento e aderência após implantação para reduzir retorno a práticas anteriores ou execução fora do padrão."
-    ]
-  }
+  { id:"methods", index:"01", title:"Métodos, Tempos & Cronoanálise", text:"Definir métodos de trabalho e tempos padrão confiáveis para operações e produtos.", icon:"timer", details:["Realizar estudos de tempos e validar amostras.","Definir sequências operacionais e métodos de execução.","Comparar ciclo, takt time e capacidade.","Manter premissas e revisões rastreáveis."] },
+  { id:"industrialization", index:"02", title:"Industrialização & Roteiros", text:"Transformar requisitos de produto em processos produtivos executáveis.", icon:"cube", details:["Estruturar roteiros e operações.","Validar recursos, ferramental e sequência.","Revisar cadastros e documentação técnica.","Acompanhar implantação e estabilização."] },
+  { id:"capacity", index:"03", title:"Capacidade, Layout & Balanceamento", text:"Dimensionar recursos e arranjos físicos para atender demanda com fluxo estável.", icon:"layout", details:["Avaliar carga versus capacidade.","Desenvolver balanceamentos por takt time.","Analisar fluxo e movimentação.","Simular cenários antes da implantação."] },
+  { id:"performance", index:"04", title:"Eficiência & Desempenho", text:"Medir desempenho e converter perdas em ações objetivas.", icon:"chart", details:["Acompanhar eficiência e produtividade.","Estratificar perdas por processo e recurso.","Comparar resultados com metas.","Acompanhar planos de ação."] },
+  { id:"improvement", index:"05", title:"Melhoria Contínua & Projetos", text:"Estruturar iniciativas para reduzir desperdícios e aumentar estabilidade operacional.", icon:"spark", details:["Priorizar oportunidades por impacto.","Conduzir análise de causa e contramedidas.","Acompanhar responsáveis e prazos.","Validar e sustentar os ganhos."] }
 ];
 window.PROCESS_FLOW = {
   steps: [
-    {
-      id: "demanda",
-      number: "01",
-      phase: "Entrada",
-      title: "Demanda & Priorização",
-      summary: "Registrar a necessidade, definir criticidade e direcionar a demanda para a fábrica e frente responsáveis.",
-      objective: "Converter solicitações, desvios e oportunidades em demandas rastreáveis, priorizadas e vinculadas ao impacto industrial.",
-      inputs: ["Solicitação da fábrica", "Novo produto ou alteração", "Indicador fora da meta", "Necessidade de cadastro ou liberação", "Oportunidade de melhoria"],
-      activities: ["Registrar demanda", "Definir escopo inicial", "Classificar criticidade e prazo", "Identificar fábrica e áreas envolvidas", "Definir responsável pela condução"],
-      outputs: ["Demanda formalizada", "Prioridade definida", "Responsável identificado", "Critério inicial de atendimento"],
-      roles: ["Gerente", "Supervisor", "Key Users", "Analistas"],
-      systems: ["gestao-chapas", "melhoria-continua"]
-    },
-    {
-      id: "diagnostico",
-      number: "02",
-      phase: "Entendimento",
-      title: "Diagnóstico no Processo",
-      summary: "Entender a condição real no chão de fábrica antes de alterar método, cadastro, tempo ou capacidade.",
-      objective: "Construir uma linha de base factual do processo, das perdas e das restrições que explicam a necessidade de intervenção.",
-      inputs: ["Demanda priorizada", "Dados de produção", "Roteiros e cadastros atuais", "Tempos e indicadores", "Histórico de ocorrências"],
-      activities: ["Ir ao gemba", "Observar método e fluxo", "Coletar tempos e dados", "Comparar sistema versus processo real", "Analisar causas, gargalos e restrições"],
-      outputs: ["Diagnóstico estruturado", "Linha de base", "Causas e restrições priorizadas", "Dados validados para o estudo"],
-      roles: ["Analistas", "Key Users"],
-      systems: ["guia-diagnostico-teep", "cronoanalise", "eficiencia-fabril"]
-    },
-    {
-      id: "estudo",
-      number: "03",
-      phase: "Engenharia",
-      title: "Estudo & Definição do Processo",
-      summary: "Dimensionar método, tempo, capacidade, balanceamento, layout e parâmetros necessários à solução.",
-      objective: "Desenvolver uma condição futura tecnicamente viável, mensurável e compatível com demanda, recursos e regras de fabricação.",
-      inputs: ["Diagnóstico", "Tempos coletados", "Demanda e mix", "Requisitos de produto", "Restrições de recurso e layout"],
-      activities: ["Cronoanálise", "Cálculo de capacidade", "Balanceamento por takt time", "Definição de método e layout", "Definição de roteiro e parâmetros SAP"],
-      outputs: ["Processo proposto", "Tempos e capacidade definidos", "Balanceamento validado", "Parâmetros e cadastros requeridos", "Estimativa de ganho"],
-      roles: ["Analistas", "Key Users", "Supervisor"],
-      systems: ["cronoanalise", "eficiencia-fabril"]
-    },
-    {
-      id: "validacao",
-      number: "04",
-      phase: "Decisão",
-      title: "Validação Técnica & Liberação",
-      summary: "Validar solução, riscos, cadastros e condições necessárias antes da liberação para uso produtivo.",
-      objective: "Garantir que método, tempos, cadastros, roteiro, recursos e responsabilidades estejam consistentes antes da implantação.",
-      inputs: ["Processo proposto", "Roteiros e cadastros", "Estimativa de ganho", "Riscos", "Necessidade de recursos"],
-      activities: ["Revisar tecnicamente a solução", "Homologar cadastros e regras funcionais", "Validar com fábrica e áreas parceiras", "Definir responsáveis e critérios de sucesso", "Liberar pedidos ou parâmetros aplicáveis"],
-      outputs: ["Solução validada", "Cadastros e roteiros aprovados", "Plano de implantação", "Critérios de sucesso", "Liberação para execução"],
-      roles: ["Supervisor", "Key Users", "Analistas", "Áreas parceiras"],
-      systems: ["gestao-chapas", "melhoria-continua"]
-    },
-    {
-      id: "implantacao",
-      number: "05",
-      phase: "Execução",
-      title: "Implantação & Treinamento",
-      summary: "Aplicar a condição aprovada, orientar os envolvidos e acompanhar a partida no ambiente produtivo.",
-      objective: "Implantar a mudança com controle, entendimento dos usuários e mínima ruptura da produção.",
-      inputs: ["Plano aprovado", "Cadastros liberados", "Roteiros e tempos definidos", "Recursos disponíveis", "Padrões de trabalho"],
-      activities: ["Implantar alteração", "Atualizar documentos", "Treinar usuários e operação", "Acompanhar início de produção", "Tratar desvios iniciais"],
-      outputs: ["Processo implantado", "Equipe treinada", "Registros atualizados", "Pendências de estabilização identificadas"],
-      roles: ["Analistas", "Key Users", "Produção", "Áreas de apoio"],
-      systems: ["gestao-chapas", "melhoria-continua"]
-    },
-    {
-      id: "desempenho",
-      number: "06",
-      phase: "Controle",
-      title: "Desempenho & Estabilização",
-      summary: "Comparar a condição implantada com a linha de base e agir sobre desvios até estabilizar o resultado.",
-      objective: "Confirmar capacidade, eficiência, tempo, qualidade e ganho esperados antes de considerar a mudança sustentada.",
-      inputs: ["Processo implantado", "Linha de base", "Meta", "Tempos padrão", "Dados de produção"],
-      activities: ["Monitorar eficiência e OEE", "Comparar ciclo com padrão e takt time", "Validar ganhos", "Analisar desvios", "Executar ações de estabilização"],
-      outputs: ["Resultado validado", "Indicadores atualizados", "Desvios tratados", "Evidência de estabilização"],
-      roles: ["Analistas", "Supervisor", "Produção"],
-      systems: ["guia-diagnostico-teep", "eficiencia-fabril", "melhoria-continua"]
-    },
-    {
-      id: "padronizacao",
-      number: "07",
-      phase: "Sustentação",
-      title: "Padronização & Melhoria",
-      summary: "Consolidar o novo padrão, auditar aderência e alimentar o próximo ciclo de melhoria quando necessário.",
-      objective: "Evitar regressão do processo e transformar o resultado validado em referência replicável e auditável.",
-      inputs: ["Resultado estabilizado", "Lições aprendidas", "Roteiros e cadastros finais", "Documentação de processo", "Indicadores pós-implantação"],
-      activities: ["Atualizar padrão e documentação", "Consolidar cadastros e tempos", "Auditar aderência", "Compartilhar aprendizado", "Registrar novas oportunidades"],
-      outputs: ["Padrão atualizado", "Processo auditável", "Dados e documentos consistentes", "Oportunidades para novo ciclo"],
-      roles: ["Supervisor", "Key Users", "Analistas", "Lideranças operacionais"],
-      systems: ["gestao-chapas", "cronoanalise", "melhoria-continua"]
-    }
+    { id:"demanda", number:"01", phase:"Entrada", title:"Demanda & Priorização", summary:"Registrar a necessidade e definir a prioridade de atendimento.", objective:"Transformar solicitações e oportunidades em demandas claras e rastreáveis.", inputs:["Solicitação","Desvio observado","Oportunidade de melhoria"], activities:["Registrar a demanda","Definir escopo e criticidade","Identificar áreas envolvidas"], outputs:["Demanda formalizada","Prioridade","Responsável"], roles:["Coordenação","Engenharia"], systems:["eficiencia","melhoria-continua"] },
+    { id:"diagnostico", number:"02", phase:"Análise", title:"Diagnóstico do Processo", summary:"Compreender a condição atual antes de propor mudanças.", objective:"Estabelecer uma linha de base baseada em observação e dados.", inputs:["Demanda priorizada","Dados disponíveis","Método atual"], activities:["Observar o processo","Coletar dados","Identificar causas e restrições"], outputs:["Diagnóstico","Linha de base","Pontos de atenção"], roles:["Engenharia","Sistemas e Dados"], systems:["guia-diagnostico","gestao-tempos"] },
+    { id:"estudo", number:"03", phase:"Engenharia", title:"Estudo & Definição", summary:"Dimensionar método, tempo, capacidade e solução.", objective:"Desenvolver uma condição futura viável e mensurável.", inputs:["Diagnóstico","Demanda","Restrições"], activities:["Analisar tempos","Calcular capacidade","Definir método e recursos"], outputs:["Processo proposto","Critérios técnicos","Estimativa de ganho"], roles:["Engenharia"], systems:["gestao-tempos","eficiencia"] },
+    { id:"validacao", number:"04", phase:"Validação", title:"Validação Técnica", summary:"Verificar requisitos, riscos e condições de implantação.", objective:"Assegurar consistência antes da liberação.", inputs:["Solução proposta","Critérios de aceite","Riscos"], activities:["Revisar tecnicamente","Validar dados e regras","Alinhar responsáveis"], outputs:["Solução validada","Plano de implantação"], roles:["Engenharia","Sistemas e Dados"], systems:["entrada-fiscal","gestao-chapas"] },
+    { id:"implantacao", number:"05", phase:"Execução", title:"Implantação & Acompanhamento", summary:"Aplicar a solução e acompanhar o resultado.", objective:"Implantar a mudança com rastreabilidade e controle.", inputs:["Plano aprovado","Padrões definidos"], activities:["Implantar","Orientar usuários","Monitorar resultados"], outputs:["Processo implantado","Resultado acompanhado"], roles:["Engenharia","Operação"], systems:["gestao-retrabalho","gestao-hub","melhoria-continua"] }
   ]
 };
-
-
 window.SAP_FLOW_DETAILS = {
-  "inicio": {
-    title: "Início",
-    owner: "Adm. Vendas",
-    summary: "Ponto de entrada do macrofluxo de pedidos de fabricação.",
-    context: "Marca o início da sequência representada no fluxo SAP.",
-    next: "Segue para Implantação OV."
-  },
-  "implantacao-ov": {
-    title: "Implantação OV",
-    owner: "Adm. Vendas",
-    summary: "Etapa inicial de implantação da ordem de venda no macrofluxo.",
-    context: "Precede a definição de características do pedido.",
-    next: "Segue para Definição de características."
-  },
-  "definicao-caracteristicas": {
-    title: "Definição de características",
-    owner: "Adm. Vendas",
-    summary: "Configuração das características do pedido em Variant Configuration.",
-    context: "Ponto crítico 04 destacado no macrofluxo.",
-    next: "Segue para a verificação de remanejamento ou filial.",
-    critical: "04"
-  },
-  "remanejamento-filial": {
-    title: "Remanejamento ou filial?",
-    owner: "Adm. Vendas",
-    summary: "Decisão que direciona o pedido conforme a condição de remanejamento ou filial.",
-    context: "A etapa possui duas rotas identificadas por Sim e Não.",
-    next: "A rota Sim segue para a lista técnica conforme estoque; a rota Não mantém a sequência de decisões do pedido."
-  },
-  "faturamento-antecipado": {
-    title: "Faturamento antecipado?",
-    owner: "Adm. Vendas",
-    summary: "Decisão do macrofluxo relacionada à condição de faturamento antecipado.",
-    context: "A etapa possui duas rotas identificadas por Sim e Não.",
-    next: "A rota Sim segue para a lista técnica padrão; a rota Não segue para a validação de FG padrão."
-  },
-  "fg-padrao": {
-    title: "FG padrão?",
-    owner: "Adm. Vendas",
-    summary: "Validação que separa o caminho padrão do atendimento da rota conduzida pela Engenharia de Projetos.",
-    context: "A etapa possui duas rotas identificadas por Sim e Não.",
-    next: "A rota Sim segue para o atendimento em Engenharia de Processos; a rota Não direciona para Criação do atendimento (GPF1) em Engenharia de Projetos."
-  },
-  "atendimento-gpf1-projetos": {
-    title: "Criação do atendimento (GPF1)",
-    owner: "Eng. Projetos",
-    summary: "Criação do atendimento GPF1 na raia da Engenharia de Projetos.",
-    context: "Representa a rota alternativa originada na validação de FG padrão.",
-    next: "Converge para Montar estrutura GPF2."
-  },
-  "atendimento-gpf1-processos": {
-    title: "Criação do atendimento (GPF1)",
-    owner: "Eng. Processos",
-    summary: "Criação do atendimento GPF1 na raia da Engenharia de Processos.",
-    context: "Ponto crítico 01 destacado no macrofluxo.",
-    next: "Segue para Montar estrutura GPF2.",
-    critical: "01"
-  },
-  "montar-gpf2": {
-    title: "Montar estrutura GPF2",
-    owner: "Eng. Processos",
-    summary: "Montagem da estrutura GPF2 no fluxo de Engenharia de Processos.",
-    context: "Ponto crítico 02 destacado no macrofluxo.",
-    next: "Segue para a decisão Itens novos?.",
-    critical: "02"
-  },
-  "itens-novos": {
-    title: "Itens novos?",
-    owner: "Eng. Processos",
-    summary: "Decisão que verifica a existência de itens novos no atendimento.",
-    context: "A etapa possui duas rotas identificadas por Sim e Não.",
-    next: "Quando necessário, direciona para completar cadastros dos itens; a outra rota segue para integração da LT no SAP."
-  },
-  "completar-cadastros-itens": {
-    title: "Completar cadastros dos itens",
-    owner: "Cadastros",
-    summary: "Ação complementar de cadastro quando o fluxo identifica itens novos.",
-    context: "Executada na raia de Cadastros antes do retorno ao fluxo principal.",
-    next: "Retorna para Integrar LT SAP."
-  },
-  "alteracao-itens-mts": {
-    title: "Alteração de itens MTS",
-    owner: "Eng. Projetos",
-    summary: "Ação de alteração de itens MTS indicada no macrofluxo.",
-    context: "Ponto crítico 05 destacado na raia da Engenharia de Projetos.",
-    next: "Converge para Integrar LT SAP.",
-    critical: "05"
-  },
-  "integrar-lt-sap": {
-    title: "Integrar LT SAP",
-    owner: "Eng. Processos",
-    summary: "Integração da lista técnica no SAP dentro do fluxo de Engenharia de Processos.",
-    context: "Recebe o fluxo principal e os retornos das ações complementares de cadastro.",
-    next: "Segue para a decisão Itens ampliados?."
-  },
-  "itens-ampliados": {
-    title: "Itens ampliados?",
-    owner: "Eng. Processos",
-    summary: "Validação da ampliação dos itens antes dos cadastros de processos SAP.",
-    context: "A etapa possui duas rotas identificadas por Sim e Não.",
-    next: "A rota que exige ampliação direciona para Cadastros; a outra segue para Cadastros de processos SAP."
-  },
-  "ampliar-itens": {
-    title: "Ampliar itens",
-    owner: "Cadastros",
-    summary: "Ação de ampliação dos itens na raia de Cadastros.",
-    context: "É acionada a partir da validação Itens ampliados?.",
-    next: "Retorna para Cadastros de processos SAP."
-  },
-  "cadastrar-lt-padrao": {
-    title: "Cadastrar LT padrão",
-    owner: "Eng. Processos",
-    summary: "Rota de cadastro de lista técnica padrão.",
-    context: "Recebe a ramificação correspondente do conjunto de decisões iniciais.",
-    next: "Converge para Cadastros de processos SAP."
-  },
-  "cadastrar-lt-estoque": {
-    title: "Cadastrar LT conforme estoque",
-    owner: "Eng. Processos",
-    summary: "Rota de cadastro de lista técnica conforme estoque.",
-    context: "Recebe a ramificação correspondente da decisão de remanejamento ou filial.",
-    next: "Converge para Cadastros de processos SAP."
-  },
-  "cadastros-processos-sap": {
-    title: "Cadastros de processos SAP",
-    owner: "Eng. Processos",
-    summary: "Consolidação dos cadastros de processo antes da programação.",
-    context: "Ponto crítico 03 destacado no macrofluxo e ponto de convergência das rotas de lista técnica.",
-    next: "Segue para Programação.",
-    critical: "03"
-  },
-  "programacao": {
-    title: "Programação",
-    owner: "Adm. Vendas",
-    summary: "Etapa de programação após a conclusão dos cadastros de processos SAP.",
-    context: "Retoma a raia de Administração de Vendas na parte final do macrofluxo.",
-    next: "Segue para a decisão Alteração de pedido?."
-  },
-  "alteracao-pedido": {
-    title: "Alteração de pedido?",
-    owner: "Adm. Vendas",
-    summary: "Decisão final que verifica se o pedido exige alteração.",
-    context: "A etapa possui duas rotas identificadas por Sim e Não.",
-    next: "A rota de alteração retorna à definição de características; a outra segue para Liberado MRP."
-  },
-  "liberado-mrp": {
-    title: "Liberado MRP",
-    owner: "Adm. Vendas",
-    summary: "Liberação do pedido no MRP ao final da sequência principal.",
-    context: "Representa a condição de liberação antes do encerramento.",
-    next: "Segue para Fim."
-  },
-  "fim": {
-    title: "Fim",
-    owner: "Adm. Vendas",
-    summary: "Encerramento do macrofluxo representado no portal.",
-    context: "Marca a conclusão visual do fluxo de pedidos de fabricação.",
-    next: "Fluxo concluído."
-  }
+  "inicio": { title:"Início", owner:"Solicitante", summary:"Ponto de entrada do fluxo de planejamento e fabricação.", context:"A necessidade é registrada para análise.", next:"Segue para definição dos requisitos." },
+  "requisitos": { title:"Definição de requisitos", owner:"Engenharia", summary:"Consolidação dos requisitos técnicos e de fabricação.", context:"As informações necessárias são verificadas antes do planejamento.", next:"Segue para análise do processo." },
+  "diagnostico": { title:"Análise do processo", owner:"Engenharia de Processos", summary:"Avaliação do método, recursos e dados de fabricação.", context:"São identificadas restrições e oportunidades de melhoria.", next:"Segue para definição da estrutura produtiva." },
+  "estrutura": { title:"Estrutura produtiva", owner:"Engenharia", summary:"Definição dos componentes, operações e recursos necessários.", context:"A estrutura deve refletir a condição técnica validada.", next:"Segue para validação." },
+  "validacao": { title:"Validação e liberação", owner:"Engenharia e áreas parceiras", summary:"Conferência dos dados e condições para execução.", context:"A liberação ocorre após atendimento aos critérios de aceite.", next:"Segue para planejamento e execução." },
+  "fim": { title:"Planejamento e execução", owner:"Planejamento e Produção", summary:"Etapa de utilização do processo liberado.", context:"Os resultados são acompanhados para identificar desvios.", next:"O ciclo retorna à análise quando necessário." }
 };
-
 window.TRAINING_TOPICS = [
-  {
-    id: "centro-trabalho",
-    index: "01",
-    title: "Centro de Trabalho",
-    description: "Apresenta como localizar, consultar e manter as informações do Centro de Trabalho utilizadas pela Engenharia de Processos no SAP.",
-    orientation: "O treinamento deve mostrar a sequência de acesso, os campos que precisam ser conferidos, os vínculos com as operações e os cuidados antes de gravar alterações."
-  },
-  {
-    id: "cadastro-roteiro",
-    index: "02",
-    title: "Cadastro de Roteiro",
-    description: "Explica a criação e a revisão do roteiro de fabricação, relacionando operações, centros de trabalho e tempos do processo produtivo.",
-    orientation: "O conteúdo deve demonstrar o cadastro passo a passo, a sequência operacional, a revisão dos dados e a validação do roteiro antes da utilização na produção."
-  },
-  {
-    id: "versao-producao",
-    index: "03",
-    title: "Versão de Produção",
-    description: "Mostra como a versão de produção conecta a condição de fabricação utilizada para um material dentro do SAP.",
-    orientation: "O treinamento deve orientar a consulta, criação ou manutenção da versão, os vínculos que precisam ser verificados e a validação da condição antes da liberação."
-  },
-  {
-    id: "materiais-alternativos",
-    index: "04",
-    title: "Materiais Alternativos",
-    description: "Apresenta o tratamento de materiais alternativos utilizados quando o processo produtivo precisa considerar opções previamente definidas.",
-    orientation: "O conteúdo deve explicar quando utilizar a alternativa, como registrar ou revisar a informação e quais validações devem ser feitas para evitar divergências na fabricação."
-  },
-  {
-    id: "cadastro-subproduto",
-    index: "05",
-    title: "Cadastro de Subproduto",
-    description: "Orienta o cadastro e a conferência das informações relacionadas aos subprodutos gerados ou utilizados no processo produtivo.",
-    orientation: "O treinamento deve apresentar os passos de cadastro, os relacionamentos que precisam ser verificados e os cuidados necessários para manter o processo coerente no SAP."
-  },
-  {
-    id: "gerenciamento-documentos",
-    index: "06",
-    title: "Gerenciamento de Documentos",
-    description: "Mostra como consultar, organizar e manter documentos utilizados como referência técnica ou operacional pela Engenharia de Processos.",
-    orientation: "O conteúdo deve demonstrar criação ou consulta, revisão, identificação do documento, vínculos necessários e boas práticas para garantir rastreabilidade das informações."
-  },
-  {
-    id: "configuracoes-variante",
-    index: "07",
-    title: "Configurações de Variante",
-    description: "Apresenta a lógica utilizada na configuração das características que determinam diferentes condições de produto e fabricação.",
-    orientation: "O treinamento deve explicar como interpretar e validar as características, seus valores e o impacto das configurações sobre o fluxo conduzido pela Engenharia de Processos."
-  },
-  {
-    id: "tratativas-pedidos-vendas",
-    index: "08",
-    title: "Tratativas de Pedidos de Vendas",
-    description: "Detalha as verificações do pedido que impactam o macrofluxo SAP, incluindo as decisões que direcionam o atendimento da Engenharia de Processos.",
-    orientation: "O conteúdo deve relacionar o passo a passo às decisões já exibidas no Fluxo SAP, mostrando como analisar a condição do pedido, identificar o caminho correto e encaminhar a tratativa."
-  },
-  {
-    id: "listas-tecnicas",
-    index: "09",
-    title: "Listas Técnicas",
-    description: "Explica a criação, revisão e validação das listas técnicas utilizadas no processo de fabricação e nas rotas representadas no Fluxo SAP.",
-    orientation: "O treinamento deve demonstrar as verificações necessárias, a diferença entre as condições de lista representadas no macrofluxo e os cuidados antes da integração ou continuidade do processo."
-  }
+  { id:"process-analysis", index:"01", title:"Análise de Processos", description:"Fundamentos para mapear, observar e avaliar processos industriais.", orientation:"Apresente o escopo, a condição atual, os dados necessários e os critérios de validação." },
+  { id:"time-study", index:"02", title:"Estudos de Tempos", description:"Conceitos de cronoanálise, amostragem, tempo padrão e revisão.", orientation:"Explique método, coleta, cálculo, validação e rastreabilidade das medições." },
+  { id:"production-planning", index:"03", title:"Planejamento da Produção", description:"Conceitos gerais de roteiros, operações, recursos e capacidade.", orientation:"Mostre como requisitos, dados mestres e recursos se conectam ao planejamento." },
+  { id:"continuous-improvement", index:"04", title:"Melhoria Contínua", description:"Estruturação de oportunidades, análise de causa e acompanhamento de resultados.", orientation:"Demonstre priorização, plano de ação, medição de resultados e sustentação dos ganhos." }
 ];
 
 (() => {
@@ -966,7 +252,7 @@ window.TRAINING_TOPICS = [
     toastTimer = window.setTimeout(() => els.toast.classList.remove("is-visible"), 3200);
   };
 
-  const analyticsStorageKey = config.analytics?.storageKey || "facchini.engprocessos.analytics.v9";
+  const analyticsStorageKey = config.analytics?.storageKey || "portfolio.engineering.analytics.v9";
   const defaultPortalAnalytics = () => ({
     pageViews: 0,
     systemOpens: 0,
@@ -1168,7 +454,7 @@ window.TRAINING_TOPICS = [
           state: "inconclusive",
           ms: 0,
           reason: "Servidor do portal incorreto",
-          diagnostic: "A rota /api/health não está sendo atendida pelo backend do Portal. Encerre o servidor atual e execute o arquivo iniciar-servidor-facchini-multissistemas.bat deste pacote; ele seleciona o backend do portal."
+          diagnostic: "A rota /api/health não está sendo atendida pelo backend do Portal. Encerre o servidor atual e execute o arquivo iniciar-portal-local.bat deste pacote; ele seleciona o backend do portal."
         });
       } else if (response.ok && payload?.state === "online") {
         const ms = Number.isFinite(httpMs) ? Math.max(1, Math.round(httpMs)) : 0;
@@ -1808,12 +1094,9 @@ window.TRAINING_TOPICS = [
 
     const factoryShortLabel = (name) => {
       const normalized = String(name || "").toLowerCase();
-      if (normalized.includes("rio preto ii")) return "RP2";
-      if (normalized.includes("rio preto i")) return "RP1";
-      if (normalized.includes("votuporanga")) return "V4";
-      if (normalized.includes("implementos")) return "IMP";
-      if (normalized.includes("mirassol")) return "MIR";
-      if (normalized.includes("roseira")) return "ROS";
+      if (normalized.includes("cidade exemplo a")) return "EX-A";
+      if (normalized.includes("cidade exemplo b")) return "EX-B";
+      if (normalized.includes("cidade exemplo c")) return "EX-C";
       if (normalized.includes("industria") || normalized.includes("indústria")) return "IND";
       return String(name || "FAB").slice(0, 3).toUpperCase();
     };
@@ -4334,7 +3617,7 @@ window.TRAINING_TOPICS = [
 
     if (!trigger || !panel || !form || !input || !messages) return;
 
-    const storageKey = "facchini.engprocessos.ai.history.v986";
+    const storageKey = "portfolio.engineering.ai.history.v986";
     const maxHistoryEntries = 20;
     const preferredDirectModel = "Pesquisa contextual local";
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;

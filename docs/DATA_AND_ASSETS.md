@@ -1,12 +1,19 @@
-# Dados e assets externos ao Git
+# Dados e assets
 
-Este repositório versiona o código-fonte, a configuração de exemplo e a documentação técnica. Os seguintes itens permanecem na pasta corporativa controlada e não são distribuídos pelo Git:
+Esta versão pública utiliza apenas conteúdo de demonstração.
 
-- `mes/data/mes-data.js` e `TEEP_GERAL.xlsx`: dataset MES e planilha operacional.
-- `portal.config.json`: configuração local com destinos internos de health check. Crie uma cópia local de `portal.config.example.json`; não publique endereços internos.
-- `AUDITORIA_DADOS.md`: relatório de auditoria com informações operacionais de origem.
-- `treinamentos/`: materiais e vídeos originais de treinamento.
-- `docs/saida-testes-*/`: saídas geradas por testes e screenshots temporários.
-- Bancos, logs, backups, uploads, arquivos de acesso e credenciais.
+## Incluído
 
-A ausência desses arquivos no repositório é intencional. Para executar o sistema com dados corporativos, restaure os assets a partir da fonte autorizada e mantenha as permissões originais. Não substitua datasets reais por exemplos sem validar a compatibilidade do contrato de dados.
+- `mes/data/mes-data.js`: inventário MES sintético com unidades, setores e registros fictícios.
+- `mes/assets/geografia.js`: geometria cartográfica pública e cidades de demonstração.
+- `portal.config.example.json`: configuração sem destinos internos.
+
+## Excluído
+
+- Dataset MES corporativo e planilhas de origem.
+- Organograma, nomes, contatos e informações de colaboradores.
+- Materiais e vídeos internos de treinamento.
+- Endereços IP privados, URLs corporativas e configurações locais.
+- Bancos, logs, backups, uploads e credenciais.
+
+Não substitua o dataset sintético por dados operacionais em um repositório público. Para uso corporativo, mantenha uma cópia privada e restaure os ativos somente em ambiente autorizado.
