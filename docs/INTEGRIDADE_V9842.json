@@ -1,0 +1,21 @@
+{
+  "version": "98.42.0",
+  "source_version": "98.41.0",
+  "source_file_count": 263,
+  "target_count_before_reports": 263,
+  "unchanged_file_contents_validated": 255,
+  "expected_modified_files": [
+    "BASELINE_MANIFEST.md",
+    "CHANGELOG.md",
+    "PROJECT_CONTEXT.md",
+    "README.md",
+    "index.html",
+    "mes/mes.js",
+    "portal-bootstrap.js",
+    "script.js"
+  ],
+  "baseline_renamed_files_note": "Alguns arquivos com acentos tiveram apenas normalizacao de nomes ao extrair; hashes do conteudo foram comparados independentemente do nome.",
+  "browser_validation": "Bloqueada pelo ambiente de testes (ERR_BLOCKED_BY_ADMINISTRATOR em file://).",
+  "functional_test": "Teste isolado do código real em Node.js com 14 afirmações aprovadas: apenas um setor visível, fechamento automático instantâneo ao trocar, fechamento manual animado, ARIA e contagem.",
+  "syntax_checks": "node --check em mes/mes.js, script.js e portal-bootstrap.js sem erro."
+}
