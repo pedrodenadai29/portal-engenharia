@@ -1,0 +1,38 @@
+# Segredos e configurações locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dados operacionais e arquivos privados
+mes/data/
+*.sqlite3
+*.sqlite
+*.db
+*.xlsx
+*.xls
+*.log
+backups/
+media/
+
+# Mídia pesada / treinamento
+treinamentos/**/*.mp4
+treinamentos/**/*.mov
+treinamentos/**/*.mkv
+treinamentos/**/*.zip
+
+# Artefatos de teste e baseline gerados
+docs/saida-testes-*/
+docs/*.tmp
+.DS_Store
+Thumbs.db
+
+# Dependências locais e caches
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
