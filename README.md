@@ -1,55 +1,47 @@
 # Portal da Engenharia de Processos
 
-**Versão de referência:** V98.43 · 10/11/2026  
-**Tecnologia:** HTML · CSS · JavaScript · Python (servidor local)  
-**Uso:** portal interno da Engenharia de Processos.
+**Classificação:** portal interno · **Versão de referência:** V98.43 · **Branch principal:** `main`
 
 ## Visão geral
 
 Portal de navegação e consulta dos sistemas de Engenharia de Processos. Reúne módulos operacionais, com destaque para o MES, navegação por cidades/unidades/setores, consulta de dados, exportação para Excel e assistente de conhecimento.
 
-## Módulos
+## Funcionalidades
 
-- **Portal principal:** navegação entre sistemas e atalhos operacionais.
-- **MES:** mapa e navegação por localidade, unidade, setor, máquinas e postos.
-- **Assistente:** consulta local com recuperação de conhecimento e conteúdos de treinamento.
-- **Exportação:** geração de planilhas a partir das consultas disponíveis.
-- **Disponibilidade:** verificação de saúde dos sistemas configurados em `portal.config.json`.
+- Portal principal com navegação entre sistemas e atalhos operacionais.
+- MES com mapa, localidades, unidades, setores, máquinas e postos.
+- Assistente de consulta com recuperação local de conhecimento e conteúdos de treinamento.
+- Exportação de consultas para Excel.
+- Verificação de disponibilidade dos sistemas configurados.
+- Navegação responsiva e identidade visual institucional.
 
-## Estrutura
+## Tecnologias e arquitetura
 
-- `index.html`, `script.js`, `style.css`: aplicação principal.
-- `portal-bootstrap.js`, `portal-intro.js`, `portal-intro.css`, `portal-polish.css`: inicialização e componentes de interface.
-- `portal_server.py`: servidor HTTP local e verificações de disponibilidade.
-- `portal.config.json`: destinos utilizados nas verificações de saúde.
-- `mes/`: interface, mapa, filtros, exportação e bibliotecas do MES.
-- `assistente/`: consulta, recuperação e conteúdos do assistente.
-- `PROJECT_CONTEXT.md`: contexto técnico consolidado.
-- `BASELINE_MANIFEST.md`: histórico de baselines e preservação.
-- `CHANGELOG.md`: histórico detalhado das versões.
+HTML5, CSS3, JavaScript e servidor HTTP local em Python. O portal utiliza módulos separados para inicialização, interface, MES, mapa, filtros, exportação e assistente. Bibliotecas locais MapLibre GL e Leaflet são mantidas com seus arquivos de licença.
 
-## Execução local
+## Requisitos e execução
 
-Requer Python 3 instalado. Na pasta do projeto, execute:
+Requer Python 3. Execute na raiz:
 
 ```bash
 python portal_server.py --open-browser
 ```
 
-Se a opção de abertura automática não estiver disponível no ambiente, inicie o servidor sem ela e acesse o endereço local informado pelo terminal. O servidor utiliza `portal.config.json` para as verificações de disponibilidade.
+O servidor utiliza `portal.config.json` para verificações de disponibilidade. Na distribuição Git, esse arquivo de ambiente não deve conter endereços internos; utilize `portal.config.example.json` como modelo e crie a configuração local.
 
-## Dados e arquivos externos
+## Dados, segurança e privacidade
 
-O repositório versiona código e documentação técnica. Dados operacionais MES, planilhas de produção, bancos, logs, arquivos temporários, credenciais e mídia pesada não devem ser enviados ao Git.
+O repositório é privado. Dados operacionais MES, planilhas de produção, bancos, arquivos de backup, logs, credenciais e uploads permanecem fora do Git. Em particular, `mes/data/` contém dados operacionais e não é versionado. Os materiais de treinamento e vídeos originais permanecem no repositório documental controlado pela organização; não incorporar mídia pesada ao Git comum. O servidor local não deve ser exposto à rede sem revisão de autenticação, acesso, firewall e configuração.
 
-A pasta `mes/data/` é mantida fora do repositório por conter dados operacionais. Os materiais de treinamento e vídeos originais permanecem no repositório de arquivos controlado pela organização; não incorporar vídeos grandes ao Git comum. Quando houver necessidade de versionar mídia, utilizar armazenamento apropriado ou Git LFS, após validar tamanho e política de retenção.
+## Testes e documentação
 
-## Versão e validação
+A versão de referência V98.43 registra ajustes na identidade visual do ícone institucional e na interação da lista de setores do MES. Consulte `PROJECT_CONTEXT.md`, `BASELINE_MANIFEST.md`, `CHANGELOG.md` e os relatórios selecionados em `docs/`. A publicação no GitHub não equivale a nova homologação funcional ou visual.
 
-A versão de referência V98.43 registra ajustes na identidade visual do ícone institucional e na interação da lista de setores do MES. O histórico de versões e as evidências existentes estão documentados em `CHANGELOG.md`, `PROJECT_CONTEXT.md` e nos relatórios de `docs/`.
+## Estrutura principal
 
-A publicação deste repositório não equivale a uma nova homologação funcional ou visual. Testes locais, integração com dados operacionais e homologação no navegador corporativo devem ser registrados separadamente.
-
----
-
-**Repositório interno.** Não redistribuir fora dos ambientes autorizados pela organização.
+- `index.html`, `script.js`, `style.css`: aplicação principal.
+- `portal-bootstrap.js`, `portal-intro.*`, `portal-polish.css`: inicialização e componentes de interface.
+- `portal_server.py`: servidor HTTP e verificações de disponibilidade.
+- `mes/`: interface, mapa, filtros, exportação e bibliotecas do MES.
+- `assistente/`: consulta, recuperação e conteúdos do assistente.
+- `docs/`: evidências e validações versionadas.
