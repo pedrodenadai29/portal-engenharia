@@ -1,0 +1,7 @@
+{
+  "healthTimeoutSeconds": 4,
+  "healthTargets": {
+    "gestao-chapas": "http://127.0.0.1:8002/",
+    "guia-diagnostico-teep": "http://127.0.0.1:8001/"
+  }
+}
