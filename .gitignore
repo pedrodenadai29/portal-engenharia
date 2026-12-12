@@ -2,6 +2,8 @@
 .env
 .env.*
 !.env.example
+portal.config.json
+portal.config.local.json
 *.pem
 *.key
 *.p12
@@ -17,12 +19,10 @@ mes/data/
 *.log
 backups/
 media/
+AUDITORIA_DADOS.md
 
-# Mídia pesada / treinamento
-treinamentos/**/*.mp4
-treinamentos/**/*.mov
-treinamentos/**/*.mkv
-treinamentos/**/*.zip
+# Materiais de treinamento mantidos na fonte corporativa
+treinamentos/
 
 # Artefatos de teste e baseline gerados
 docs/saida-testes-*/
