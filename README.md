@@ -1,49 +1,44 @@
-# Portal da Engenharia de Processos
+# Process Engineering Portal
 
-**Demonstração:** Portal local com demonstração de MES e registros sintéticos.
+[Português (Brasil)](README.pt-BR.md) · [Automated checks](https://github.com/pedrodenadai29/portal-engenharia/actions) · [Visual portfolio](https://github.com/pedrodenadai29/pedrodenadai29/blob/main/docs/portfolio-previews.md)
 
-**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/portal-engenharia/actions)
+## Overview
 
-## Visão geral
+Portfolio portal combining a public project catalog, generic engineering structure and responsibilities, conceptual process flows, a synthetic MES demonstration and a local reference assistant.
 
-Portal de portfólio que reúne exemplos de sistemas, estrutura de engenharia, responsabilidades, fluxo de processo, uma demonstração de MES e um assistente de consulta local.
+## Features
 
-## Módulos
+- Public project directory and generic organization/process concepts.
+- High-level SAP flow without internal transaction or business rules.
+- Synthetic MES for three cities and three units, inventory visualization, maps, filters and XLSX export.
+- Local reference assistant; no internal corporate training media distributed.
 
-- Catálogo de projetos públicos com links para seus repositórios.
-- Estrutura organizacional genérica, sem nomes ou contatos de colaboradores.
-- Responsabilidades e etapas de processo em nível conceitual.
-- Fluxo SAP de alto nível, sem transações ou regras corporativas específicas.
-- MES demonstrativo com três cidades, três unidades e registros inteiramente sintéticos.
-- Assistente local de consulta; materiais e vídeos corporativos não são distribuídos nesta versão.
+## Visual demonstration
 
-## Tecnologias
+![Process engineering portal — local landing page](https://raw.githubusercontent.com/pedrodenadai29/pedrodenadai29/f6f7206f326c75eed7453d5fefc416accbfad204/docs/previews/portal-engenharia.jpg)
 
-HTML5, CSS3, JavaScript e servidor HTTP local em Python. O MES utiliza MapLibre GL, Leaflet e exportação XLSX. As bibliotecas locais permanecem acompanhadas de suas licenças.
+Reviewed local landing page after the opening animation.
 
-## Execução local
+## Technology stack
 
-Requer Python 3. Execute na raiz:
+HTML, CSS, JavaScript, Python local HTTP server, MapLibre GL, Leaflet and XLSX export.
+
+## Installation and usage
+
+Requires Python 3. Run:
 
 ```bash
 python portal_server.py --bind 127.0.0.1 --port 8000 --open-browser
 ```
 
-Ou execute `iniciar-portal-local.bat` no Windows. O servidor é limitado a `127.0.0.1`.
+Or use `iniciar-portal-local.bat` on Windows. The server uses `portal.config.json` if present; otherwise it reads `portal.config.example.json`. Keep local configuration outside Git.
 
-## Configuração
+## Data, security and limitations
 
-O servidor utiliza `portal.config.json` quando presente. Na ausência desse arquivo, utiliza `portal.config.example.json`, que não contém destinos internos. Configurações locais não devem ser versionadas.
+Public MES records and organizational examples are synthetic. Operational data, employee information, internal media, network addresses, backups and credentials are excluded. The local server's file filters are supplementary safeguards, not authentication or complete data isolation. Do not expose the development server to the network.
 
-## Dados, segurança e privacidade
+## Project documentation
 
-O inventário MES, as cidades, as unidades, os setores e os registros desta versão são sintéticos. Não estão incluídos dataset operacional, planilhas de produção, nomes de colaboradores, organograma real, vídeos de treinamento, documentos internos, endereços de rede, logs, backups ou credenciais. O servidor estático bloqueia arquivos ocultos, diretórios de backup, configurações locais e extensões usuais de segredos, bancos e logs. Esse filtro é uma proteção complementar, não uma autenticação nem uma garantia de isolamento de todos os dados locais. Não exponha o servidor de desenvolvimento à rede.
+[Project context](PROJECT_CONTEXT.md) · [Baseline manifest](BASELINE_MANIFEST.md) · [Data and assets](docs/DATA_AND_ASSETS.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
-## Estrutura principal
-
-- `index.html`, `script.js`, `style.css`: portal e interface.
-- `portal_server.py`: servidor HTTP local e verificações opcionais.
-- `mes/`: demonstração de inventário, mapa, filtros e exportação.
-- `assistente/`: recuperação e consulta local.
-- `docs/DATA_AND_ASSETS.md`: política de dados e recursos públicos.
-- `PROJECT_CONTEXT.md`, `CHANGELOG.md` e `BASELINE_MANIFEST.md`: documentação pública.
+The original Portuguese documentation is preserved in [README.pt-BR.md](README.pt-BR.md), including additional configuration details and limitations.
