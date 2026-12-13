@@ -226,10 +226,22 @@ class PortalHandler(BaseHTTPRequestHandler):
             self.send_error(HTTPStatus.FORBIDDEN);return
         candidate = (ROOT / relative).resolve()
         try:
-            candidate.relative_to(ROOT)
+            resolved_relative = candidate.relative_to(ROOT)
         except ValueError:
             self.send_error(HTTPStatus.FORBIDDEN)
             return
+        # A raiz pode conter arquivos locais que nunca devem ser servidos por HTTP.
+        private_names = {"portal.config.json", "portal.config.local.json"}
+        private_suffixes = {".pem", ".key", ".p12", ".pfx", ".sqlite", ".sqlite3", ".db", ".log", ".tmp"}
+        for path in (Path(relative), resolved_relative):
+            parts = tuple(part.casefold() for part in path.parts)
+            if (
+                any(part.startswith(".") or part == "backups" for part in parts)
+                or path.name.casefold() in private_names
+                or path.suffix.casefold() in private_suffixes
+            ):
+                self.send_error(HTTPStatus.FORBIDDEN)
+                return
         if candidate.is_relative_to((ROOT / "mes/data/backups").resolve()):
             self.send_error(404)
             return
