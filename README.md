@@ -1,6 +1,8 @@
 # Portal da Engenharia de Processos
 
-**Visibilidade:** pública · **Branch principal:** `main` · **Dados:** demonstração sintética
+**Demonstração:** Portal local com demonstração de MES e registros sintéticos.
+
+**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/portal-engenharia/actions)
 
 ## Visão geral
 
