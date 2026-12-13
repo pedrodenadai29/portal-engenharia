@@ -35,7 +35,7 @@ O servidor utiliza `portal.config.json` quando presente. Na ausência desse arqu
 
 ## Dados, segurança e privacidade
 
-O inventário MES, as cidades, as unidades, os setores e os registros desta versão são sintéticos. Não estão incluídos dataset operacional, planilhas de produção, nomes de colaboradores, organograma real, vídeos de treinamento, documentos internos, endereços de rede, logs, backups ou credenciais. Não exponha o servidor de desenvolvimento à rede.
+O inventário MES, as cidades, as unidades, os setores e os registros desta versão são sintéticos. Não estão incluídos dataset operacional, planilhas de produção, nomes de colaboradores, organograma real, vídeos de treinamento, documentos internos, endereços de rede, logs, backups ou credenciais. O servidor estático bloqueia arquivos ocultos, diretórios de backup, configurações locais e extensões usuais de segredos, bancos e logs. Esse filtro é uma proteção complementar, não uma autenticação nem uma garantia de isolamento de todos os dados locais. Não exponha o servidor de desenvolvimento à rede.
 
 ## Estrutura principal
 
