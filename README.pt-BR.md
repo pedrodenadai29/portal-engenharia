@@ -2,7 +2,7 @@
 
 **Demonstração:** Portal local com demonstração de MES e registros sintéticos.
 
-**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/portal-engenharia/actions)
+**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/process-engineering-portal/actions)
 
 ## Visão geral
 
