@@ -1,6 +1,6 @@
 # Process Engineering Portal
 
-[Português (Brasil)](README.pt-BR.md) · [Automated checks](https://github.com/pedrodenadai29/portal-engenharia/actions) · [Visual portfolio](https://github.com/pedrodenadai29/pedrodenadai29/blob/main/docs/portfolio-previews.md)
+[Português (Brasil)](README.pt-BR.md) · [Automated checks](https://github.com/pedrodenadai29/process-engineering-portal/actions) · [Visual portfolio](https://github.com/pedrodenadai29/pedrodenadai29/blob/main/docs/portfolio-previews.md)
 
 ## Overview
 
